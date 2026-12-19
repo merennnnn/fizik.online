@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizikte Programlama · Fortran 90/95</title>
+<meta name="claude:search" content="Fizikte programlama dersi için Fortran 90/95 ders sitesi: ikili sayılar, döngüler, matrisler, kök bulma, sayısal türev ve integral, Taylor serisi, Euler yöntemi gibi 19 konunun anlatımı, örnek kodları ve tarayıcıda çalışan etkileşimli örnekleri. Konular ana sayfada kartlar halinde listelenir. Ders notu, konu anlatımı ve kod örnekleri sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef0f3);--mute:light-dark(#5a6270,#9aa3b0);--line:light-dark(#e3e6ea,#262d37);--panel:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--term:#0e1116;--termink:#e6e9ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+.topic{display:none}.topic:target{display:block}#topics{display:none}body:has(.topic:target) #topics{display:grid}body:has(.topic:target) #home{display:none}
+.js .topic,.js #topics{display:grid}.js #home{display:revert}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
+a{color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.top div{max-width:1240px;margin:auto;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top a{text-decoration:none;font-weight:800;font-size:18px}
+.top span{font-size:14px;opacity:.75}
+@media(max-width:900px){.top{position:static}}
+</style>
+<header class="top"><div><a href="#">Fizikte Programlama</a><span>Fortran 90/95 ders notları</span></div></header>
+
+<!-- ================= ANA SAYFA ================= -->
+<style>
+.home{max-width:1240px;margin:auto;padding:36px 20px 60px}
+.home h1{font-size:clamp(26px,6.5vw,52px);line-height:1.05;white-space:nowrap}
+.lead{font-size:18px;max-width:62ch;color:var(--mute);margin:14px 0 0}
+.map{margin:26px 0 8px;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:10px 0}
+.map svg{width:100%;height:auto;display:block}
+.map a text{font:600 13px Figtree,sans-serif;fill:var(--ink)}
+.map a:hover circle{fill:var(--amber)}
+.map .gl{font:800 13px Figtree,sans-serif}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:28px}
+.list a{display:flex;gap:10px;align-items:center;padding:10px;border:2px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
+.list b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px}
+.rules{display:grid;grid-template-columns:minmax(0,760px);margin-top:40px}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules h2{font-size:28px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+.box{background:var(--panel);border-radius:14px;padding:20px}
+.box pre{background:var(--term);color:var(--termink);padding:12px 14px;border-radius:8px;font:14px/1.5 "JetBrains Mono",monospace}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<main id="home" class="view home">
+  <h1>Fortran ile programlama</h1>
+  <div class="list" id="mlist"><a href="#konu-1">İkili sayılar</a><a href="#konu-2">Do döngüsü</a><a href="#konu-3">Faktöriyel</a><a href="#konu-4">Tek / çift</a><a href="#konu-5">Sayı kıyaslama</a><a href="#konu-18">Function</a><a href="#konu-19">Character</a><a href="#konu-6">Matris yazdırma</a><a href="#konu-7">Matris işlemleri</a><a href="#konu-8">Bisection</a><a href="#konu-9">Diskriminant</a><a href="#konu-10">Newton-Raphson</a><a href="#konu-11">Sayısal türev</a><a href="#konu-12">İntegral</a><a href="#konu-13">Xrms</a><a href="#konu-14">Taylor serisi</a><a href="#konu-15">Euler 1. derece</a><a href="#konu-16">Euler 2. derece</a><a href="#konu-17">Asal toplam</a></div>
+
+  <section class="rules">
+    <div class="box">
+      <h2 style="font-size:22px">Kodları çalıştırmak</h2>
+      <pre style="margin-bottom:0">gfortran dosyaismi.f90 -o dosyaismi
+./dosyaismi</pre>
+    </div>
+  </section>
+</main>
+
+<!-- ================= KONU DÜZENİ ================= -->
+<style>
+.wrap{max-width:1240px;margin:auto;padding:0 20px 60px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:24px 0}
+.side p{margin:14px 0 4px;font-size:13px;font-weight:800;color:var(--mute)}
+.side a{display:flex;gap:10px;align-items:center;padding:5px 0;text-decoration:none;font-size:14px;position:relative}
+.side a i{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--blue);background:var(--bg)}
+.side a[aria-current]{font-weight:800}
+.side a[aria-current] i{background:var(--blue)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}.side{position:sticky;top:0;z-index:4;background:var(--bg);max-height:none;display:flex;gap:14px;overflow-x:auto;padding:14px 0;border-bottom:2px solid var(--line)}.side p{display:none}.side a{flex:none;white-space:nowrap}}
+.topic{padding-top:28px;scroll-margin-top:60px}
+.th{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.badgex{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;background:var(--blue)}
+.grp{margin:0;font-size:14px;font-weight:600;color:var(--mute)}
+.th h2{font-size:clamp(28px,4vw,44px);line-height:1.05}
+.topic h3{font-size:22px;margin:34px 0 12px;padding-bottom:8px;border-bottom:4px solid var(--blue)}
+.prose{max-width:72ch}
+.prose p,.prose ul,.prose ol{margin:0 0 12px}
+.f{display:block;background:var(--panel);border-left:4px solid var(--blue);padding:10px 14px;margin:10px 0 14px;font-family:"JetBrains Mono",monospace;font-size:15px;overflow-x:auto;white-space:pre}
+.note{font-size:15px;color:var(--mute)}
+.code{position:relative}
+.code pre{margin:0;background:var(--term);color:var(--termink);border-radius:12px;padding:18px;font:14px/1.55 "JetBrains Mono",monospace}
+.code .k{color:#7fb2ff;font-weight:600}.code .s{color:#ffcf5c}.code .c{color:#8a94a3;font-style:italic}
+.copy{position:absolute;top:10px;right:10px;background:#2a313c;color:#fff;border:0;border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.lab{background:var(--panel);border-radius:14px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+.row label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}
+.row input,.row select,.lab textarea{min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:130px}
+.row select{width:auto}
+.lab textarea{width:100%;min-height:70px}
+.go{min-height:44px;padding:8px 20px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer}
+.go.alt{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
+.term{margin:12px 0 0;background:var(--term);color:var(--termink);border-radius:10px;padding:14px 16px;font:14px/1.5 "JetBrains Mono",monospace;max-height:420px;overflow:auto;white-space:pre}
+.plot{width:100%;display:block;margin-top:12px;background:var(--bg);border-radius:10px}
+.plot text{font:12px Figtree,sans-serif;fill:var(--mute)}
+.mx{display:grid;gap:4px;margin:4px 0 10px}
+.mx input{width:100%;min-height:40px;padding:4px;text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.mats{display:flex;flex-wrap:wrap;gap:24px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.pn a{padding:10px 16px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600}
+.primes{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin-top:12px}
+.primes span{text-align:center;padding:6px 0;border-radius:6px;font-size:14px;background:var(--bg);color:var(--mute)}
+.primes .p{background:var(--ink);color:var(--bg);font-weight:800}
+</style>
+
+<div class="wrap" id="topics">
+<nav class="side" id="side" aria-label="Konular"><p>Temeller</p><a href="#konu-1"><i></i>İkili sayılar</a><a href="#konu-2"><i></i>Do döngüsü</a><a href="#konu-3"><i></i>Faktöriyel</a><a href="#konu-4"><i></i>Tek / çift</a><a href="#konu-5"><i></i>Sayı kıyaslama</a><a href="#konu-18"><i></i>Function</a><a href="#konu-19"><i></i>Character</a><p>Matrisler</p><a href="#konu-6"><i></i>Matris yazdırma</a><a href="#konu-7"><i></i>Matris işlemleri</a><p>Kök bulma</p><a href="#konu-8"><i></i>Bisection</a><a href="#konu-9"><i></i>Diskriminant</a><a href="#konu-10"><i></i>Newton-Raphson</a><p>Türev, integral, seriler</p><a href="#konu-11"><i></i>Sayısal türev</a><a href="#konu-12"><i></i>İntegral</a><a href="#konu-13"><i></i>Xrms</a><a href="#konu-14"><i></i>Taylor serisi</a><p>Euler ve uygulama</p><a href="#konu-15"><i></i>Euler 1. derece</a><a href="#konu-16"><i></i>Euler 2. derece</a><a href="#konu-17"><i></i>Asal toplam</a></nav>
+<div>
+
+<!-- 1 -->
+<section class="view topic" id="konu-1" data-g="r">
+<div class="th"><div><p class="grp">Temeller</p><h2>İkili sayı sistemi ve ikili toplama, çıkarma</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Bilgisayar her şeyi yalnızca <b>0</b> ve <b>1</b> rakamlarıyla, yani <b>2 tabanında</b> saklar. Onluk sistemde basamaklar 1, 10, 100… değerindeyken ikili sistemde basamaklar 1, 2, 4, 8, 16… değerindedir.</p>
+<span class="f">1011₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = 11₁₀</span>
+<p><b>Onluktan ikiliye çevirme:</b> sayı 0 olana kadar 2'ye bölünür, kalanlar aşağıdan yukarı okunur. <b>İkiliden onluğa:</b> her basamak kendi 2'nin kuvvetiyle çarpılıp toplanır.</p>
+<p><b>İkili toplama kuralları:</b> 0+0 = 0, 0+1 = 1, 1+1 = 10 (sonuç 0, elde 1), 1+1+1 = 11 (sonuç 1, elde 1). İşlem sağdan sola, onluk toplamadaki gibi elde taşınarak yapılır.</p>
+<p><b>İkili çıkarma kuralları:</b> 1−0 = 1, 1−1 = 0, 0−0 = 0, 0−1 için soldaki basamaktan <b>ödünç</b> alınır (0 → 10₂ = 2 olur, 2−1 = 1).</p>
+<p><b>Koddaki fikir:</b> İkili sayıyı tam sayı olarak okuyoruz (örneğin <code>1011</code>). En sağdaki rakamı <code>p - (p/10)*10</code> ile alıyor, <code>p = p/10</code> ile o basamağı atıyoruz. 18 basamağa kadar sayılar için <code>integer(kind=8)</code> kullandık.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> ikili_islemler
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">integer</span>(<span class="k">kind</span>=8) :: a, b, p, q, s, basamak, buyuk, kucuk, fark, onluk, us, d
+  <span class="k">integer</span> :: bx, by, elde, odunc, t, i
+
+  <span class="k">write</span>(*,*) <span class="s">'Birinci ikili sayiyi girin (orn. 1011):'</span>
+  <span class="k">read</span>(*,*) a
+  <span class="k">write</span>(*,*) <span class="s">'Ikinci ikili sayiyi girin (orn. 110):'</span>
+  <span class="k">read</span>(*,*) b
+
+  <span class="c">! ---- Ikili toplama ----</span>
+  p = a
+  q = b
+  s = 0
+  basamak = 1
+  elde = 0
+  <span class="k">do</span> i = 1, 20
+     <span class="k">if</span> (p == 0 .<span class="k">and</span>. q == 0 .<span class="k">and</span>. elde == 0) <span class="k">exit</span>
+     bx = p - (p/10)*10          <span class="c">! en sagdaki bit</span>
+     by = q - (q/10)*10
+     t = bx + by + elde
+     elde = t / 2                <span class="c">! 2 veya 3 ise elde 1 olur</span>
+     t = t - elde*2              <span class="c">! sonuc biti</span>
+     s = s + t*basamak
+     basamak = basamak*10
+     p = p/10
+     q = q/10
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'A + B (ikili) = '</span>, s
+
+  <span class="c">! ---- Ikili cikarma (buyukten kucuk cikarilir) ----</span>
+  <span class="c">! 0/1 rakamli sayilarda onluk karsilastirma siralamayi bozmaz</span>
+  <span class="k">if</span> (a &gt;= b) <span class="k">then</span>
+     buyuk = a
+     kucuk = b
+  <span class="k">else</span>
+     buyuk = b
+     kucuk = a
+  <span class="k">end</span> <span class="k">if</span>
+  p = buyuk
+  q = kucuk
+  fark = 0
+  basamak = 1
+  odunc = 0
+  <span class="k">do</span> i = 1, 20
+     <span class="k">if</span> (p == 0) <span class="k">exit</span>
+     bx = p - (p/10)*10
+     by = q - (q/10)*10
+     t = bx - by - odunc
+     <span class="k">if</span> (t &lt; 0) <span class="k">then</span>
+        t = t + 2                <span class="c">! soldan odunc alindi</span>
+        odunc = 1
+     <span class="k">else</span>
+        odunc = 0
+     <span class="k">end</span> <span class="k">if</span>
+     fark = fark + t*basamak
+     basamak = basamak*10
+     p = p/10
+     q = q/10
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">if</span> (a &gt;= b) <span class="k">then</span>
+     <span class="k">write</span>(*,*) <span class="s">'A - B (ikili) = '</span>, fark
+  <span class="k">else</span>
+     <span class="k">write</span>(*,*) <span class="s">'A - B (ikili) = -'</span>, fark
+  <span class="k">end</span> <span class="k">if</span>
+
+  <span class="c">! ---- Kontrol: ikiliden onluga ----</span>
+  p = a
+  onluk = 0
+  us = 1
+  <span class="k">do</span> i = 1, 20
+     <span class="k">if</span> (p == 0) <span class="k">exit</span>
+     onluk = onluk + (p - (p/10)*10)*us
+     us = us*2
+     p = p/10
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'A (onluk) = '</span>, onluk
+
+  p = b
+  onluk = 0
+  us = 1
+  <span class="k">do</span> i = 1, 20
+     <span class="k">if</span> (p == 0) <span class="k">exit</span>
+     onluk = onluk + (p - (p/10)*10)*us
+     us = us*2
+     p = p/10
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'B (onluk) = '</span>, onluk
+
+  <span class="c">! ---- Onluktan ikiliye ----</span>
+  <span class="k">write</span>(*,*) <span class="s">'Ikiliye cevrilecek onluk sayiyi girin:'</span>
+  <span class="k">read</span>(*,*) d
+  p = d
+  s = 0
+  basamak = 1
+  <span class="k">do</span> i = 1, 60
+     <span class="k">if</span> (p == 0) <span class="k">exit</span>
+     s = s + (p - (p/2)*2)*basamak   <span class="c">! 2 ile bolumden kalan</span>
+     basamak = basamak*10
+     p = p/2
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) d, <span class="s">' sayisinin ikili karsiligi = '</span>, s
+<span class="k">end</span> <span class="k">program</span> ikili_islemler</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>A (ikili)<input id="b1a" value="1011" inputmode="numeric"></label><label>B (ikili)<input id="b1b" value="110" inputmode="numeric"></label><button class="go" id="go1">Topla ve çıkar</button></div>
+<pre class="term" id="o1"></pre>
+<div class="row" style="margin-top:18px"><label>Onluk sayı<input id="d1" type="number" value="25" min="0"></label><button class="go alt" id="go1b">İkiliye çevir</button></div>
+<pre class="term" id="o1b"></pre>
+</div>
+<nav class="pn"><a href="#">← Ana sayfa</a><a href="#konu-2">Do döngüsü →</a></nav>
+</section>
+
+<!-- 2 -->
+<section class="view topic" id="konu-2" data-g="r">
+<div class="th"><div><p class="grp">Temeller</p><h2>Do döngüsü ile toplama</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p><b>Do döngüsü</b> bir işlemi belirli sayıda tekrar etmek için kullanılır. Genel yapısı:</p>
+<span class="f">do sayac = baslangic, bitis, artis
+   ...tekrarlanacak komutlar...
+end do</span>
+<p>Artış yazılmazsa 1 kabul edilir. Artış negatif olursa sayaç geriye doğru sayar (<code>do i = 10, 1, -1</code>). Döngü hiç sağlanmıyorsa (örneğin <code>do i = 5, 1</code>) içi hiç çalışmaz.</p>
+<p><b>Toplama mantığı:</b> Toplamı tutacak değişken döngüden <b>önce sıfırlanır</b>, her adımda sayaç bu değişkene eklenir: <code>toplam = toplam + i</code>.</p>
+<p class="note">Kontrol için: 1'den n'ye kadar toplam Gauss formülüyle n(n+1)/2'dir. 1'den 100'e toplam 5050.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> do_toplam
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">integer</span> :: i, n, baslangic, adim, toplam
+
+  <span class="k">write</span>(*,*) <span class="s">'Baslangic, bitis ve artis degerlerini girin:'</span>
+  <span class="k">read</span>(*,*) baslangic, n, adim
+
+  toplam = 0                       <span class="c">! once sifirla</span>
+  <span class="k">do</span> i = baslangic, n, adim
+     toplam = toplam + i
+     <span class="k">write</span>(*,*) <span class="s">'i ='</span>, i, <span class="s">'   ara toplam ='</span>, toplam
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Toplam = '</span>, toplam
+<span class="k">end</span> <span class="k">program</span> do_toplam</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>Başlangıç<input id="s2" type="number" value="1"></label><label>Bitiş (n)<input id="e2" type="number" value="10"></label><label>Artış<input id="st2" type="number" value="1"></label><button class="go" id="go2">Çalıştır</button></div>
+<pre class="term" id="o2"></pre>
+</div>
+<nav class="pn"><a href="#konu-1">← İkili sayılar</a><a href="#konu-3">Faktöriyel →</a></nav>
+</section>
+
+<!-- 3 -->
+<section class="view topic" id="konu-3" data-g="r">
+<div class="th"><div><p class="grp">Temeller</p><h2>Faktöriyel hesaplama</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Pozitif bir n tam sayısının faktöriyeli 1'den n'ye kadar olan sayıların çarpımıdır:</p>
+<span class="f">n! = 1 · 2 · 3 · … · n        0! = 1        5! = 120</span>
+<p><b>Çarpım mantığı:</b> Toplamada başlangıç değeri 0 iken çarpımda <b>1</b> olmalıdır; aksi halde sonuç hep 0 çıkar. Döngüde her adımda <code>f = f * i</code> yapılır.</p>
+<p><b>Taşma (overflow) uyarısı:</b> Faktöriyel çok hızlı büyür. Varsayılan <code>integer</code> (4 bayt) en fazla 2 147 483 647 tutabildiği için <b>13!</b> ve sonrası yanlış çıkar. <code>integer(kind=8)</code> ile <b>20!</b>'e kadar doğru sonuç alınır.</p>
+<p>Fizikte faktöriyel Taylor serilerinde (Taylor serisi konusu), istatistik fizikte olasılık hesaplarında sıkça karşımıza çıkar.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> faktoriyel
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">integer</span> :: i, n
+  <span class="k">integer</span>(<span class="k">kind</span>=8) :: f          <span class="c">! 20 faktoriyele kadar tasmaz</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Faktoriyeli alinacak sayiyi girin (0-20):'</span>
+  <span class="k">read</span>(*,*) n
+
+  <span class="k">if</span> (n &lt; 0) <span class="k">then</span>
+     <span class="k">write</span>(*,*) <span class="s">'Negatif sayinin faktoriyeli tanimsizdir.'</span>
+  <span class="k">else</span>
+     f = 1                      <span class="c">! carpimda baslangic 1 olmali</span>
+     <span class="k">do</span> i = 1, n
+        f = f * i
+     <span class="k">end</span> <span class="k">do</span>
+     <span class="k">write</span>(*,*) n, <span class="s">' faktoriyel = '</span>, f
+  <span class="k">end</span> <span class="k">if</span>
+<span class="k">end</span> <span class="k">program</span> faktoriyel</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>n<input id="n3" type="number" value="6" min="0" max="100"></label><button class="go" id="go3">Hesapla</button></div>
+<pre class="term" id="o3"></pre>
+</div>
+<nav class="pn"><a href="#konu-2">← Do döngüsü</a><a href="#konu-4">Tek / çift →</a></nav>
+</section>
+
+<!-- 4 -->
+<section class="view topic" id="konu-4" data-g="r">
+<div class="th"><div><p class="grp">Temeller</p><h2>Tek / çift hesabı</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Bir sayı 2'ye kalansız bölünüyorsa <b>çift</b>, kalan 1 ise <b>tek</b>tir. Kalanı bulmak için Fortran'daki <b>tam sayı bölmesini</b> kullanıyoruz: iki tam sayı bölündüğünde küsurat atılır.</p>
+<span class="f">7/2 = 3   (3.5 değil)
+kalan = n - (n/2)*2 = 7 - 3*2 = 1   → tek
+kalan = 8 - (8/2)*2 = 8 - 8   = 0   → çift</span>
+<p>Negatif sayılarda da çalışır: −7/2 = −3 olduğundan kalan −7 − (−6) = −1 çıkar; sıfır olmadığı için sayı tektir. Bu yüzden kontrolü <code>kalan == 0</code> şeklinde yapmak en güvenlisidir.</p>
+<p>Aynı fikir bir sayının herhangi bir k ile bölünüp bölünmediğini anlamak için de kullanılır: <code>n - (n/k)*k</code>. Asal sayıların toplamı konusundaki asallık testinde bunu tekrar kullanacağız.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> tek_cift
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">integer</span> :: n, kalan, i, nmax, tekler, ciftler
+
+  <span class="k">write</span>(*,*) <span class="s">'Bir tam sayi girin:'</span>
+  <span class="k">read</span>(*,*) n
+  kalan = n - (n/2)*2            <span class="c">! 2 ile bolumden kalan</span>
+  <span class="k">if</span> (kalan == 0) <span class="k">then</span>
+     <span class="k">write</span>(*,*) n, <span class="s">' cift sayidir.'</span>
+  <span class="k">else</span>
+     <span class="k">write</span>(*,*) n, <span class="s">' tek sayidir.'</span>
+  <span class="k">end</span> <span class="k">if</span>
+
+  <span class="c">! 1'den nmax'a kadar tek ve ciftleri say</span>
+  <span class="k">write</span>(*,*) <span class="s">'Ust sinir girin:'</span>
+  <span class="k">read</span>(*,*) nmax
+  tekler = 0
+  ciftler = 0
+  <span class="k">do</span> i = 1, nmax
+     <span class="k">if</span> (i - (i/2)*2 == 0) <span class="k">then</span>
+        ciftler = ciftler + 1
+     <span class="k">else</span>
+        tekler = tekler + 1
+     <span class="k">end</span> <span class="k">if</span>
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'Tek sayi adedi  : '</span>, tekler
+  <span class="k">write</span>(*,*) <span class="s">'Cift sayi adedi : '</span>, ciftler
+<span class="k">end</span> <span class="k">program</span> tek_cift</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>Sayı<input id="n4" type="number" value="7"></label><label>Üst sınır<input id="m4" type="number" value="20" min="1"></label><button class="go" id="go4">Çalıştır</button></div>
+<pre class="term" id="o4"></pre>
+</div>
+<nav class="pn"><a href="#konu-3">← Faktöriyel</a><a href="#konu-5">Sayı kıyaslama →</a></nav>
+</section>
+
+<!-- 5 -->
+<section class="view topic" id="konu-5" data-g="r">
+<div class="th"><div><p class="grp">Temeller</p><h2>Sayı kıyaslama: büyüktür, küçüktür</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Karşılaştırma için <code>IF – ELSE IF – ELSE</code> yapısı kullanılır. Fortran 90'da işlemciler iki biçimde yazılabilir:</p>
+<table class="stack" style="max-width:520px;margin-bottom:14px">
+<thead><tr><th>Anlamı</th><th>F90 biçimi</th><th>Eski biçim</th></tr></thead>
+<tbody>
+<tr><td>büyüktür</td><td><code>&gt;</code></td><td><code>.GT.</code></td></tr>
+<tr><td>küçüktür</td><td><code>&lt;</code></td><td><code>.LT.</code></td></tr>
+<tr><td>büyük eşit</td><td><code>&gt;=</code></td><td><code>.GE.</code></td></tr>
+<tr><td>küçük eşit</td><td><code>&lt;=</code></td><td><code>.LE.</code></td></tr>
+<tr><td>eşit</td><td><code>==</code></td><td><code>.EQ.</code></td></tr>
+<tr><td>eşit değil</td><td><code>/=</code></td><td><code>.NE.</code></td></tr>
+</tbody></table>
+<p>İki sayıda üç durum vardır: a &gt; b, a &lt; b veya a = b. Birden fazla sayının en büyüğünü bulmak için ilk elemanı "şimdilik en büyük" kabul eder, diğerlerini sırayla onunla karşılaştırırız; daha büyüğü görünce yerine koyarız.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> sayi_kiyaslama
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: a, b, enbuyuk, enkucuk
+  <span class="k">real</span> :: x(100)
+  <span class="k">integer</span> :: i, n
+
+  <span class="c">! 1) Iki sayiyi kiyasla</span>
+  <span class="k">write</span>(*,*) <span class="s">'Iki sayi girin:'</span>
+  <span class="k">read</span>(*,*) a, b
+  <span class="k">if</span> (a &gt; b) <span class="k">then</span>
+     <span class="k">write</span>(*,*) a, <span class="s">' buyuktur '</span>, b
+  <span class="k">else</span> <span class="k">if</span> (a &lt; b) <span class="k">then</span>
+     <span class="k">write</span>(*,*) a, <span class="s">' kucuktur '</span>, b
+  <span class="k">else</span>
+     <span class="k">write</span>(*,*) <span class="s">'Sayilar birbirine esittir.'</span>
+  <span class="k">end</span> <span class="k">if</span>
+
+  <span class="c">! 2) n sayinin en buyugu ve en kucugu</span>
+  <span class="k">write</span>(*,*) <span class="s">'Kac sayi girilecek? (en fazla 100)'</span>
+  <span class="k">read</span>(*,*) n
+  <span class="k">write</span>(*,*) <span class="s">'Sayilari girin:'</span>
+  <span class="k">read</span>(*,*) (x(i), i = 1, n)
+
+  enbuyuk = x(1)
+  enkucuk = x(1)
+  <span class="k">do</span> i = 2, n
+     <span class="k">if</span> (x(i) &gt; enbuyuk) enbuyuk = x(i)
+     <span class="k">if</span> (x(i) &lt; enkucuk) enkucuk = x(i)
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'En buyuk : '</span>, enbuyuk
+  <span class="k">write</span>(*,*) <span class="s">'En kucuk : '</span>, enkucuk
+<span class="k">end</span> <span class="k">program</span> sayi_kiyaslama</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>a<input id="a5" type="number" step="any" value="12.5"></label><label>b<input id="b5" type="number" step="any" value="7"></label></div>
+<label style="font-size:14px;font-weight:600">Sayı listesi (boşlukla ayır)<textarea id="l5">4 -2 9.5 3 9 -7 1</textarea></label>
+<div class="row" style="margin-top:10px"><button class="go" id="go5">Kıyasla</button></div>
+<pre class="term" id="o5"></pre>
+</div>
+<nav class="pn"><a href="#konu-4">← Tek / çift</a><a href="#konu-18">Function →</a></nav>
+</section>
+
+<!-- function -->
+<section class="view topic" id="konu-18" data-g="r">
+<div class="th"><div><p class="grp">Temeller</p><h2>Function (fonksiyon)</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Bir programda aynı hesabı birçok yerde yapmamız gerekiyorsa, o hesabı her seferinde yeniden yazmak yerine bir kez <b>function</b> olarak tanımlar, gerektiğinde adını çağırırız. Böylece kod kısalır, okunur hale gelir ve formülde bir hata varsa tek yerden düzeltilir.</p>
+<p><b>Fonksiyonun yapısı:</b></p>
+<span class="f">real function kinetik(kutle, hiz)
+  implicit none
+  real :: kutle, hiz
+  kinetik = 0.5*kutle*hiz**2
+end function kinetik</span>
+<ul>
+<li><b>İlk satır:</b> Fonksiyonun döndüreceği değerin tipi (<code>real</code>, <code>integer</code>), <code>function</code> kelimesi, fonksiyonun adı ve parantez içinde <b>argümanlar</b>.</li>
+<li><b>Gövde:</b> Argümanların tipleri bildirilir, hesap yapılır.</li>
+<li><b>Sonuç:</b> Fonksiyonun döndüreceği değer, <b>fonksiyonun kendi adına</b> atanır: <code>kinetik = ...</code></li>
+<li><b>Bitiş:</b> <code>end function kinetik</code></li>
+</ul>
+<p><b>Nereye yazılır?</b> Fonksiyon, ana programın <code>end program</code> satırından <b>sonra</b>, ayrı bir blok olarak yazılır. Ana programda <code>implicit none</code> olduğu için fonksiyonun tipi orada da bildirilmelidir: <code>real :: kinetik</code>.</p>
+<p><b>Çağırma:</b> Fonksiyon bir değer döndürdüğü için bir ifadenin içinde kullanılır: <code>e1 = kinetik(m, v1)</code> ya da doğrudan <code>write(*,*) kinetik(m, v)</code>. Argümanlar <b>sıraya göre</b> eşleşir; çağrıdaki <code>m</code> fonksiyondaki <code>kutle</code>'ye, <code>v1</code> de <code>hiz</code>'a gider. İsimlerin aynı olması gerekmez ama tipleri aynı olmalıdır.</p>
+<p>Fonksiyonun içinde tanımlanan değişkenler yalnızca fonksiyona aittir; ana programdaki aynı isimli değişkenlerle karışmaz. Bir fonksiyon <b>tek bir değer</b> döndürür.</p>
+<p class="note">Örnekte kinetik enerji Ek = ½mv² bir fonksiyonla hesaplanıyor; iş-enerji teoremiyle (W = Ek₂ − Ek₁) yapılan iş bulunuyor ve aynı fonksiyon döngü içinde farklı hızlar için tekrar çağrılıyor. Kök bulma veya integral örneklerindeki f(x) ifadeleri de aynı şekilde bir fonksiyona taşınabilir.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> fonksiyon_ornegi
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: m, v1, v2, e1, e2, w, v
+  <span class="k">integer</span> :: i
+  <span class="k">real</span> :: kinetik                 <span class="c">! fonksiyonun tipi ana programda bildirilir</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Kutle m (kg), ilk hiz v1 ve son hiz v2 (m/s) girin:'</span>
+  <span class="k">read</span>(*,*) m, v1, v2
+
+  e1 = kinetik(m, v1)             <span class="c">! fonksiyon cagrisi</span>
+  e2 = kinetik(m, v2)             <span class="c">! ayni fonksiyon farkli degerle</span>
+  w  = e2 - e1                    <span class="c">! is-enerji teoremi: W = Ek2 - Ek1</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Ilk kinetik enerji (J) : '</span>, e1
+  <span class="k">write</span>(*,*) <span class="s">'Son kinetik enerji (J) : '</span>, e2
+  <span class="k">write</span>(*,*) <span class="s">'Yapilan is (J)         : '</span>, w
+
+  <span class="c">! Fonksiyonu bir dongu icinde tekrar tekrar kullanma</span>
+  <span class="k">write</span>(*,*) <span class="s">'     v (m/s)      Ek (J)'</span>
+  <span class="k">do</span> i = 0, 5
+     v = v2*i/5.0
+     <span class="k">write</span>(*,<span class="s">'(2F12.3)'</span>) v, kinetik(m, v)
+  <span class="k">end</span> <span class="k">do</span>
+<span class="k">end</span> <span class="k">program</span> fonksiyon_ornegi
+
+<span class="c">! ---- Fonksiyon tanimi: end program satirindan sonra yazilir ----</span>
+<span class="k">real</span> <span class="k">function</span> kinetik(kutle, hiz)
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: kutle, hiz              <span class="c">! argumanlar</span>
+  kinetik = 0.5*kutle*hiz**2      <span class="c">! sonuc fonksiyonun adina atanir</span>
+<span class="k">end</span> <span class="k">function</span> kinetik</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>Kütle m (kg)<input id="m18" type="number" step="any" value="2"></label><label>İlk hız v1 (m/s)<input id="a18" type="number" step="any" value="3"></label><label>Son hız v2 (m/s)<input id="b18" type="number" step="any" value="5"></label><button class="go" id="go18">Çalıştır</button></div>
+<pre class="term" id="o18"></pre>
+</div>
+<nav class="pn"><a href="#konu-5">← Sayı kıyaslama</a><a href="#konu-19">Character →</a></nav>
+</section>
+
+<!-- character -->
+<section class="view topic" id="konu-19" data-g="r">
+<div class="th"><div><p class="grp">Temeller</p><h2>Character (karakter dizileri)</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p><b>character</b> tipi harf, kelime ve cümle gibi metinleri saklar. Tanımlarken kaç karakterlik yer ayrılacağı <code>len</code> ile belirtilir:</p>
+<span class="f">character(len=20) :: ad      ! 20 karakterlik metin
+character :: harf            ! tek karakter (len=1)</span>
+<p><b>Sabit uzunluk:</b> Değişkene ayrılan uzunluktan kısa bir metin atanırsa, kalan yer sağdan <b>boşlukla doldurulur</b>; uzun bir metin atanırsa sonu <b>kesilir</b>. <code>ad = 'Hiz'</code> dendiğinde ad aslında <code>'Hiz                 '</code> (3 harf + 17 boşluk) olur.</p>
+<p><b>LEN(s):</b> Değişkene ayrılan <b>toplam</b> uzunluğu verir; sondaki boşluklar da sayılır. <code>character(len=20)</code> için içinde ne yazarsa yazsın sonuç hep 20'dir.</p>
+<p><b>LEN_TRIM(s):</b> Sondaki boşluklar hariç, metnin <b>gerçek</b> uzunluğunu verir. <code>'Hiz'</code> için 3.</p>
+<p><b>TRIM(s):</b> Metnin <b>sonundaki boşlukları atar</b>. Yazdırırken ve metin birleştirirken kullanılır; kullanılmazsa kelimelerin arasında gereksiz boşluklar oluşur.</p>
+<span class="f">'[' // ad // ']'        →  [Hiz                 ]
+'[' // trim(ad) // ']'  →  [Hiz]</span>
+<p><b>Birleştirme ve alt dize:</b> İki metin <code>//</code> işleciyle birleştirilir. Metnin bir parçası <code>s(i:j)</code> ile alınır; <code>ad(1:1)</code> ilk harftir, <code>ad(1:3)</code> ilk üç harftir.</p>
+<p><b>Metin okuma:</b> Metinler <code>read(*,'(A)')</code> ile okunmalıdır. <code>read(*,*)</code> boşluk, virgül ve <code>/</code> karakterlerinde okumayı keser; örneğin <code>m/s</code> yazılırsa yalnızca <code>m</code> okunur.</p>
+<p class="note">Türkçe karakterler (ı, ş, ğ, ü, ö, ç) Fortran'da genellikle 2 bayt yer kaplar; bu yüzden <code>LEN_TRIM('Hız')</code> 4 çıkar. Deneme alanı da bunu aynı şekilde gösterir.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> karakter_ornegi
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">character</span>(<span class="k">len</span>=20) :: isim
+
+  <span class="k">write</span>(*,*) <span class="s">'Adinizi girin:'</span>
+  <span class="k">read</span>(*,<span class="s">'(A)'</span>) isim
+
+  <span class="k">write</span>(*,*) <span class="s">'LEN      = '</span>, <span class="k">len</span>(isim)        <span class="c">! ayrilan toplam uzunluk</span>
+  <span class="k">write</span>(*,*) <span class="s">'LEN_TRIM = '</span>, <span class="k">len_trim</span>(isim)   <span class="c">! sondaki bosluklar haric uzunluk</span>
+
+  <span class="k">write</span>(*,<span class="s">'(A)'</span>) <span class="s">'TRIM olmadan: ['</span> // isim // <span class="s">']'</span>
+  <span class="k">write</span>(*,<span class="s">'(A)'</span>) <span class="s">'TRIM ile    : ['</span> // <span class="k">trim</span>(isim) // <span class="s">']'</span>
+
+  <span class="k">write</span>(*,<span class="s">'(A)'</span>) <span class="s">'Merhaba '</span> // <span class="k">trim</span>(isim) // <span class="s">'!'</span>
+<span class="k">end</span> <span class="k">program</span> karakter_ornegi</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>Ad<input id="a19" value="Ali" maxlength="60"></label><label>len değeri<input id="l19" type="number" value="20" min="1" max="60"></label><button class="go" id="go19">Çalıştır</button></div>
+<pre class="term" id="o19"></pre>
+</div>
+<nav class="pn"><a href="#konu-18">← Function</a><a href="#konu-6">Matris yazdırma →</a></nav>
+</section>
+
+<!-- 6 -->
+<section class="view topic" id="konu-6" data-g="b">
+<div class="th"><div><p class="grp">Matrisler</p><h2>Matris yazdırma</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Fortran'da matris iki boyutlu dizidir: <code>real :: A(3,4)</code> 3 satır, 4 sütunluk bir matristir. <code>A(i,j)</code> i. satır, j. sütundaki elemandır ve indisler varsayılan olarak <b>1'den</b> başlar.</p>
+<p><b>İç içe döngü:</b> Dış döngü satırları, iç döngü sütunları gezer. Okuma ve yazmada genelde <b>gizli (implied) do</b> kullanılır; bir satırın tüm elemanlarını tek <code>write</code> ile yazar:</p>
+<span class="f">write(*,'(10I5)') (A(i,j), j = 1, n)</span>
+<p><code>'(10I5)'</code> biçimi her sayıyı 5 karakter genişliğinde tam sayı olarak hizalar, böylece matris düzgün sütunlar halinde görünür. Gerçek sayılar için <code>F8.2</code> (8 karakter, 2 ondalık) kullanılır.</p>
+<p><b>Önemli:</b> Fortran matrisleri bellekte <b>sütun sütun</b> saklar (column-major). <code>write(*,*) A</code> yazarsan elemanlar A(1,1), A(2,1), A(3,1), A(1,2)… sırasıyla gelir; matris yan yatmış gibi görünür. Bu yüzden satır satır döngüyle yazdırıyoruz.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> matris_yazdir
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">integer</span>, <span class="k">parameter</span> :: m = 3, n = 3
+  <span class="k">integer</span> :: A(m,n), I3(n,n), i, j
+
+  <span class="k">write</span>(*,*) <span class="s">'Matris elemanlarini satir satir girin (3x3):'</span>
+  <span class="k">do</span> i = 1, m
+     <span class="k">read</span>(*,*) (A(i,j), j = 1, n)
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Girilen matris:'</span>
+  <span class="k">do</span> i = 1, m
+     <span class="k">write</span>(*,<span class="s">'(10I5)'</span>) (A(i,j), j = 1, n)
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="c">! Ornek: birim matris olusturup yazdirma</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">do</span> j = 1, n
+        <span class="k">if</span> (i == j) <span class="k">then</span>
+           I3(i,j) = 1
+        <span class="k">else</span>
+           I3(i,j) = 0
+        <span class="k">end</span> <span class="k">if</span>
+     <span class="k">end</span> <span class="k">do</span>
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'Birim matris:'</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">write</span>(*,<span class="s">'(10I5)'</span>) (I3(i,j), j = 1, n)
+  <span class="k">end</span> <span class="k">do</span>
+<span class="k">end</span> <span class="k">program</span> matris_yazdir</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>Satır<select id="r6"></select></label><label>Sütun<select id="c6"></select></label><button class="go" id="go6">Yazdır</button></div>
+<div id="g6"></div>
+<pre class="term" id="o6"></pre>
+</div>
+<nav class="pn"><a href="#konu-19">← Character</a><a href="#konu-7">Matris işlemleri →</a></nav>
+</section>
+
+<!-- 7 -->
+<section class="view topic" id="konu-7" data-g="b">
+<div class="th"><div><p class="grp">Matrisler</p><h2>Matris uygulamaları: transpoz, alt matris, birleştirme, çarpım</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p><b>Transpoz:</b> Satırlar sütun, sütunlar satır olur. m×n matrisin transpozu n×m'dir: <code>AT(j,i) = A(i,j)</code>.</p>
+<p><b>Alt matris (submatris):</b> Belirli satır aralığı (r1–r2) ve sütun aralığı (c1–c2) seçilip yeni matrise kopyalanır. Yeni matriste indisler 1'den başlasın diye kaydırma yapılır:</p>
+<span class="f">S(i-r1+1, j-c1+1) = A(i,j)</span>
+<p><b>Birleştirme:</b> <b>Yan yana</b> [A | B] için satır sayıları eşit olmalı; B'nin sütunları A'nınkilerin sağına yazılır: <code>Y(i, j+n) = B(i,j)</code>. <b>Alt alta</b> [A ; B] için sütun sayıları eşit olmalı: <code>D(i+m, j) = B(i,j)</code>.</p>
+<p><b>Çarpım:</b> A (m×n) ile B (n×p) çarpılabilir; A'nın sütun sayısı B'nin satır sayısına eşit olmalıdır. Sonuç m×p'dir. Her eleman bir satır ile bir sütunun çarpımlarının toplamıdır:</p>
+<span class="f">C(i,j) = A(i,1)·B(1,j) + A(i,2)·B(2,j) + … + A(i,n)·B(n,j)</span>
+<p>Bunu üç iç içe döngüyle yazıyoruz. Genelde A×B ≠ B×A olduğunu deneme alanında görebilirsin. Fizikte dönme matrisleri ve eylemsizlik tensörü gibi yerlerde bu işlemleri kullanırız.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> matris_uygulamalari
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">integer</span>, <span class="k">parameter</span> :: n = 3
+  <span class="k">real</span> :: A(n,n), B(n,n), AT(n,n), C(n,n), S(n,n)
+  <span class="k">real</span> :: Y(n,2*n), D(2*n,n)
+  <span class="k">integer</span> :: i, j, k, r1, r2, c1, c2
+  <span class="k">real</span> :: t
+
+  <span class="k">write</span>(*,*) <span class="s">'A matrisini satir satir girin (3x3):'</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">read</span>(*,*) (A(i,j), j = 1, n)
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'B matrisini satir satir girin (3x3):'</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">read</span>(*,*) (B(i,j), j = 1, n)
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="c">! 1) Transpoz</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">do</span> j = 1, n
+        AT(j,i) = A(i,j)
+     <span class="k">end</span> <span class="k">do</span>
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'A transpoz:'</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">write</span>(*,<span class="s">'(10F8.2)'</span>) (AT(i,j), j = 1, n)
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="c">! 2) Alt matris</span>
+  <span class="k">write</span>(*,*) <span class="s">'Satir araligi r1 r2 ve sutun araligi c1 c2 girin:'</span>
+  <span class="k">read</span>(*,*) r1, r2, c1, c2
+  <span class="k">do</span> i = r1, r2
+     <span class="k">do</span> j = c1, c2
+        S(i-r1+1, j-c1+1) = A(i,j)
+     <span class="k">end</span> <span class="k">do</span>
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'Alt matris:'</span>
+  <span class="k">do</span> i = 1, r2-r1+1
+     <span class="k">write</span>(*,<span class="s">'(10F8.2)'</span>) (S(i,j), j = 1, c2-c1+1)
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="c">! 3) Birlestirme</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">do</span> j = 1, n
+        Y(i,j)   = A(i,j)        <span class="c">! yan yana [A | B]</span>
+        Y(i,j+n) = B(i,j)
+        D(i,j)   = A(i,j)        <span class="c">! alt alta [A ; B]</span>
+        D(i+n,j) = B(i,j)
+     <span class="k">end</span> <span class="k">do</span>
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'[A | B]:'</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">write</span>(*,<span class="s">'(10F8.2)'</span>) (Y(i,j), j = 1, 2*n)
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'[A ; B]:'</span>
+  <span class="k">do</span> i = 1, 2*n
+     <span class="k">write</span>(*,<span class="s">'(10F8.2)'</span>) (D(i,j), j = 1, n)
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="c">! 4) Carpim C = A x B</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">do</span> j = 1, n
+        t = 0.0
+        <span class="k">do</span> k = 1, n
+           t = t + A(i,k)*B(k,j)
+        <span class="k">end</span> <span class="k">do</span>
+        C(i,j) = t
+     <span class="k">end</span> <span class="k">do</span>
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'A x B:'</span>
+  <span class="k">do</span> i = 1, n
+     <span class="k">write</span>(*,<span class="s">'(10F8.2)'</span>) (C(i,j), j = 1, n)
+  <span class="k">end</span> <span class="k">do</span>
+<span class="k">end</span> <span class="k">program</span> matris_uygulamalari</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="mats">
+<div><div class="row"><b style="font-size:20px">A</b><label>Satır<select id="ra7"></select></label><label>Sütun<select id="ca7"></select></label></div><div id="gA7"></div></div>
+<div><div class="row"><b style="font-size:20px">B</b><label>Satır<select id="rb7"></select></label><label>Sütun<select id="cb7"></select></label></div><div id="gB7"></div></div>
+</div>
+<div class="row"><button class="go" data-op="T">Transpoz (A)</button><button class="go" data-op="Y">[A | B]</button><button class="go" data-op="D">[A ; B]</button><button class="go" data-op="M">A × B</button><button class="go alt" data-op="N">B × A</button></div>
+<div class="row"><label>r1<input id="r17" type="number" value="1" min="1"></label><label>r2<input id="r27" type="number" value="2" min="1"></label><label>c1<input id="c17" type="number" value="2" min="1"></label><label>c2<input id="c27" type="number" value="3" min="1"></label><button class="go" data-op="S">Alt matris (A)</button></div>
+<pre class="term" id="o7"></pre>
+</div>
+<nav class="pn"><a href="#konu-6">← Matris yazdırma</a><a href="#konu-8">Bisection →</a></nav>
+</section>
+
+<!-- 8 -->
+<section class="view topic" id="konu-8" data-g="a">
+<div class="th"><div><p class="grp">Kök bulma</p><h2>Bisection (ikiye bölme) yöntemi</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>f(x) = 0 denkleminin kökünü bulmak istiyoruz. f sürekliyse ve <b>f(a)·f(b) &lt; 0</b> ise (uçlarda işaret farklı), [a, b] aralığında en az bir kök vardır (ara değer teoremi).</p>
+<ol>
+<li>Orta noktayı bul: <code>c = (a + b)/2</code></li>
+<li>f(a)·f(c) &lt; 0 ise kök sol yarıdadır: <code>b = c</code>; değilse sağ yarıdadır: <code>a = c</code></li>
+<li>Aralığın yarı genişliği (b − a)/2 tolerans değerinden küçük olunca dur.</li>
+</ol>
+<p>Her adımda aralık yarıya indiği için yöntem <b>kesinlikle yakınsar</b> ama yavaştır: n adım sonra hata en fazla (b − a)/2ⁿ olur. 10⁻⁶ hassasiyet için yaklaşık 20 adım gerekir.</p>
+<p>Örnekte f(x) = x³ − x − 2 kullandık; kökü ≈ 1.52138. Başka bir fonksiyon için koddaki <code>fa</code>, <code>fb</code> ve <code>fc</code> satırlarındaki ifadeyi değiştirmen yeterli.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> bisection
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: a, b, c, tol, fa, fb, fc
+  <span class="k">integer</span> :: iter
+
+  <span class="k">write</span>(*,*) <span class="s">'Aralik a, b ve tolerans girin (orn. 1 2 0.0001):'</span>
+  <span class="k">read</span>(*,*) a, b, tol
+
+  <span class="c">! f(x) = x**3 - x - 2</span>
+  fa = a**3 - a - 2.0
+  fb = b**3 - b - 2.0
+
+  <span class="k">if</span> (fa*fb &gt; 0.0) <span class="k">then</span>
+     <span class="k">write</span>(*,*) <span class="s">'f(a) ve f(b) ayni isaretli, aralikta kok garanti degil.'</span>
+  <span class="k">else</span>
+     <span class="k">write</span>(*,*) <span class="s">' iter        a           b           c'</span>
+     <span class="k">do</span> iter = 1, 100
+        c = (a + b) / 2.0
+        fc = c**3 - c - 2.0
+        <span class="k">write</span>(*,<span class="s">'(I5,3F12.6)'</span>) iter, a, b, c
+        <span class="k">if</span> (fc == 0.0 .<span class="k">or</span>. (b - a)/2.0 &lt; tol) <span class="k">exit</span>
+        <span class="k">if</span> (fa*fc &lt; 0.0) <span class="k">then</span>
+           b = c                 <span class="c">! kok sol yarida</span>
+        <span class="k">else</span>
+           a = c                 <span class="c">! kok sag yarida</span>
+           fa = fc
+        <span class="k">end</span> <span class="k">if</span>
+     <span class="k">end</span> <span class="k">do</span>
+     <span class="k">write</span>(*,*) <span class="s">'Kok yaklasik olarak: '</span>, c
+     <span class="k">write</span>(*,*) <span class="s">'f(kok) = '</span>, fc
+  <span class="k">end</span> <span class="k">if</span>
+<span class="k">end</span> <span class="k">program</span> bisection</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>f(x)<select id="f8s"></select></label><label>a<input id="a8" type="number" step="any" value="1"></label><label>b<input id="b8" type="number" step="any" value="2"></label><label>Tolerans<input id="t8" type="number" step="any" value="0.0001"></label><button class="go" id="go8">Çalıştır</button></div>
+<svg class="plot" id="p8"></svg>
+<pre class="term" id="o8"></pre>
+</div>
+<nav class="pn"><a href="#konu-7">← Matris işlemleri</a><a href="#konu-9">Diskriminant →</a></nav>
+</section>
+
+<!-- 9 -->
+<section class="view topic" id="konu-9" data-g="a">
+<div class="th"><div><p class="grp">Kök bulma</p><h2>Diskriminant ile kök bulma</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>ax² + bx + c = 0 (a ≠ 0) ikinci derece denkleminin kökleri diskriminanta göre belirlenir:</p>
+<span class="f">Δ = b² − 4ac        x₁,₂ = (−b ± √Δ) / (2a)</span>
+<ul>
+<li><b>Δ &gt; 0:</b> iki farklı reel kök</li>
+<li><b>Δ = 0:</b> çakışık (çift) kök, x = −b/(2a)</li>
+<li><b>Δ &lt; 0:</b> reel kök yok; karmaşık eşlenik kökler: −b/(2a) ± i·√(−Δ)/(2a)</li>
+</ul>
+<p><b>Karekök hesabı:</b> Heron (Babil) yöntemiyle x'i tekrar tekrar <code>x = 0.5*(x + s/x)</code> ile güncellersek x → √s olur. Aslında bu, x² − s = 0 denklemine uygulanmış Newton–Raphson yöntemidir (Newton–Raphson konusu).</p>
+<p class="note">Fizik örneği: yukarı atılan cismin y(t) = y₀ + v₀t − ½gt² = 0 anı, yani yere düşme zamanı bu yöntemle bulunur.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> diskriminant
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: a, b, c, delta, s, r, x1, x2
+  <span class="k">integer</span> :: k
+
+  <span class="k">write</span>(*,*) <span class="s">'a, b, c katsayilarini girin (a x^2 + b x + c = 0):'</span>
+  <span class="k">read</span>(*,*) a, b, c
+
+  <span class="k">if</span> (a == 0.0) <span class="k">then</span>
+     <span class="k">write</span>(*,*) <span class="s">'a = 0 iken denklem ikinci dereceden degildir.'</span>
+  <span class="k">else</span>
+     delta = b*b - 4.0*a*c
+     <span class="k">write</span>(*,*) <span class="s">'Diskriminant = '</span>, delta
+
+     <span class="c">! Diskriminantin mutlak degerinin karekoku (Heron yontemi)</span>
+     s = delta
+     <span class="k">if</span> (s &lt; 0.0) s = -s
+     r = s
+     <span class="k">if</span> (s &gt; 0.0) <span class="k">then</span>
+        <span class="k">do</span> k = 1, 50
+           r = 0.5*(r + s/r)
+        <span class="k">end</span> <span class="k">do</span>
+     <span class="k">end</span> <span class="k">if</span>
+
+     <span class="k">if</span> (delta &gt; 0.0) <span class="k">then</span>
+        x1 = (-b + r) / (2.0*a)
+        x2 = (-b - r) / (2.0*a)
+        <span class="k">write</span>(*,*) <span class="s">'Iki farkli reel kok: '</span>, x1, x2
+     <span class="k">else</span> <span class="k">if</span> (delta == 0.0) <span class="k">then</span>
+        x1 = -b / (2.0*a)
+        <span class="k">write</span>(*,*) <span class="s">'Cakisik (cift) kok: '</span>, x1
+     <span class="k">else</span>
+        <span class="k">write</span>(*,*) <span class="s">'Karmasik kokler: '</span>, -b/(2.0*a), <span class="s">' +/- '</span>, r/(2.0*a), <span class="s">' i'</span>
+     <span class="k">end</span> <span class="k">if</span>
+  <span class="k">end</span> <span class="k">if</span>
+<span class="k">end</span> <span class="k">program</span> diskriminant</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>a<input id="a9" type="number" step="any" value="1"></label><label>b<input id="b9" type="number" step="any" value="-3"></label><label>c<input id="c9" type="number" step="any" value="2"></label><button class="go" id="go9">Kökleri bul</button></div>
+<svg class="plot" id="p9"></svg>
+<pre class="term" id="o9"></pre>
+</div>
+<nav class="pn"><a href="#konu-8">← Bisection</a><a href="#konu-10">Newton-Raphson →</a></nav>
+</section>
+
+<!-- 10 -->
+<section class="view topic" id="konu-10" data-g="a">
+<div class="th"><div><p class="grp">Kök bulma</p><h2>Newton–Raphson yöntemi</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Bir başlangıç tahmini x₀'dan başlanır. O noktada eğriye <b>teğet</b> çizilir; teğetin x eksenini kestiği nokta yeni tahmin olur:</p>
+<span class="f">xₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)</span>
+<p>|xₙ₊₁ − xₙ| tolerans değerinden küçük olunca durulur. Mutlak değer için farkı alıp negatifse işaretini çeviriyoruz: <code>if (fark &lt; 0.0) fark = -fark</code>.</p>
+<ul>
+<li><b>Avantajı:</b> Köke yakın başlandığında çok hızlı (karesel) yakınsar; her adımda doğru basamak sayısı kabaca ikiye katlanır. Bisection'ın 20 adımda yaptığını 4–5 adımda yapar.</li>
+<li><b>Dezavantajı:</b> Türevin bilinmesi gerekir. f′(x) = 0 olan bir noktaya gelinirse bölme hatası olur; kötü başlangıçta ıraksayabilir.</li>
+</ul>
+<p>Deneme alanında aynı fonksiyonu bisection'la karşılaştırabilirsin; adım sayısındaki farka dikkat et. x³ − x − 2 için x₀ = 0.57 gibi türevin sıfıra yakın olduğu bir değer dene: yöntemin nasıl savrulduğunu görürsün.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> newton_raphson
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: x, xyeni, tol, fark, fx, dfx
+  <span class="k">integer</span> :: iter
+
+  <span class="k">write</span>(*,*) <span class="s">'Baslangic tahmini x0 ve tolerans girin:'</span>
+  <span class="k">read</span>(*,*) x, tol
+
+  <span class="k">write</span>(*,*) <span class="s">' iter       x_yeni        |fark|'</span>
+  <span class="k">do</span> iter = 1, 100
+     fx  = x**3 - x - 2.0          <span class="c">! f(x)</span>
+     dfx = 3.0*x**2 - 1.0          <span class="c">! f'(x)</span>
+     <span class="k">if</span> (dfx == 0.0) <span class="k">then</span>
+        <span class="k">write</span>(*,*) <span class="s">'Turev sifir oldu, yontem devam edemez.'</span>
+        <span class="k">exit</span>
+     <span class="k">end</span> <span class="k">if</span>
+     xyeni = x - fx/dfx
+     fark = xyeni - x
+     <span class="k">if</span> (fark &lt; 0.0) fark = -fark  <span class="c">! mutlak deger</span>
+     <span class="k">write</span>(*,<span class="s">'(I5,2F14.8)'</span>) iter, xyeni, fark
+     x = xyeni
+     <span class="k">if</span> (fark &lt; tol) <span class="k">exit</span>
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Kok yaklasik olarak: '</span>, x
+<span class="k">end</span> <span class="k">program</span> newton_raphson</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>f(x)<select id="f10s"></select></label><label>x₀<input id="x10" type="number" step="any" value="1"></label><label>Tolerans<input id="t10" type="number" step="any" value="0.000001"></label><button class="go" id="go10">Çalıştır</button></div>
+<svg class="plot" id="p10"></svg>
+<pre class="term" id="o10"></pre>
+</div>
+<nav class="pn"><a href="#konu-9">← Diskriminant</a><a href="#konu-11">Sayısal türev →</a></nav>
+</section>
+
+<!-- 11 -->
+<section class="view topic" id="konu-11" data-g="g">
+<div class="th"><div><p class="grp">Türev, integral, seriler</p><h2>Geri türev, ileri türev ve 3 düğüm noktası yöntemi</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Türevin tanımındaki limiti küçük ama sıfır olmayan bir h adımıyla yaklaşık hesaplarız. Fizikte konumdan hız, hızdan ivme bulmak tam olarak budur: v = dx/dt.</p>
+<span class="f">İleri fark :  f′(x) ≈ [f(x+h) − f(x)] / h           hata ~ h
+Geri fark  :  f′(x) ≈ [f(x) − f(x−h)] / h           hata ~ h</span>
+<p><b>3 düğüm noktası yöntemleri</b> üç noktadaki fonksiyon değerini kullanır ve hatası <b>h²</b> ile orantılıdır; yani h'yi yarıya indirince hata dörtte birine düşer:</p>
+<span class="f">Merkezi (3 nokta) : f′(x) ≈ [f(x+h) − f(x−h)] / (2h)
+İleri 3 nokta     : f′(x) ≈ [−3f(x) + 4f(x+h) − f(x+2h)] / (2h)
+Geri 3 nokta      : f′(x) ≈ [3f(x) − 4f(x−h) + f(x−2h)] / (2h)</span>
+<p>Merkezi formül en sık kullanılandır. İleri/geri 3 nokta formülleri, veri tablosunun başında ya da sonunda olduğumuzda (bir tarafta nokta olmadığında) kullanılır.</p>
+<p class="note">Örnek fonksiyon f(x) = x³ − 2x² + 1, gerçek türevi f′(x) = 3x² − 4x. h'yi aşırı küçültmek (10⁻¹⁰ gibi) yuvarlama hatası yüzünden sonucu bozar.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> sayisal_turev
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: x, h, u, f0, f1, f2, fm1, fm2
+  <span class="k">real</span> :: ileri, geri, merkez, ileri3, geri3, gercek
+
+  <span class="k">write</span>(*,*) <span class="s">'Turevin alinacagi nokta x ve adim h girin:'</span>
+  <span class="k">read</span>(*,*) x, h
+
+  <span class="c">! f(x) = x**3 - 2x**2 + 1 fonksiyonunun bes noktadaki degerleri</span>
+  u = x
+  f0 = u**3 - 2.0*u**2 + 1.0
+  u = x + h
+  f1 = u**3 - 2.0*u**2 + 1.0
+  u = x + 2.0*h
+  f2 = u**3 - 2.0*u**2 + 1.0
+  u = x - h
+  fm1 = u**3 - 2.0*u**2 + 1.0
+  u = x - 2.0*h
+  fm2 = u**3 - 2.0*u**2 + 1.0
+
+  <span class="c">! 2 noktali formuller, hata h ile orantili</span>
+  ileri = (f1 - f0) / h
+  geri  = (f0 - fm1) / h
+
+  <span class="c">! 3 dugum noktasi formulleri, hata h^2 ile orantili</span>
+  merkez = (f1 - fm1) / (2.0*h)
+  ileri3 = (-3.0*f0 + 4.0*f1 - f2) / (2.0*h)
+  geri3  = ( 3.0*f0 - 4.0*fm1 + fm2) / (2.0*h)
+
+  gercek = 3.0*x**2 - 4.0*x        <span class="c">! karsilastirma icin gercek turev</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Ileri fark         : '</span>, ileri
+  <span class="k">write</span>(*,*) <span class="s">'Geri fark          : '</span>, geri
+  <span class="k">write</span>(*,*) <span class="s">'Merkezi (3 nokta)  : '</span>, merkez
+  <span class="k">write</span>(*,*) <span class="s">'Ileri 3 nokta      : '</span>, ileri3
+  <span class="k">write</span>(*,*) <span class="s">'Geri 3 nokta       : '</span>, geri3
+  <span class="k">write</span>(*,*) <span class="s">'Analitik turev     : '</span>, gercek
+<span class="k">end</span> <span class="k">program</span> sayisal_turev</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>f(x)<select id="f11s"></select></label><label>x<input id="x11" type="number" step="any" value="2"></label><label>h<input id="h11" type="number" step="any" value="0.1"></label><button class="go" id="go11">Hesapla</button></div>
+<svg class="plot" id="p11"></svg>
+<pre class="term" id="o11"></pre>
+</div>
+<nav class="pn"><a href="#konu-10">← Newton-Raphson</a><a href="#konu-12">İntegral →</a></nav>
+</section>
+
+<!-- 12 -->
+<section class="view topic" id="konu-12" data-g="g">
+<div class="th"><div><p class="grp">Türev, integral, seriler</p><h2>Sayısal integral hesabı</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>∫ₐᵇ f(x) dx, eğrinin altında kalan alandır. [a, b] aralığını n eşit parçaya böleriz: <b>h = (b − a)/n</b>, noktalar xᵢ = a + i·h.</p>
+<p><b>Dikdörtgen (orta nokta) kuralı:</b> Her parçada yükseklik olarak orta noktadaki değer alınır.</p>
+<span class="f">I ≈ h · [f(x₀+h/2) + f(x₁+h/2) + … + f(xₙ₋₁+h/2)]</span>
+<p><b>Yamuk kuralı:</b> Her parça bir yamuk gibi düşünülür. Uç noktalar yarım, iç noktalar tam ağırlık alır:</p>
+<span class="f">I ≈ h · [ ½f(x₀) + f(x₁) + … + f(xₙ₋₁) + ½f(xₙ) ]</span>
+<p><b>Simpson 1/3 kuralı:</b> Her iki parçaya bir parabol oturtulur; n <b>çift</b> olmalıdır. Ağırlıklar 1, 4, 2, 4, 2, …, 4, 1 şeklindedir:</p>
+<span class="f">I ≈ (h/3) · [ f(x₀) + 4f(x₁) + 2f(x₂) + 4f(x₃) + … + 4f(xₙ₋₁) + f(xₙ) ]</span>
+<p>İndisin tek mi çift mi olduğunu <code>i - (i/2)*2</code> ile anlıyoruz. Simpson, 3. dereceye kadar polinomlarda <b>tam</b> sonuç verir.</p>
+<p class="note">Fizik örneği: Yay kuvveti F(x) = kx ise 0'dan x'e yapılan iş W = ∫F dx = ½kx². Deneme alanındaki "4x (yay, k = 4)" seçeneğiyle bunu kontrol edebilirsin.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> integral
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: a, b, h, x, top, dikdortgen, yamuk, simpson
+  <span class="k">integer</span> :: i, n
+
+  <span class="k">write</span>(*,*) <span class="s">'Alt sinir a, ust sinir b ve aralik sayisi n girin:'</span>
+  <span class="k">read</span>(*,*) a, b, n
+  h = (b - a) / n
+
+  <span class="c">! Integrali alinan fonksiyon: f(x) = x**2</span>
+
+  <span class="c">! 1) Dikdortgen (orta nokta) kurali</span>
+  top = 0.0
+  <span class="k">do</span> i = 0, n-1
+     x = a + i*h + h/2.0
+     top = top + x**2
+  <span class="k">end</span> <span class="k">do</span>
+  dikdortgen = top*h
+
+  <span class="c">! 2) Yamuk kurali</span>
+  top = 0.5*(a**2 + b**2)
+  <span class="k">do</span> i = 1, n-1
+     x = a + i*h
+     top = top + x**2
+  <span class="k">end</span> <span class="k">do</span>
+  yamuk = top*h
+
+  <span class="k">write</span>(*,*) <span class="s">'Dikdortgen : '</span>, dikdortgen
+  <span class="k">write</span>(*,*) <span class="s">'Yamuk      : '</span>, yamuk
+
+  <span class="c">! 3) Simpson 1/3 kurali (n cift olmali)</span>
+  <span class="k">if</span> (n - (n/2)*2 /= 0) <span class="k">then</span>
+     <span class="k">write</span>(*,*) <span class="s">'Simpson icin n cift olmalidir.'</span>
+  <span class="k">else</span>
+     top = a**2 + b**2
+     <span class="k">do</span> i = 1, n-1
+        x = a + i*h
+        <span class="k">if</span> (i - (i/2)*2 == 1) <span class="k">then</span>
+           top = top + 4.0*x**2      <span class="c">! tek indisler</span>
+        <span class="k">else</span>
+           top = top + 2.0*x**2      <span class="c">! cift indisler</span>
+        <span class="k">end</span> <span class="k">if</span>
+     <span class="k">end</span> <span class="k">do</span>
+     simpson = top*h/3.0
+     <span class="k">write</span>(*,*) <span class="s">'Simpson 1/3: '</span>, simpson
+  <span class="k">end</span> <span class="k">if</span>
+<span class="k">end</span> <span class="k">program</span> integral</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>f(x)<select id="f12s"></select></label><label>a<input id="a12" type="number" step="any" value="0"></label><label>b<input id="b12" type="number" step="any" value="3"></label><label>n<input id="n12" type="number" value="6" min="1" max="2000"></label><button class="go" id="go12">Hesapla</button></div>
+<svg class="plot" id="p12"></svg>
+<pre class="term" id="o12"></pre>
+</div>
+<nav class="pn"><a href="#konu-11">← Sayısal türev</a><a href="#konu-13">Xrms →</a></nav>
+</section>
+
+<!-- 13 -->
+<section class="view topic" id="konu-13" data-g="g">
+<div class="th"><div><p class="grp">Türev, integral, seriler</p><h2>Xrms (karekök ortalama kare) hesabı</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p><b>RMS (root mean square)</b> değeri, işareti değişen büyüklüklerin "etkin" büyüklüğünü verir. Adı işlem sırasını anlatır: önce <b>kare</b> al, sonra <b>ortalama</b>sını al, en son <b>karekök</b>ünü al.</p>
+<span class="f">X_rms = √[ (x₁² + x₂² + … + x_N²) / N ]</span>
+<p>Neden aritmetik ortalama değil? Bir sinüs dalgasında pozitif ve negatif değerler birbirini götürür, ortalama sıfır çıkar; RMS ise sıfırdan farklıdır. Prizdeki 220 V aslında RMS değeridir; tepe değeri yaklaşık 311 V'tur. Sinüs için X_rms = X_tepe / √2 ≈ 0.707·X_tepe.</p>
+<p>Fizikte gaz moleküllerinin v_rms hızı, alternatif akım ve titreşim genliği bu yolla hesaplanır.</p>
+<p><b>Koddaki fikir:</b> Kareler toplamını döngüyle, karekökü diskriminant konusundaki Heron yöntemiyle buluyoruz.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> xrms_hesabi
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">integer</span> :: i, n, k
+  <span class="k">real</span> :: x(100)
+  <span class="k">real</span> :: kareler, ortalama, rms
+
+  <span class="k">write</span>(*,*) <span class="s">'Kac veri girilecek? (en fazla 100)'</span>
+  <span class="k">read</span>(*,*) n
+  <span class="k">write</span>(*,*) <span class="s">'Verileri girin:'</span>
+  <span class="k">read</span>(*,*) (x(i), i = 1, n)
+
+  kareler = 0.0
+  <span class="k">do</span> i = 1, n
+     kareler = kareler + x(i)*x(i)
+  <span class="k">end</span> <span class="k">do</span>
+  ortalama = kareler / n
+
+  <span class="c">! Karekok: Heron yontemi</span>
+  rms = ortalama
+  <span class="k">if</span> (ortalama &gt; 0.0) <span class="k">then</span>
+     <span class="k">do</span> k = 1, 50
+        rms = 0.5*(rms + ortalama/rms)
+     <span class="k">end</span> <span class="k">do</span>
+  <span class="k">end</span> <span class="k">if</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Kareler toplami    : '</span>, kareler
+  <span class="k">write</span>(*,*) <span class="s">'Kareler ortalamasi : '</span>, ortalama
+  <span class="k">write</span>(*,*) <span class="s">'Xrms               : '</span>, rms
+<span class="k">end</span> <span class="k">program</span> xrms_hesabi</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<label style="font-size:14px;font-weight:600">Veriler (boşluk veya virgülle ayır)<textarea id="x13">3 -4 5 -2 6 -1</textarea></label>
+<div class="row" style="margin-top:10px"><button class="go" id="go13">Hesapla</button><button class="go alt" id="ac13">AC gerilim örneği (tepe 311 V)</button></div>
+<pre class="term" id="o13"></pre>
+</div>
+<nav class="pn"><a href="#konu-12">← İntegral</a><a href="#konu-14">Taylor serisi →</a></nav>
+</section>
+
+<!-- 14 -->
+<section class="view topic" id="konu-14" data-g="g">
+<div class="th"><div><p class="grp">Türev, integral, seriler</p><h2>Taylor serisi uygulaması</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Türevleri bilinen bir fonksiyon, bir nokta etrafında sonsuz polinom toplamı olarak yazılabilir. x = 0 etrafındaki açılım (Maclaurin serisi):</p>
+<span class="f">f(x) = f(0) + f′(0)·x + f″(0)·x²/2! + f‴(0)·x³/3! + …</span>
+<span class="f">eˣ    = 1 + x + x²/2! + x³/3! + x⁴/4! + …
+sin x = x − x³/3! + x⁵/5! − x⁷/7! + …
+cos x = 1 − x²/2! + x⁴/4! − x⁶/6! + …</span>
+<p><b>Akıllı terim hesabı:</b> Her terimi baştan xᵏ/k! diye hesaplamak hem yavaş hem de faktöriyel taşmasına açıktır. Bunun yerine bir önceki terimden yeni terimi buluruz:</p>
+<span class="f">eˣ    :  terim = terim · x / k
+sin x :  terim = −terim · x² / ((2k)(2k+1))
+cos x :  terim = −terim · x² / ((2k−1)(2k))</span>
+<p>Terim sayısı arttıkça yaklaşım iyileşir; x sıfırdan uzaklaştıkça daha fazla terim gerekir. Fizikteki küçük açı yaklaşımı (sin θ ≈ θ) aslında serinin ilk terimidir.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> taylor_serisi
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: x, terim, toplam
+  <span class="k">integer</span> :: k, n
+
+  <span class="k">write</span>(*,*) <span class="s">'x degeri ve terim sayisi n girin:'</span>
+  <span class="k">read</span>(*,*) x, n
+
+  <span class="c">! e^x = 1 + x + x^2/2! + x^3/3! + ...</span>
+  terim = 1.0
+  toplam = 1.0
+  <span class="k">write</span>(*,*) <span class="s">'   k        terim           toplam'</span>
+  <span class="k">do</span> k = 1, n-1
+     terim = terim * x / k
+     toplam = toplam + terim
+     <span class="k">write</span>(*,<span class="s">'(I4,2F16.8)'</span>) k, terim, toplam
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'e^x   yaklasik = '</span>, toplam
+
+  <span class="c">! sin(x) = x - x^3/3! + x^5/5! - ...</span>
+  terim = x
+  toplam = x
+  <span class="k">do</span> k = 1, n-1
+     terim = -terim * x * x / ((2*k)*(2*k+1))
+     toplam = toplam + terim
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'sin x yaklasik = '</span>, toplam
+
+  <span class="c">! cos(x) = 1 - x^2/2! + x^4/4! - ...</span>
+  terim = 1.0
+  toplam = 1.0
+  <span class="k">do</span> k = 1, n-1
+     terim = -terim * x * x / ((2*k-1)*(2*k))
+     toplam = toplam + terim
+  <span class="k">end</span> <span class="k">do</span>
+  <span class="k">write</span>(*,*) <span class="s">'cos x yaklasik = '</span>, toplam
+<span class="k">end</span> <span class="k">program</span> taylor_serisi</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>Fonksiyon<select id="f14s"><option value="e">eˣ</option><option value="s">sin x</option><option value="c">cos x</option></select></label><label>x<input id="x14" type="number" step="any" value="1"></label><label>Terim sayısı n<input id="n14" type="number" value="4" min="1" max="30"></label><button class="go" id="go14">Hesapla</button></div>
+<svg class="plot" id="p14"></svg>
+<pre class="term" id="o14"></pre>
+</div>
+<nav class="pn"><a href="#konu-13">← Xrms</a><a href="#konu-15">Euler 1. derece →</a></nav>
+</section>
+
+<!-- 15 -->
+<section class="view topic" id="konu-15" data-g="k">
+<div class="th"><div><p class="grp">Euler ve uygulama</p><h2>Birinci dereceden Euler hesabı</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>dy/dt = f(t, y) biçimindeki <b>birinci dereceden diferansiyel denklemi</b>, başlangıç değeri y(0) = y₀ ile sayısal olarak çözer. Türevi ileri farkla yaklaşık yazarsak:</p>
+<span class="f">[y(t+h) − y(t)] / h ≈ f(t, y)    ⟹    yₙ₊₁ = yₙ + h · f(tₙ, yₙ)</span>
+<p>Yani o anki eğimle küçük bir adım ileri gideriz, sonra yeni noktada eğimi tekrar hesaplarız. Hata adım büyüklüğü h ile orantılıdır: h'yi yarıya indirmek hatayı da yaklaşık yarıya indirir.</p>
+<p><b>Fizik örneği, radyoaktif bozunma:</b> dN/dt = −λN. Analitik çözüm N(t) = N₀e^(−λt). Euler sonucu bu eğriyle karşılaştırılır. Aynı yapı Newton'un soğuma yasası (dT/dt = −k(T − T_ortam)) ve RC devresinde kondansatörün boşalması için de geçerlidir; sadece güncelleme satırındaki ifade değişir.</p>
+<p class="note">Gerçek çözümle karşılaştırma deneme alanında yapılıyor. eˣ değeri Taylor serisiyle de hesaplanabilir.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> euler_birinci
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: t, y, h, tson, lambda
+  <span class="k">integer</span> :: i, n
+
+  <span class="k">write</span>(*,*) <span class="s">'Bozunma sabiti lambda, N0, adim h ve son zaman girin:'</span>
+  <span class="k">read</span>(*,*) lambda, y, h, tson
+
+  t = 0.0
+  n = tson/h + 0.5               <span class="c">! adim sayisi (yuvarlayarak)</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'       t          N(t)'</span>
+  <span class="k">write</span>(*,<span class="s">'(F10.3,F14.5)'</span>) t, y
+  <span class="k">do</span> i = 1, n
+     y = y + h*(-lambda*y)       <span class="c">! Euler adimi: dN/dt = -lambda*N</span>
+     t = t + h
+     <span class="k">write</span>(*,<span class="s">'(F10.3,F14.5)'</span>) t, y
+  <span class="k">end</span> <span class="k">do</span>
+<span class="k">end</span> <span class="k">program</span> euler_birinci</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>λ<input id="l15" type="number" step="any" value="0.3"></label><label>N₀<input id="n15" type="number" step="any" value="100"></label><label>Adım h<input id="h15" type="number" step="any" value="0.5"></label><label>Son zaman<input id="t15" type="number" step="any" value="10"></label><button class="go" id="go15">Çöz</button></div>
+<svg class="plot" id="p15"></svg>
+<pre class="term" id="o15"></pre>
+</div>
+<nav class="pn"><a href="#konu-14">← Taylor serisi</a><a href="#konu-16">Euler 2. derece →</a></nav>
+</section>
+
+<!-- 16 -->
+<section class="view topic" id="konu-16" data-g="k">
+<div class="th"><div><p class="grp">Euler ve uygulama</p><h2>İkinci dereceden Euler hesabı</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p>Newton'un ikinci yasası F = ma, konuma göre <b>ikinci dereceden</b> bir diferansiyel denklemdir: d²x/dt² = F/m. Euler yöntemi doğrudan ikinci türevle çalışmaz; denklemi <b>iki tane birinci dereceden</b> denkleme ayırırız:</p>
+<span class="f">dx/dt = v          dv/dt = a(x, v, t) = F/m</span>
+<p>Her adımda önce ivme hesaplanır, sonra konum ve hız güncellenir:</p>
+<span class="f">a    = F(xₙ)/m
+xₙ₊₁ = xₙ + h · vₙ
+vₙ₊₁ = vₙ + h · a</span>
+<p><b>Örnek, yay–kütle sistemi:</b> F = −kx, yani a = −(k/m)x. Gerçek çözüm x(t) = x₀cos(ωt) + (v₀/ω)sin(ωt), ω = √(k/m).</p>
+<p><b>Dikkat:</b> Basit Euler bu sistemde enerjiyi korumaz; genlik her periyotta büyür. Konum güncellenirken <b>yeni</b> hız kullanılırsa (<b>Euler–Cromer</b>: önce v, sonra x = x + h·v) enerji neredeyse korunur. Deneme alanında iki yöntemi karşılaştırabilirsin.</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> euler_ikinci
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">real</span> :: t, x, v, a, h, tson, k, m, enerji
+  <span class="k">integer</span> :: i, n
+
+  <span class="k">write</span>(*,*) <span class="s">'Kutle m, yay sabiti k, x0, v0, adim h ve son zaman girin:'</span>
+  <span class="k">read</span>(*,*) m, k, x, v, h, tson
+
+  t = 0.0
+  n = tson/h + 0.5
+
+  <span class="k">write</span>(*,*) <span class="s">'       t           x(t)        v(t)      enerji'</span>
+  <span class="k">do</span> i = 1, n
+     a = -(k/m)*x                <span class="c">! ivme: x'' = -(k/m) x</span>
+     x = x + h*v                 <span class="c">! konumu eski hizla guncelle</span>
+     v = v + h*a                 <span class="c">! hizi guncelle</span>
+     t = t + h
+     enerji = 0.5*m*v*v + 0.5*k*x*x
+     <span class="k">write</span>(*,<span class="s">'(4F12.5)'</span>) t, x, v, enerji
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="c">! Euler-Cromer icin dongudeki iki satirin yerini degistirin:</span>
+  <span class="c">!    v = v + h*a</span>
+  <span class="c">!    x = x + h*v</span>
+<span class="k">end</span> <span class="k">program</span> euler_ikinci</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>m<input id="m16" type="number" step="any" value="1"></label><label>k<input id="k16" type="number" step="any" value="4"></label><label>x₀<input id="x16" type="number" step="any" value="1"></label><label>v₀<input id="v16" type="number" step="any" value="0"></label><label>Adım h<input id="h16" type="number" step="any" value="0.05"></label><label>Son zaman<input id="t16" type="number" step="any" value="10"></label><label>Yöntem<select id="y16"><option value="e">Euler</option><option value="c">Euler–Cromer</option></select></label><button class="go" id="go16">Çöz</button></div>
+<svg class="plot" id="p16"></svg>
+<pre class="term" id="o16"></pre>
+</div>
+<nav class="pn"><a href="#konu-15">← Euler 1. derece</a><a href="#konu-17">Asal toplam →</a></nav>
+</section>
+
+<!-- 17 -->
+<section class="view topic" id="konu-17" data-g="k">
+<div class="th"><div><p class="grp">Euler ve uygulama</p><h2>Asal sayıların toplamı</h2></div></div>
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<p><b>Asal sayı:</b> 1'den büyük olup yalnızca 1'e ve kendisine bölünebilen sayıdır: 2, 3, 5, 7, 11, 13… 1 asal değildir, 2 tek çift asaldır.</p>
+<p><b>Asallık testi:</b> i sayısı için 2'den başlayarak bölenler denenir. Bölünüp bölünmediğini <code>i - (i/j)*j == 0</code> ile anlarız. Bir bölen bulunursa sayı asal değildir ve <code>exit</code> ile döngüden çıkılır.</p>
+<p><b>Hızlandırma:</b> i'nin bir böleni varsa en az biri √i'den küçük veya eşittir. Bu yüzden j'yi i'ye kadar değil, <b>j·j ≤ i</b> olana kadar denemek yeterlidir.</p>
+<p>Asal bulunan her sayı toplama eklenir ve sayaç bir artırılır. Kontrol için: 10'a kadar asalların toplamı 2+3+5+7 = 17, 100'e kadar toplam 1060 (25 asal).</p>
+</div>
+<h3>Fortran 90/95 kodu</h3>
+<div class="code"><button class="copy" type="button">Kopyala</button><pre><span class="k">program</span> asal_toplam
+  <span class="k">implicit</span> <span class="k">none</span>
+  <span class="k">integer</span> :: n, i, j, toplam, sayac, asal
+
+  <span class="k">write</span>(*,*) <span class="s">'Ust sinir N girin:'</span>
+  <span class="k">read</span>(*,*) n
+
+  toplam = 0
+  sayac = 0
+  <span class="k">do</span> i = 2, n
+     asal = 1                         <span class="c">! 1: asal, 0: asal degil</span>
+     <span class="k">do</span> j = 2, i-1
+        <span class="k">if</span> (j*j &gt; i) <span class="k">exit</span>            <span class="c">! karekoke kadar denemek yeterli</span>
+        <span class="k">if</span> (i - (i/j)*j == 0) <span class="k">then</span>   <span class="c">! i, j ile tam bolunuyor mu</span>
+           asal = 0
+           <span class="k">exit</span>
+        <span class="k">end</span> <span class="k">if</span>
+     <span class="k">end</span> <span class="k">do</span>
+     <span class="k">if</span> (asal == 1) <span class="k">then</span>
+        toplam = toplam + i
+        sayac = sayac + 1
+        <span class="k">write</span>(*,*) i
+     <span class="k">end</span> <span class="k">if</span>
+  <span class="k">end</span> <span class="k">do</span>
+
+  <span class="k">write</span>(*,*) <span class="s">'Asal sayi adedi        : '</span>, sayac
+  <span class="k">write</span>(*,*) <span class="s">'Asal sayilarin toplami : '</span>, toplam
+<span class="k">end</span> <span class="k">program</span> asal_toplam</pre></div>
+<h3>Dene</h3>
+<div class="lab">
+<div class="row"><label>N<input id="n17" type="number" value="100" min="2" max="100000"></label><button class="go" id="go17">Asalları bul</button></div>
+<pre class="term" id="o17"></pre>
+<div class="primes" id="g17"></div>
+</div>
+<nav class="pn"><a href="#konu-16">← Euler 2. derece</a><a href="#">Ana sayfa →</a></nav>
+</section>
+
+</div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const V=i=>parseFloat($(i).value);
+const I=i=>parseInt($(i).value,10);
+const fx=(x,d=6)=>{if(!isFinite(x))return String(x);const v=Math.abs(x)<5*10**(-d-1)?0:x;return v.toFixed(d)};
+const P=(s,w)=>String(s).padStart(w);
+const say=(id,t)=>{$(id).textContent=t};
+
+const T=[[1,'İkili sayılar','r'],[2,'Do döngüsü','r'],[3,'Faktöriyel','r'],[4,'Tek / çift','r'],[5,'Sayı kıyaslama','r'],[18,'Function','r'],[19,'Character','r'],[6,'Matris yazdırma','b'],[7,'Matris işlemleri','b'],[8,'Bisection','a'],[9,'Diskriminant','a'],[10,'Newton-Raphson','a'],[11,'Sayısal türev','g'],[12,'İntegral','g'],[13,'Xrms','g'],[14,'Taylor serisi','g'],[15,'Euler 1. derece','k'],[16,'Euler 2. derece','k'],[17,'Asal toplam','k']];
+const G={r:'Temeller',b:'Matrisler',a:'Kök bulma',g:'Türev, integral, seriler',k:'Euler ve uygulama'};
+const C={r:'var(--blue)',b:'var(--blue)',a:'var(--blue)',g:'var(--blue)',k:'var(--blue)'};
+document.documentElement.classList.add('js');
+
+/* kopyala düğmeleri */
+document.querySelectorAll('.code').forEach(box=>{const b=box.querySelector('.copy'),pre=box.querySelector('pre');
+  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Kopyalandı'}catch(e){const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Seçildi, Ctrl+C'}setTimeout(()=>b.textContent='Kopyala',1800)});
+});
+
+/* grafik çizici */
+const nice=s=>{const p=10**Math.floor(Math.log10(s)),q=s/p;return (q<1.5?1:q<3?2:q<7?5:10)*p};
+function plot(id,series,o={}){
+  const svg=$(id),W=svg.clientWidth||640,H=o.h||280;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const xs=[],ys=[];series.forEach(s=>s.pts.forEach(p=>{if(isFinite(p[0])&&isFinite(p[1])){xs.push(p[0]);ys.push(p[1])}}));
+  if(!xs.length){svg.innerHTML='';return}
+  let x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs),y0=o.y0??Math.min(...ys,0),y1=o.y1??Math.max(...ys,0);
+  if(x1===x0)x1=x0+1;if(y1===y0){y1+=1;y0-=1}
+  if(o.y0===undefined){const pd=(y1-y0)*.08;y0-=pd;y1+=pd}
+  const L=52,R=18,Tp=14,B=28,X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>Tp+(y1-y)/(y1-y0)*(H-Tp-B);
+  let g=`<defs><clipPath id="c-${id}"><rect x="${L}" y="${Tp}" width="${W-L-R}" height="${H-Tp-B}"/></clipPath></defs>`;
+  const tk=(a,b,n)=>{const st=nice((b-a)/n),r=[];for(let v=Math.ceil(a/st)*st;v<=b+st*1e-9;v+=st)r.push(+v.toFixed(10));return r};
+  tk(y0,y1,5).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${+v.toPrecision(4)}</text>`});
+  tk(x0,x1,Math.max(3,Math.floor(W/90))).forEach(v=>{g+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle">${+v.toPrecision(4)}</text>`});
+  if(y0<0&&y1>0)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/>`;
+  g+=`<g clip-path="url(#c-${id})">`;
+  series.forEach(s=>{
+    if(s.poly){s.poly.forEach(pl=>{g+=`<polygon points="${pl.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${s.color}" fill-opacity=".18" stroke="${s.color}" stroke-width="1.5"/>`});return}
+    if(s.segs){s.segs.forEach(q=>{g+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(q[2])}" y2="${Y(q[3])}" stroke="${s.color}" stroke-width="1.5" stroke-dasharray="4 3"/>`});}
+    const ok=s.pts.filter(p=>isFinite(p[1]));
+    if(!s.dotsOnly&&ok.length)g+=`<path d="${ok.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="${s.w||2.5}" ${s.dash?'stroke-dasharray="6 5"':''}/>`;
+    if(s.dots)ok.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${s.color}"/>`});
+  });
+  g+='</g>';
+  series.forEach((s,k)=>{if(!s.label)return;g+=`<text x="${W-R-6}" y="${Tp+16+k*16}" text-anchor="end" style="fill:${s.color};font-weight:700">${s.label}</text>`});
+  svg.innerHTML=g;
+}
+const rng=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+
+const RUN={};
+
+/* 1 ikili */
+RUN[1]=()=>{
+  const a=$('b1a').value.trim(),b=$('b1b').value.trim();
+  if(!/^[01]{1,18}$/.test(a)||!/^[01]{1,18}$/.test(b))return say('o1','Hata: yalnızca 0 ve 1 rakamları, en fazla 18 basamak girin.');
+  const A=[...a].reverse().map(Number),B=[...b].reverse().map(Number),na=parseInt(a,2),nb=parseInt(b,2);
+  let o=`A = ${a}₂ = ${na}   B = ${b}₂ = ${nb}\n\nTOPLAMA (sağdan sola)\nBasamak  A  B  Gelen elde  Bit  Yeni elde\n`;
+  let e=0,res=[];const L=Math.max(A.length,B.length);
+  for(let i=0;i<L||e;i++){const x=A[i]||0,y=B[i]||0,t=x+y+e,ne=Math.floor(t/2),bit=t-ne*2;o+=`${P(i,7)}  ${x}  ${y}  ${P(e,10)}  ${P(bit,3)}  ${P(ne,9)}\n`;res.unshift(bit);e=ne}
+  const s=res.join('').replace(/^0+(?=.)/,'');o+=`A + B = ${s}₂ = ${parseInt(s,2)}  (kontrol: ${na} + ${nb} = ${na+nb})\n\n`;
+  let X=A,Yb=B,neg=false;if(na<nb){X=B;Yb=A;neg=true}
+  o+=`ÇIKARMA ${neg?'(A < B olduğu için B − A hesaplanıp başına − konur)':''}\nBasamak  Üst  Alt  Ödünç  Sonuç bit  Yeni ödünç\n`;
+  let bo=0;res=[];
+  for(let i=0;i<X.length;i++){const x=X[i],y=Yb[i]||0;let t=x-y-bo,nb2=0;if(t<0){t+=2;nb2=1}o+=`${P(i,7)}  ${P(x,3)}  ${P(y,3)}  ${P(bo,5)}  ${P(t,9)}  ${P(nb2,10)}\n`;res.unshift(t);bo=nb2}
+  const f=res.join('').replace(/^0+(?=.)/,'');o+=`A − B = ${neg?'-':''}${f}₂ = ${neg?'-':''}${parseInt(f,2)}  (kontrol: ${na} − ${nb} = ${na-nb})`;
+  say('o1',o);
+};
+RUN['1b']=()=>{let n=I('d1');if(!(n>=0)||n>1e15)return say('o1b','0 ile 10^15 arasında bir tam sayı girin.');
+  if(n===0)return say('o1b','0 = 0₂');let o='',bits=[],p=n;
+  while(p>0){const q=Math.floor(p/2),r=p-q*2;o+=`${P(p,10)} / 2 = ${P(q,10)}   kalan ${r}\n`;bits.unshift(r);p=q}
+  say('o1b',o+`\nKalanlar aşağıdan yukarı okunur: ${n} = ${bits.join('')}₂`)};
+
+/* 2 do döngüsü */
+RUN[2]=()=>{const s=I('s2'),e=I('e2'),st=I('st2');if([s,e,st].some(isNaN))return say('o2','Tüm değerleri girin.');
+  if(st===0)return say('o2','Artış 0 olamaz (Fortran hata verir).');
+  const cnt=Math.max(0,Math.floor((e-s+st)/st));let o=`do i = ${s}, ${e}, ${st}   → döngü ${cnt} kez çalışır\n\n`,t=0;
+  for(let k=0,i=s;k<cnt;k++,i+=st){t+=i;if(k<200)o+=`i = ${P(i,6)}    ara toplam = ${P(t,10)}\n`;else if(k===200)o+='... (ilk 200 adım gösterildi)\n'}
+  o+=`\nToplam = ${t}`;if(s===1&&st===1&&e>0)o+=`\nGauss kontrolü: n(n+1)/2 = ${e}·${e+1}/2 = ${e*(e+1)/2}`;
+  if(cnt===0)o+='\nDöngü koşulu baştan sağlanmadığı için içi hiç çalışmadı.';say('o2',o)};
+
+/* 3 faktöriyel */
+RUN[3]=()=>{const n=I('n3');if(isNaN(n))return;if(n<0)return say('o3','Negatif sayının faktöriyeli tanımsızdır.');if(n>100)return say('o3','Bu örnekte en fazla 100 girin.');
+  let f=1n,o='   i                  f = f * i\n';for(let i=1;i<=n;i++){f*=BigInt(i);o+=`${P(i,4)}   ${P(f.toString(),30)}\n`}
+  o+=`\n${n}! = ${f}`;
+  if(n>20)o+=`\n\nUyarı: 20'den büyük n için integer(kind=8) taşar; Fortran'da yanlış sonuç alırsın.\nreal ile yaklaşık değer: ${Number(f).toExponential(6)}`;
+  else if(n>12)o+=`\n\nNot: Bu sonuç varsayılan integer (4 bayt) sınırını aşar; kind=8 gerekli.`;
+  say('o3',o)};
+
+/* 4 tek çift */
+RUN[4]=()=>{const n=I('n4'),M=I('m4');if(isNaN(n))return;const q=Math.trunc(n/2),k=n-q*2;
+  let o=`n/2 (tam sayı bölmesi) = ${q}\nkalan = n - (n/2)*2 = ${n} - (${q})*2 = ${k}\n→ ${n} ${k===0?'ÇİFT':'TEK'} sayıdır.\n`;
+  if(M>0){const tek=[],cift=[];for(let i=1;i<=M;i++)(i-Math.trunc(i/2)*2===0?cift:tek).push(i);
+    o+=`\n1..${M} arasında\nTek  (${tek.length} adet): ${tek.slice(0,60).join(' ')}${tek.length>60?' ...':''}\nÇift (${cift.length} adet): ${cift.slice(0,60).join(' ')}${cift.length>60?' ...':''}`}
+  say('o4',o)};
+
+/* 5 kıyaslama */
+RUN[5]=()=>{const a=V('a5'),b=V('b5');let o='';
+  if(isNaN(a)||isNaN(b))o='a ve b girin.\n';else o+=(a>b?`${a} büyüktür ${b}   (a > b doğru)`:a<b?`${a} küçüktür ${b}   (a < b doğru)`:'Sayılar birbirine eşittir (a == b)')+'\n';
+  const x=$('l5').value.split(/[\s,;]+/).filter(Boolean).map(Number).filter(v=>!isNaN(v));
+  if(x.length){let eb=x[0],ek=x[0];o+=`\nEn büyük/en küçük arama (${x.length} sayı)\nBaşlangıç: enbuyuk = enkucuk = x(1) = ${x[0]}\n`;
+    for(let i=1;i<x.length;i++){let s=`i=${P(i+1,2)}  x=${P(x[i],7)}  `;if(x[i]>eb){eb=x[i];s+=`> enbuyuk → enbuyuk = ${eb}`}else if(x[i]<ek){ek=x[i];s+=`< enkucuk → enkucuk = ${ek}`}else s+='değişiklik yok';o+=s+'\n'}
+    o+=`\nEn büyük : ${eb}\nEn küçük : ${ek}`}
+  say('o5',o)};
+
+/* matris yardımcıları */
+function readG(box){const el=$(box),r=+el.dataset.r,c=+el.dataset.c;if(!r)return null;const M=[];for(let i=0;i<r;i++){M.push([]);for(let j=0;j<c;j++)M[i].push(parseFloat($(`${box}-${i}-${j}`).value)||0)}return M}
+function grid(box,r,c,def){const old=readG(box);let h=`<div class="mx" style="grid-template-columns:repeat(${c},minmax(0,60px))">`;
+  for(let i=0;i<r;i++)for(let j=0;j<c;j++){const v=old?.[i]?.[j]??def?.[i]?.[j]??0;h+=`<input id="${box}-${i}-${j}" type="number" step="any" value="${v}" aria-label="${box} ${i+1}. satır ${j+1}. sütun">`}
+  const el=$(box);el.innerHTML=h+'</div>';el.dataset.r=r;el.dataset.c=c}
+const opts=(id,v)=>{$(id).innerHTML=[1,2,3,4,5].map(k=>`<option${k===v?' selected':''}>${k}</option>`).join('')};
+const showM=(M,w=8,d=2)=>M.map(r=>r.map(v=>P(d<0?String(Math.round(v)):fx(v,d),w)).join('')).join('\n');
+
+/* 6 */
+opts('r6',3);opts('c6',3);
+const g6=()=>grid('g6',+$('r6').value,+$('c6').value,[[1,2,3],[4,5,6],[7,8,9]]);g6();
+$('r6').addEventListener('change',g6);$('c6').addEventListener('change',g6);
+RUN[6]=()=>{const A=readG('g6'),r=A.length,c=A[0].length;
+  let o=`Girilen matris (format '(10I5)'):\n${showM(A,5,-1)}\n\nwrite(*,*) A yazılsaydı bellekteki (sütun) sırayla gelirdi:\n`;
+  const col=[];for(let j=0;j<c;j++)for(let i=0;i<r;i++)col.push(`A(${i+1},${j+1})=${Math.round(A[i][j])}`);
+  o+=col.join('  ');say('o6',o)};
+
+/* 7 */
+opts('ra7',3);opts('ca7',3);opts('rb7',3);opts('cb7',3);
+const gA=()=>grid('gA7',+$('ra7').value,+$('ca7').value,[[1,2,3],[4,5,6],[7,8,9]]);
+const gB=()=>grid('gB7',+$('rb7').value,+$('cb7').value,[[1,0,2],[0,1,0],[3,1,1]]);gA();gB();
+['ra7','ca7'].forEach(i=>$(i).addEventListener('change',gA));['rb7','cb7'].forEach(i=>$(i).addEventListener('change',gB));
+const mul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>{let t=0;for(let k=0;k<B.length;k++)t+=A[i][k]*B[k][j];return t}));
+function op7(op){const A=readG('gA7'),B=readG('gB7'),m=A.length,n=A[0].length,p=B.length,q=B[0].length;let o='';
+  if(op==='T'){const AT=[];for(let j=0;j<n;j++){AT.push([]);for(let i=0;i<m;i++)AT[j].push(A[i][j])}o=`A (${m}×${n}) transpozu → ${n}×${m}\nAT(j,i) = A(i,j)\n\n${showM(AT)}`}
+  else if(op==='Y'){if(m!==p)o=`Yan yana birleştirme için satır sayıları eşit olmalı (A: ${m}, B: ${p}).`;else o=`[A | B]  → ${m}×${n+q}\n\n${showM(A.map((r,i)=>r.concat(B[i])))}`}
+  else if(op==='D'){if(n!==q)o=`Alt alta birleştirme için sütun sayıları eşit olmalı (A: ${n}, B: ${q}).`;else o=`[A ; B]  → ${m+p}×${n}\n\n${showM(A.concat(B))}`}
+  else if(op==='M'||op==='N'){const [X,Y,a,b]=op==='M'?[A,B,'A','B']:[B,A,'B','A'];
+    if(X[0].length!==Y.length)o=`${a} × ${b} tanımsız: ${a}'nın sütun sayısı (${X[0].length}) ${b}'nin satır sayısına (${Y.length}) eşit değil.`;
+    else{const Cm=mul(X,Y);o=`${a} (${X.length}×${X[0].length}) × ${b} (${Y.length}×${Y[0].length}) = ${X.length}×${Y[0].length}\n\n${showM(Cm)}\n\nÖrnek eleman:\nC(1,1) = ${X[0].map((v,k)=>`${v}·${Y[k][0]}`).join(' + ')} = ${Cm[0][0]}`}}
+  else if(op==='S'){const r1=I('r17'),r2=I('r27'),c1=I('c17'),c2=I('c27');
+    if(r1<1||c1<1||r2>m||c2>n||r1>r2||c1>c2)o=`Aralık geçersiz. A ${m}×${n}; 1 ≤ r1 ≤ r2 ≤ ${m} ve 1 ≤ c1 ≤ c2 ≤ ${n} olmalı.`;
+    else{const S=A.slice(r1-1,r2).map(r=>r.slice(c1-1,c2));o=`A'nın ${r1}-${r2}. satırları, ${c1}-${c2}. sütunları → ${S.length}×${S[0].length}\nS(i-r1+1, j-c1+1) = A(i,j)\n\n${showM(S)}`}}
+  say('o7',o)}
+document.querySelectorAll('#konu-7 [data-op]').forEach(b=>b.addEventListener('click',()=>op7(b.dataset.op)));
+RUN[7]=()=>op7('M');
+
+/* kök bulma fonksiyonları */
+const FN=[
+ {n:'x³ − x − 2',f:x=>x**3-x-2,d:x=>3*x*x-1,F:'x**3 - x - 2.0',D:'3.0*x**2 - 1.0'},
+ {n:'x² − 2',f:x=>x*x-2,d:x=>2*x,F:'x**2 - 2.0',D:'2.0*x'},
+ {n:'x³ − 2x − 5',f:x=>x**3-2*x-5,d:x=>3*x*x-2,F:'x**3 - 2.0*x - 5.0',D:'3.0*x**2 - 2.0'},
+ {n:'x³ − 6x² + 11x − 6',f:x=>x**3-6*x*x+11*x-6,d:x=>3*x*x-12*x+11,F:'x**3 - 6.0*x**2 + 11.0*x - 6.0',D:'3.0*x**2 - 12.0*x + 11.0'}];
+['f8s','f10s'].forEach(id=>$(id).innerHTML=FN.map((f,i)=>`<option value="${i}">${f.n}</option>`).join(''));
+
+/* 8 bisection */
+RUN[8]=()=>{const F=FN[+$('f8s').value],f=F.f;let a=V('a8'),b=V('b8');const tol=V('t8');
+  let o=`Fortran'daki ifade: ${F.F}\n\n`;
+  if(!(tol>0)||isNaN(a)||isNaN(b))return say('o8',o+'a, b ve pozitif tolerans girin.');
+  if(a>b)[a,b]=[b,a];
+  const A0=a,B0=b,pts=[];
+  if(f(a)*f(b)>0){say('o8',o+`f(a) = ${fx(f(a))}, f(b) = ${fx(f(b))}: aynı işaretli.\nAralıkta kök garanti değil; grafiğe bakıp başka aralık dene.`)}
+  else{o+=' iter           a            b            c         f(c)    (b-a)/2\n';let c;
+    for(let it=1;it<=100;it++){c=(a+b)/2;pts.push([c,f(c)]);o+=`${P(it,5)} ${P(fx(a),12)} ${P(fx(b),12)} ${P(fx(c),12)} ${P(fx(f(c)),12)} ${P(((b-a)/2).toExponential(2),10)}\n`;
+      if(f(c)===0||(b-a)/2<tol)break;if(f(a)*f(c)<0)b=c;else a=c}
+    o+=`\nKök yaklaşık olarak: ${fx(c,8)}\nf(kök) = ${f(c).toExponential(3)}`;say('o8',o)}
+  const w=B0-A0||1,xs=rng(A0-w*.5,B0+w*.5,200);
+  plot('p8',[{pts:xs.map(x=>[x,f(x)]),color:'var(--ink)',label:'f(x)'},{pts:pts,color:'var(--amber)',dots:true,dotsOnly:true,label:'orta noktalar c'},{pts:[[A0,0],[B0,0]],color:'var(--red)',w:5,label:'başlangıç aralığı'}])};
+
+/* 9 diskriminant */
+RUN[9]=()=>{const a=V('a9'),b=V('b9'),c=V('c9');if([a,b,c].some(isNaN))return say('o9','a, b, c girin.');
+  if(a===0)return say('o9','a = 0 iken denklem ikinci dereceden değildir.');
+  const D=b*b-4*a*c,her=s=>{let x=s,st=[];for(let k=1;k<=8;k++){x=.5*(x+s/x);st.push(x)}return [x,st]};
+  let o=`Δ = b² − 4ac = (${b})² − 4·(${a})·(${c}) = ${fx(D,4)}\n\n`,roots=[];
+  if(D!==0){const [r,st]=her(Math.abs(D));o+=`Heron ile √${fx(Math.abs(D),4)}:\n${st.map((v,i)=>`  adım ${i+1}: ${fx(v,8)}`).join('\n')}\n\n`;
+    if(D>0){const x1=(-b+r)/(2*a),x2=(-b-r)/(2*a);roots=[x1,x2];o+=`Δ > 0 → iki farklı reel kök\nx1 = ${fx(x1)}\nx2 = ${fx(x2)}`}
+    else{o+=`Δ < 0 → reel kök yok, karmaşık kökler\nx = ${fx(-b/(2*a))} ± ${fx(Math.abs(r/(2*a)))} i`}}
+  else{roots=[-b/(2*a)];o+=`Δ = 0 → çakışık (çift) kök\nx = −b/(2a) = ${fx(roots[0])}`}
+  say('o9',o);
+  const xv=-b/(2*a),sp=Math.max(2,roots.length?Math.abs(roots[0]-xv)*2:2),xs=rng(xv-sp,xv+sp,200);
+  plot('p9',[{pts:xs.map(x=>[x,a*x*x+b*x+c]),color:'var(--ink)',label:'ax² + bx + c'},{pts:roots.map(r=>[r,0]),color:'var(--red)',dots:true,dotsOnly:true,label:roots.length?'kökler':''}])};
+
+/* 10 newton */
+RUN[10]=()=>{const F=FN[+$('f10s').value],f=F.f,d=F.d;let x=V('x10');const tol=V('t10');
+  let o=`Fortran'daki ifadeler: f(x) = ${F.F}\n                       f'(x) = ${F.D}\n\n`;if(isNaN(x)||!(tol>0))return say('o10',o+'x0 ve pozitif tolerans girin.');
+  o+=' iter            x          f(x)         f\'(x)        x_yeni       |fark|\n';const segs=[],pts=[[x,f(x)]],x0=x;let ok=false;
+  for(let it=1;it<=50;it++){const fv=f(x),dv=d(x);if(dv===0){o+='\nTürev sıfır oldu, yöntem devam edemez.';break}
+    const xn=x-fv/dv;let fark=xn-x;if(fark<0)fark=-fark;o+=`${P(it,5)} ${P(fx(x,8),14)} ${P(fv.toExponential(3),12)} ${P(fx(dv,5),12)} ${P(fx(xn,8),14)} ${P(fark.toExponential(2),10)}\n`;
+    segs.push([x,fv,xn,0]);pts.push([xn,f(xn)]);x=xn;if(fark<tol){ok=true;break}}
+  o+=ok?`\nKök yaklaşık olarak: ${fx(x,10)}   (${segs.length} adımda)`:'\nTolerans 50 adımda sağlanamadı (ıraksama olabilir).';
+  let a=V('a8'),b=V('b8'),bi=0;if(+$('f8s').value===+$('f10s').value&&f(a)*f(b)<0){while((b-a)/2>=tol&&bi<200){const c=(a+b)/2;bi++;if(f(a)*f(c)<0)b=c;else a=c}o+=`\nKarşılaştırma: aynı tolerans için bisection (bisection konusundaki aralıkla) ${bi} adım sürer.`}
+  say('o10',o);
+  const xsAll=pts.map(p=>p[0]).filter(isFinite);let lo=Math.min(...xsAll),hi=Math.max(...xsAll);const w=Math.max(hi-lo,1);lo-=w*.3;hi+=w*.3;
+  const ys=rng(lo,hi,200).map(t=>f(t)),yr=Math.max(...pts.map(p=>Math.abs(p[1])).filter(isFinite),1)*1.3;
+  plot('p10',[{pts:rng(lo,hi,200).map((t,i)=>[t,ys[i]]),color:'var(--ink)',label:'f(x)'},{pts:pts,color:'var(--amber)',dots:true,dotsOnly:true,segs:segs,label:'teğetler ve tahminler'}],{x0:lo,x1:hi,y0:-yr,y1:yr})};
+
+/* 11 türev */
+const FD=[{n:'x³ − 2x² + 1',f:x=>x**3-2*x*x+1,d:x=>3*x*x-4*x},{n:'x³',f:x=>x**3,d:x=>3*x*x},{n:'x⁴ − x',f:x=>x**4-x,d:x=>4*x**3-1},{n:'konum x(t) = 5t − 4.9t² (atış)',f:t=>5*t-4.9*t*t,d:t=>5-9.8*t}];
+$('f11s').innerHTML=FD.map((f,i)=>`<option value="${i}">${f.n}</option>`).join('');
+RUN[11]=()=>{const F=FD[+$('f11s').value],f=F.f,x=V('x11'),h=V('h11');if(isNaN(x)||!(h>0))return say('o11','x ve pozitif h girin.');
+  const M=h=>({il:(f(x+h)-f(x))/h,ge:(f(x)-f(x-h))/h,me:(f(x+h)-f(x-h))/(2*h),i3:(-3*f(x)+4*f(x+h)-f(x+2*h))/(2*h),g3:(3*f(x)-4*f(x-h)+f(x-2*h))/(2*h)});
+  const r=M(h),g=F.d(x),nm={il:'İleri fark',ge:'Geri fark',me:'Merkezi (3 nokta)',i3:'İleri 3 nokta',g3:'Geri 3 nokta'};
+  let o=`f(x) = ${F.n}, x = ${x}, h = ${h}\n\nYöntem                    Sonuç            Hata\n`;
+  for(const k in nm)o+=`${nm[k].padEnd(20)} ${P(fx(r[k],8),14)}  ${P(Math.abs(r[k]-g).toExponential(3),12)}\n`;
+  o+=`${'Analitik türev'.padEnd(20)} ${P(fx(g,8),14)}\n\nh küçüldükçe hata (h her satırda yarıya iniyor):\n       h      ileri hata    merkezi hata\n`;
+  [h,h/2,h/4,h/8].forEach(hh=>{const q=M(hh);o+=`${P(+hh.toPrecision(4),8)}   ${P(Math.abs(q.il-g).toExponential(3),12)}   ${P(Math.abs(q.me-g).toExponential(3),12)}\n`});
+  o+='İleri farkta hata ~yarıya, merkezide ~dörtte birine iner.';say('o11',o);
+  const xs=rng(x-2,x+2,200);plot('p11',[{pts:xs.map(t=>[t,f(t)]),color:'var(--ink)',label:'f(x)'},{pts:[[x-1.2,f(x)-1.2*r.me],[x+1.2,f(x)+1.2*r.me]],color:'var(--green)',label:'merkezi türev eğimiyle teğet'},{pts:[[x-h,f(x-h)],[x,f(x)],[x+h,f(x+h)]],color:'var(--red)',dots:true,dotsOnly:true,label:'3 düğüm noktası'}])};
+
+/* 12 integral */
+const FI=[{n:'x²',f:x=>x*x,F:x=>x**3/3},{n:'x³',f:x=>x**3,F:x=>x**4/4},{n:'4x (yay, k = 4)',f:x=>4*x,F:x=>2*x*x},{n:'x⁴ − 3x² + 2',f:x=>x**4-3*x*x+2,F:x=>x**5/5-x**3+2*x},{n:'1/(1+x²)',f:x=>1/(1+x*x),F:x=>Math.atan(x)}];
+$('f12s').innerHTML=FI.map((f,i)=>`<option value="${i}">${f.n}</option>`).join('');
+RUN[12]=()=>{const F=FI[+$('f12s').value],f=F.f,a=V('a12'),b=V('b12'),n=I('n12');if(isNaN(a)||isNaN(b)||!(n>=1))return say('o12','a, b ve n ≥ 1 girin.');
+  const h=(b-a)/n;let t=0;for(let i=0;i<n;i++)t+=f(a+i*h+h/2);const dk=t*h;
+  t=.5*(f(a)+f(b));for(let i=1;i<n;i++)t+=f(a+i*h);const ym=t*h;let sm=null;
+  if(n-Math.trunc(n/2)*2===0){t=f(a)+f(b);for(let i=1;i<n;i++)t+=(i-Math.trunc(i/2)*2===1?4:2)*f(a+i*h);sm=t*h/3}
+  const ex=F.F(b)-F.F(a);
+  let o=`∫ ${F.n} dx,  [${a}, ${b}],  n = ${n},  h = ${fx(h,5)}\n\nYöntem          Sonuç            Hata\n`;
+  o+=`Dikdörtgen  ${P(fx(dk,8),16)}  ${P(Math.abs(dk-ex).toExponential(3),12)}\nYamuk       ${P(fx(ym,8),16)}  ${P(Math.abs(ym-ex).toExponential(3),12)}\n`;
+  o+=sm===null?'Simpson 1/3   n tek olduğu için hesaplanmadı (n çift olmalı)\n':`Simpson 1/3 ${P(fx(sm,8),16)}  ${P(Math.abs(sm-ex).toExponential(3),12)}\n`;
+  o+=`Analitik    ${P(fx(ex,8),16)}`;say('o12',o);
+  const polys=[];if(n<=60)for(let i=0;i<n;i++){const x1=a+i*h,x2=x1+h;polys.push([[x1,0],[x1,f(x1)],[x2,f(x2)],[x2,0]])}
+  plot('p12',[{pts:[],poly:polys,color:'var(--green)'},{pts:rng(a,b,200).map(x=>[x,f(x)]),color:'var(--ink)',label:'f(x)'},{pts:[],color:'var(--green)',label:n<=60?'yamuklar':''}])};
+
+/* 13 xrms */
+RUN[13]=()=>{const x=$('x13').value.split(/[\s,;]+/).filter(Boolean).map(Number).filter(v=>!isNaN(v));if(!x.length)return say('o13','En az bir sayı girin.');
+  let k=0,s=0,o='   i          x          x²\n';x.forEach((v,i)=>{k+=v*v;s+=v;if(i<60)o+=`${P(i+1,4)} ${P(fx(v,4),10)} ${P(fx(v*v,4),12)}\n`});if(x.length>60)o+='  ...\n';
+  const ort=k/x.length;let y=ort;for(let j=0;j<50&&ort>0;j++)y=.5*(y+ort/y);if(ort===0)y=0;
+  o+=`\nN                   = ${x.length}\nKareler toplamı     = ${fx(k,4)}\nKareler ortalaması  = ${fx(ort,4)}\nXrms (Heron karekök) = ${fx(y,4)}\n\nKarşılaştırma: aritmetik ortalama = ${fx(s/x.length,4)}`;say('o13',o)};
+$('ac13').addEventListener('click',()=>{$('x13').value=Array.from({length:24},(_,k)=>(311*Math.sin(2*Math.PI*k/24)).toFixed(2)).join(' ');RUN[13]();
+  $('o13').textContent+='\n\nTam bir periyottan 24 örnek alındı. Beklenen: 311/√2 ≈ 219.9 V (şebekedeki "220 V").'});
+
+/* 14 taylor */
+RUN[14]=()=>{const tp=$('f14s').value,x=V('x14'),n=Math.min(30,Math.max(1,I('n14')||1));if(isNaN(x))return;
+  const ser=(x,n)=>{let t,s,rows=[];if(tp==='e'){t=1;s=1;rows.push([0,t,s]);for(let k=1;k<n;k++){t=t*x/k;s+=t;rows.push([k,t,s])}}
+    else if(tp==='s'){t=x;s=x;rows.push([0,t,s]);for(let k=1;k<n;k++){t=-t*x*x/((2*k)*(2*k+1));s+=t;rows.push([k,t,s])}}
+    else{t=1;s=1;rows.push([0,t,s]);for(let k=1;k<n;k++){t=-t*x*x/((2*k-1)*(2*k));s+=t;rows.push([k,t,s])}}return [s,rows]};
+  const tru=tp==='e'?Math.exp:tp==='s'?Math.sin:Math.cos,nm={e:'eˣ',s:'sin x',c:'cos x'}[tp];
+  const [s,rows]=ser(x,n),g=tru(x);
+  let o=`${nm}, x = ${x}, ${n} terim\n\n   k              terim           kısmi toplam\n`;rows.forEach(r=>o+=`${P(r[0],4)} ${P(fx(r[1],12),20)} ${P(fx(r[2],12),20)}\n`);
+  o+=`\nTaylor yaklaşımı = ${fx(s,12)}\nGerçek değer     = ${fx(g,12)}\nHata             = ${Math.abs(s-g).toExponential(3)}`;say('o14',o);
+  const R=tp==='e'?[-4,4]:[-2*Math.PI,2*Math.PI],xs=rng(R[0],R[1],300),Y=tp==='e'?[-5,Math.max(30,Math.exp(R[1]))*.7]:[-2.5,2.5];
+  plot('p14',[{pts:xs.map(t=>[t,tru(t)]),color:'var(--ink)',label:`gerçek ${nm}`},{pts:xs.map(t=>[t,ser(t,n)[0]]),color:'var(--green)',dash:true,label:`${n} terimli Taylor`},{pts:[[x,s]],color:'var(--red)',dots:true,dotsOnly:true,label:'seçilen x'}],{x0:R[0],x1:R[1],y0:Y[0],y1:Y[1]})};
+
+/* 15 euler 1 */
+RUN[15]=()=>{const l=V('l15'),N0=V('n15'),h=V('h15'),ts=V('t15');if([l,N0,ts].some(isNaN)||!(h>0))return say('o15','Tüm değerleri girin (h > 0).');
+  const n=Math.floor(ts/h+.5);if(n>5000)return say('o15','Adım sayısı çok fazla; h büyüt veya son zamanı küçült.');
+  let t=0,y=N0,o='       t        N Euler     N gerçek        Hata\n';const pe=[[0,y]];o+=`${P(fx(t,3),8)} ${P(fx(y,5),12)} ${P(fx(N0,5),12)} ${P(fx(0,5),12)}\n`;
+  for(let i=1;i<=n;i++){y=y+h*(-l*y);t=t+h;pe.push([t,y]);const ex=N0*Math.exp(-l*t);if(i<=200)o+=`${P(fx(t,3),8)} ${P(fx(y,5),12)} ${P(fx(ex,5),12)} ${P(fx(Math.abs(y-ex),5),12)}\n`;else if(i===201)o+='   ... (ilk 200 adım)\n'}
+  if(l*h>1)o+=`\nUyarı: λ·h = ${fx(l*h,3)} > 1 olduğu için N negatife düşüyor; ${l*h>2?'çözüm salınarak büyüyor (kararsız).':'adım çok büyük.'}`;
+  say('o15',o);plot('p15',[{pts:rng(0,ts,200).map(t=>[t,N0*Math.exp(-l*t)]),color:'var(--ink)',label:'gerçek N₀e^(−λt)'},{pts:pe,color:'var(--red)',dots:n<=80,label:'Euler'}])};
+
+/* 16 euler 2 */
+RUN[16]=()=>{const m=V('m16'),k=V('k16'),x0=V('x16'),v0=V('v16'),h=V('h16'),ts=V('t16'),cr=$('y16').value==='c';
+  if([m,k,x0,v0,ts].some(isNaN)||!(h>0)||!(m>0)||!(k>0))return say('o16','Tüm değerleri girin (m, k, h > 0).');
+  const n=Math.floor(ts/h+.5);if(n>20000)return say('o16','Adım sayısı çok fazla.');const w=Math.sqrt(k/m);
+  let x=x0,v=v0,t=0;const E0=.5*m*v*v+.5*k*x*x,pe=[[0,x]],ev=Math.max(1,Math.floor(n/100));
+  let o=`Yöntem: ${cr?'Euler–Cromer (önce v, sonra x)':'Euler (x eski hızla güncellenir)'}\nω = √(k/m) = ${fx(w,4)}   periyot T = ${fx(2*Math.PI/w,4)}\n\n       t        x(t)        v(t)    x gerçek      enerji\n`;
+  for(let i=1;i<=n;i++){const a=-(k/m)*x;if(cr){v=v+h*a;x=x+h*v}else{x=x+h*v;v=v+h*a}t+=h;pe.push([t,x]);
+    if(i%ev===0||i===n){const xe=x0*Math.cos(w*t)+v0/w*Math.sin(w*t);o+=`${P(fx(t,3),8)} ${P(fx(x,5),11)} ${P(fx(v,5),11)} ${P(fx(xe,5),11)} ${P(fx(.5*m*v*v+.5*k*x*x,5),11)}\n`}}
+  const E=.5*m*v*v+.5*k*x*x;o+=`\nBaşlangıç enerjisi = ${fx(E0,5)}\nSon enerji         = ${fx(E,5)}  (${E0?((E/E0-1)*100).toFixed(1):'0'}% değişim)\n(Tabloda her ${ev}. adım gösteriliyor.)`;
+  say('o16',o);plot('p16',[{pts:rng(0,ts,400).map(t=>[t,x0*Math.cos(w*t)+v0/w*Math.sin(w*t)]),color:'var(--ink)',label:'gerçek x(t)'},{pts:pe.filter((_,i)=>i%Math.max(1,Math.floor(n/600))===0),color:cr?'var(--green)':'var(--red)',label:cr?'Euler–Cromer':'Euler'}])};
+
+/* 17 asal */
+RUN[17]=()=>{const N=I('n17');if(!(N>=2))return say('o17','N ≥ 2 girin.');if(N>100000)return say('o17','En fazla 100000 girin.');
+  const pr=[];let top=0;for(let i=2;i<=N;i++){let as=true;for(let j=2;j*j<=i;j++)if(i-Math.trunc(i/j)*j===0){as=false;break}if(as){pr.push(i);top+=i}}
+  say('o17',`2..${N} arasındaki asal sayılar:\n${pr.slice(0,300).join(' ')}${pr.length>300?' ...':''}\n\nAsal sayı adedi        : ${pr.length}\nAsal sayıların toplamı : ${top}`);
+  const set=new Set(pr);$('g17').innerHTML=N<=500?Array.from({length:N-1},(_,k)=>`<span${set.has(k+2)?' class="p"':''}>${k+2}</span>`).join(''):''};
+
+/* 19 character */
+RUN[19]=()=>{const L=Math.min(60,Math.max(1,I('l19')||20)),enc=new TextEncoder(),dec=new TextDecoder(),raw=$('a19').value;
+  let b=enc.encode(raw);if(b.length>L)b=b.slice(0,L);const t=dec.decode(b).replace(/\uFFFD$/,''),s=t+' '.repeat(Math.max(0,L-enc.encode(t).length)),tr=s.replace(/ +$/,'');
+  let o=`character(len=${L}) :: isim\n\n`;if(enc.encode(raw).length>L)o+=`Not: girilen ad ${L} karakterden uzun olduğu için sonu kesildi.\n\n`;
+  o+=`LEN      = ${L}\nLEN_TRIM = ${enc.encode(tr).length}\nTRIM olmadan: [${s}]\nTRIM ile    : [${tr}]\nMerhaba ${tr}!`;say('o19',o)};
+
+/* 18 function */
+RUN[18]=()=>{const m=V('m18'),v1=V('a18'),v2=V('b18');if([m,v1,v2].some(isNaN))return say('o18','Tüm değerleri girin.');
+  const k=(ku,hz)=>.5*ku*hz**2,call=(ku,hz)=>`kinetik(${ku}, ${hz})  →  kutle = ${ku}, hiz = ${hz}  →  0.5*${ku}*${hz}**2 = ${fx(k(ku,hz),3)}`;
+  const e1=k(m,v1),e2=k(m,v2);
+  let o=`Fonksiyon çağrıları:\n  e1 = ${call(m,v1)}\n  e2 = ${call(m,v2)}\n\nİlk kinetik enerji (J) : ${fx(e1,3)}\nSon kinetik enerji (J) : ${fx(e2,3)}\nYapılan iş (J)         : ${fx(e2-e1,3)}\n\nDöngü içinde kinetik(m, v) çağrısı:\n     v (m/s)      Ek (J)\n`;
+  for(let i=0;i<=5;i++){const v=v2*i/5;o+=`${P(fx(v,3),12)}${P(fx(k(m,v),3),12)}\n`}
+  say('o18',o)};
+
+/* buton bağlama */
+for(let n=1;n<=19;n++){const b=$('go'+n);if(b)b.addEventListener('click',RUN[n])}
+$('go1b').addEventListener('click',RUN['1b']);
+document.querySelectorAll('.lab input').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const s=inp.closest('section');const g=s.querySelector('.go[id]');g&&g.click()}}));
+
+/* yönlendirme */
+const done={};
+function route(){const h=location.hash.slice(1),m=/^konu-(\d+)$/.exec(h),n=m?+m[1]:0;
+  $('home').hidden=!!n;$('topics').hidden=!n;
+  document.querySelectorAll('.topic').forEach(s=>s.hidden=s.id!==h);
+  document.querySelectorAll('#side a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(n){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),60);if(!done[n]){done[n]=1;RUN[n]();if(n===1)RUN['1b']()}
+    const cur=document.querySelector('#side a[aria-current]'),sd=$('side');if(cur&&sd.scrollWidth>sd.clientWidth)sd.scrollLeft=cur.offsetLeft-sd.offsetLeft-sd.clientWidth/2+cur.offsetWidth/2;document.title=`${T.find(t=>t[0]===n)[1]} · Fizikte Programlama`}
+  else document.title='Fizikte Programlama · Fortran 90/95'}
+addEventListener('hashchange',route);route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
