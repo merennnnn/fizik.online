@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fizikte Programlama · Fortran 90/95</title>
-<meta name="claude:search" content="Fizikte programlama dersi için Fortran 90/95 ders sitesi: ikili sayılar, döngüler, matrisler, kök bulma, sayısal türev ve integral, Taylor serisi, Euler yöntemi gibi 19 konunun anlatımı, örnek kodları ve tarayıcıda çalışan etkileşimli örnekleri. Konular ana sayfada kartlar halinde listelenir. Ders notu, konu anlatımı ve kod örnekleri sitesi.">
+<meta name="claude:search" content="Fizikte programlama dersi için Fortran 90/95 ders sitesi: ikili sayılar, döngüler, matrisler, kök bulma, sayısal türev ve integral, Taylor serisi, Euler yöntemi gibi 19 konunun ve Fizik III dersinin termodinamik ünitelerinin anlatımı, örnek kodları ve tarayıcıda çalışan etkileşimli örnekleri. Konular ana sayfada kartlar halinde listelenir. Ders notu, konu anlatımı ve kod örnekleri sitesi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -28,11 +28,19 @@ button,input,select,textarea{font:inherit;font-size:16px}
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
 .top div{max-width:1240px;margin:auto;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.top a{text-decoration:none;font-weight:800;font-size:18px}
-.top span{font-size:14px;opacity:.75}
+.tabs{max-width:1240px;margin:auto;padding:8px 20px;display:flex;gap:6px;overflow-x:auto}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:800;font-size:17px;opacity:.7}
+.tabs a:hover{opacity:1}
+.tabs a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+html:not(.js) body:not(:has(#fizik3:target,.topic[id^=fizik3-]:target)) .tabs a[data-t=p],html:not(.js) body:has(#fizik3:target,.topic[id^=fizik3-]:target) .tabs a[data-t=f]{background:var(--bg);color:var(--ink);opacity:1}
+#fizik3{display:none}#fizik3:target{display:block}body:has(#fizik3:target) #programlama{display:none}
+body:has(.topic[id^=fizik3-]:target) .side [data-c=p],body:has(.topic[id^=konu-]:target) .side [data-c=f]{display:none}
+.js #fizik3{display:block}
+html[data-course=p] #fizik3,html[data-course=f] #programlama,html[data-course=p] .side [data-c=f],html[data-course=f] .side [data-c=p]{display:none}
+.side>div{display:contents}
 @media(max-width:900px){.top{position:static}}
 </style>
-<header class="top"><div><a href="#">Fizikte Programlama</a><span>Fortran 90/95 ders notları</span></div></header>
+<header class="top"><nav class="tabs" aria-label="Dersler"><a href="#programlama" data-t="p">Fizikte Programlama</a><a href="#fizik3" data-t="f">Fizik III</a></nav></header>
 
 <!-- ================= ANA SAYFA ================= -->
 <style>
@@ -60,6 +68,7 @@ th{font-weight:800}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <main id="home" class="view home">
+<div id="programlama">
   <h1>Fortran ile programlama</h1>
   <div class="list" id="mlist"><a href="#konu-1">İkili sayılar</a><a href="#konu-2">Do döngüsü</a><a href="#konu-3">Faktöriyel</a><a href="#konu-4">Tek / çift</a><a href="#konu-5">Sayı kıyaslama</a><a href="#konu-18">Function</a><a href="#konu-19">Character</a><a href="#konu-6">Matris yazdırma</a><a href="#konu-7">Matris işlemleri</a><a href="#konu-8">Bisection</a><a href="#konu-9">Diskriminant</a><a href="#konu-10">Newton-Raphson</a><a href="#konu-11">Sayısal türev</a><a href="#konu-12">İntegral</a><a href="#konu-13">Xrms</a><a href="#konu-14">Taylor serisi</a><a href="#konu-15">Euler 1. derece</a><a href="#konu-16">Euler 2. derece</a><a href="#konu-17">Asal toplam</a></div>
 
@@ -70,6 +79,11 @@ th{font-weight:800}
 ./dosyaismi</pre>
     </div>
   </section>
+</div>
+<div id="fizik3">
+  <h1>Fizik III</h1>
+  <div class="list"><a href="#fizik3-19">Sıcaklık</a><a href="#fizik3-20">Termodinamiğin birinci yasası</a><a href="#fizik3-21">Gazların kinetik teorisi</a><a href="#fizik3-22">Isı makineleri, entropi ve ikinci yasa</a></div>
+</div>
 </main>
 
 <!-- ================= KONU DÜZENİ ================= -->
@@ -112,13 +126,34 @@ th{font-weight:800}
 .mats{display:flex;flex-wrap:wrap;gap:24px}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
 .pn a{padding:10px 16px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600}
+.topic h4{font-size:19px;margin:26px 0 8px}
+.sim{margin-bottom:18px}.sim h4{margin:0 0 6px}.sim>.note{margin:0 0 12px}
+.row input[type=range]{width:180px;padding:0;border:0;min-height:44px;accent-color:var(--blue);background:transparent}
+.cv{width:100%;display:block;margin-top:12px;border-radius:10px;background:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.read div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.read b{display:block;font-size:18px;color:var(--ink);margin-top:2px}
+.ex{border:2px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 12px;max-width:860px}
+.ex>p{margin:0 0 6px}
+.ex summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.sol{border-top:1px solid var(--line);padding-top:10px}.sol p{margin:0 0 10px}
+.flow .fb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.flow i{display:block;height:22px;border-radius:4px}
+.flow .ok{color:var(--green);font-weight:700}.flow .bad{color:var(--red);font-weight:700}
+.key{background:var(--panel);border-radius:12px;padding:14px 18px;margin:0 0 18px}
+.tip{border-left:4px solid var(--blue);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0 14px}
+.prose ol li,.prose ul li{margin-bottom:4px}
+sub{font-size:.72em;line-height:0;vertical-align:-.3em}
+.side .crs{color:var(--ink);font-size:15px;margin-top:18px}
+.go:disabled{opacity:.5;cursor:default}
 .primes{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin-top:12px}
 .primes span{text-align:center;padding:6px 0;border-radius:6px;font-size:14px;background:var(--bg);color:var(--mute)}
 .primes .p{background:var(--ink);color:var(--bg);font-weight:800}
 </style>
 
 <div class="wrap" id="topics">
-<nav class="side" id="side" aria-label="Konular"><p>Temeller</p><a href="#konu-1"><i></i>İkili sayılar</a><a href="#konu-2"><i></i>Do döngüsü</a><a href="#konu-3"><i></i>Faktöriyel</a><a href="#konu-4"><i></i>Tek / çift</a><a href="#konu-5"><i></i>Sayı kıyaslama</a><a href="#konu-18"><i></i>Function</a><a href="#konu-19"><i></i>Character</a><p>Matrisler</p><a href="#konu-6"><i></i>Matris yazdırma</a><a href="#konu-7"><i></i>Matris işlemleri</a><p>Kök bulma</p><a href="#konu-8"><i></i>Bisection</a><a href="#konu-9"><i></i>Diskriminant</a><a href="#konu-10"><i></i>Newton-Raphson</a><p>Türev, integral, seriler</p><a href="#konu-11"><i></i>Sayısal türev</a><a href="#konu-12"><i></i>İntegral</a><a href="#konu-13"><i></i>Xrms</a><a href="#konu-14"><i></i>Taylor serisi</a><p>Euler ve uygulama</p><a href="#konu-15"><i></i>Euler 1. derece</a><a href="#konu-16"><i></i>Euler 2. derece</a><a href="#konu-17"><i></i>Asal toplam</a></nav>
+<nav class="side" id="side" aria-label="Konular"><div data-c="p"><p>Temeller</p><a href="#konu-1"><i></i>İkili sayılar</a><a href="#konu-2"><i></i>Do döngüsü</a><a href="#konu-3"><i></i>Faktöriyel</a><a href="#konu-4"><i></i>Tek / çift</a><a href="#konu-5"><i></i>Sayı kıyaslama</a><a href="#konu-18"><i></i>Function</a><a href="#konu-19"><i></i>Character</a><p>Matrisler</p><a href="#konu-6"><i></i>Matris yazdırma</a><a href="#konu-7"><i></i>Matris işlemleri</a><p>Kök bulma</p><a href="#konu-8"><i></i>Bisection</a><a href="#konu-9"><i></i>Diskriminant</a><a href="#konu-10"><i></i>Newton-Raphson</a><p>Türev, integral, seriler</p><a href="#konu-11"><i></i>Sayısal türev</a><a href="#konu-12"><i></i>İntegral</a><a href="#konu-13"><i></i>Xrms</a><a href="#konu-14"><i></i>Taylor serisi</a><p>Euler ve uygulama</p><a href="#konu-15"><i></i>Euler 1. derece</a><a href="#konu-16"><i></i>Euler 2. derece</a><a href="#konu-17"><i></i>Asal toplam</a></div><div data-c="f"><p>Termodinamik</p><a href="#fizik3-19"><i></i>Sıcaklık</a><a href="#fizik3-20"><i></i>Termodinamiğin birinci yasası</a><a href="#fizik3-21"><i></i>Gazların kinetik teorisi</a><a href="#fizik3-22"><i></i>Isı makineleri, entropi ve ikinci yasa</a></div></nav>
 <div>
 
 <!-- 1 -->
@@ -997,9 +1032,9 @@ Geri 3 nokta      : f′(x) ≈ [3f(x) − 4f(x−h) + f(x−2h)] / (2h)</span>
 <h3>Konu anlatımı</h3>
 <div class="prose">
 <p><b>RMS (root mean square)</b> değeri, işareti değişen büyüklüklerin "etkin" büyüklüğünü verir. Adı işlem sırasını anlatır: önce <b>kare</b> al, sonra <b>ortalama</b>sını al, en son <b>karekök</b>ünü al.</p>
-<span class="f">X_rms = √[ (x₁² + x₂² + … + x_N²) / N ]</span>
-<p>Neden aritmetik ortalama değil? Bir sinüs dalgasında pozitif ve negatif değerler birbirini götürür, ortalama sıfır çıkar; RMS ise sıfırdan farklıdır. Prizdeki 220 V aslında RMS değeridir; tepe değeri yaklaşık 311 V'tur. Sinüs için X_rms = X_tepe / √2 ≈ 0.707·X_tepe.</p>
-<p>Fizikte gaz moleküllerinin v_rms hızı, alternatif akım ve titreşim genliği bu yolla hesaplanır.</p>
+<span class="f">X<sub>rms</sub> = √[ (x₁² + x₂² + … + x<sub>N</sub>²) / N ]</span>
+<p>Neden aritmetik ortalama değil? Bir sinüs dalgasında pozitif ve negatif değerler birbirini götürür, ortalama sıfır çıkar; RMS ise sıfırdan farklıdır. Prizdeki 220 V aslında RMS değeridir; tepe değeri yaklaşık 311 V'tur. Sinüs için X<sub>rms</sub> = X<sub>tepe</sub> / √2 ≈ 0.707·X<sub>tepe</sub>.</p>
+<p>Fizikte gaz moleküllerinin v<sub>rms</sub> hızı, alternatif akım ve titreşim genliği bu yolla hesaplanır.</p>
 <p><b>Koddaki fikir:</b> Kareler toplamını döngüyle, karekökü diskriminant konusundaki Heron yöntemiyle buluyoruz.</p>
 </div>
 <h3>Fortran 90/95 kodu</h3>
@@ -1112,7 +1147,7 @@ cos x :  terim = −terim · x² / ((2k−1)(2k))</span>
 <p>dy/dt = f(t, y) biçimindeki <b>birinci dereceden diferansiyel denklemi</b>, başlangıç değeri y(0) = y₀ ile sayısal olarak çözer. Türevi ileri farkla yaklaşık yazarsak:</p>
 <span class="f">[y(t+h) − y(t)] / h ≈ f(t, y)    ⟹    yₙ₊₁ = yₙ + h · f(tₙ, yₙ)</span>
 <p>Yani o anki eğimle küçük bir adım ileri gideriz, sonra yeni noktada eğimi tekrar hesaplarız. Hata adım büyüklüğü h ile orantılıdır: h'yi yarıya indirmek hatayı da yaklaşık yarıya indirir.</p>
-<p><b>Fizik örneği, radyoaktif bozunma:</b> dN/dt = −λN. Analitik çözüm N(t) = N₀e^(−λt). Euler sonucu bu eğriyle karşılaştırılır. Aynı yapı Newton'un soğuma yasası (dT/dt = −k(T − T_ortam)) ve RC devresinde kondansatörün boşalması için de geçerlidir; sadece güncelleme satırındaki ifade değişir.</p>
+<p><b>Fizik örneği, radyoaktif bozunma:</b> dN/dt = −λN. Analitik çözüm N(t) = N₀e^(−λt). Euler sonucu bu eğriyle karşılaştırılır. Aynı yapı Newton'un soğuma yasası (dT/dt = −k(T − T<sub>ortam</sub>)) ve RC devresinde kondansatörün boşalması için de geçerlidir; sadece güncelleme satırındaki ifade değişir.</p>
 <p class="note">Gerçek çözümle karşılaştırma deneme alanında yapılıyor. eˣ değeri Taylor serisiyle de hesaplanabilir.</p>
 </div>
 <h3>Fortran 90/95 kodu</h3>
@@ -1240,6 +1275,1139 @@ vₙ₊₁ = vₙ + h · a</span>
 </div>
 <nav class="pn"><a href="#konu-16">← Euler 2. derece</a><a href="#">Ana sayfa →</a></nav>
 </section>
+
+<!-- ================= FİZİK III ================= -->
+<section class="view topic" id="fizik3-19" data-g="f">
+<div class="th"><div><p class="grp">Fizik III</p><h2>Sıcaklık</h2></div></div>
+
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<div class="key"><b>Bu ünitede:</b> termodinamiğin neyle uğraştığını, sıcaklığın ne olduğunu, termometrelerin nasıl çalıştığını ve nasıl ayarlandığını, mutlak sıcaklığı (Kelvin), maddelerin ısınınca neden genleştiğini ve gazların basıncı, hacmi ve sıcaklığı arasındaki ilişkiyi (ideal gaz yasası) öğreneceğiz.</div>
+
+<h4>Termodinamik nedir?</h4>
+<p>Mekanikte bir topun, bir arabanın, bir gezegenin hareketini inceledik. Bu cisimleri tek bir parça gibi düşündük: konumu, hızı, kütlesi vardı. Oysa bir bardak su, bir oda dolusu hava ya da bir demir çubuk aslında birbirine çarpan, titreşen, dönen <b>milyarlarca kere milyar</b> atom ve molekülden oluşur. Bir litre havada yaklaşık 2,5×10²² molekül vardır. Bunların her birinin hareketini tek tek izlemek imkânsızdır.</p>
+<p><b>Termodinamik</b>, maddenin bu büyük ölçekli (makroskobik) özelliklerini, atom ve moleküllerin mekanik davranışıyla ilişkilendirerek inceler. Molekülleri tek tek izlemek yerine onların ortalama davranışını özetleyen birkaç nicelikle çalışırız: <b>sıcaklık</b>, <b>ısı</b>, <b>iç enerji</b>, <b>basınç</b> ve <b>hacim</b>. Bu ünitenin konusu bunların ilki olan sıcaklık.</p>
+
+<h4>Isıl temas, ısı ve ısıl denge</h4>
+<p>Günlük dilde "sıcak" ve "soğuk" kelimelerini dokunma duyumuzla kullanırız. Ama dokunma duyusu yanıltıcıdır: aynı odada duran metal bir kapı kolu, tahta bir masadan daha soğuk hissedilir. İkisi de aynı sıcaklıktadır; metal, elimizden enerjiyi daha hızlı çektiği için soğuk hissettirir. Bu yüzden sıcaklığı bilimsel olarak tanımlamamız gerekir. Bunun için üç kavram kullanırız:</p>
+<ul>
+<li><b>Isıl temas:</b> İki cisim arasında enerji alışverişi olabiliyorsa bu cisimler ısıl temas hâlindedir. Dokunmaları şart değildir: Güneş, Dünya'yı aradaki boşluğa rağmen ışımayla ısıtır.</li>
+<li><b>Isı:</b> Sıcaklık farkı nedeniyle bir cisimden diğerine aktarılan enerjidir. Isı bir cismin sahip olduğu bir şey değil, cisimler arasında <b>akan</b> enerjidir.</li>
+<li><b>Isıl denge:</b> Isıl temastaki cisimlerin aralarında ısı yoluyla enerji alışverişinin durduğu hâldir. Sıcak çaya konan soğuk kaşık bir süre sonra çayla aynı sıcaklığa gelir ve enerji akışı durur.</li>
+</ul>
+
+<h4>Termodinamiğin sıfırıncı yasası</h4>
+<p>Bir A cismi ile bir B cisminin aynı sıcaklıkta olup olmadığını, onları birbirine değdirmeden nasıl anlarız? Üçüncü bir cisim kullanarak: termometre.</p>
+<div class="tip"><b>Sıfırıncı yasa:</b> A ve B cisimleri ayrı ayrı üçüncü bir C cismiyle ısıl dengedeyse, A ve B de birbirleriyle ısıl dengededir.</div>
+<p>Termometre (C) önce A'ya değdirilir ve dengeye gelince bir değer gösterir. Sonra B'ye değdirilir. Aynı değeri gösteriyorsa A ve B'yi birbirine değdirdiğimizde aralarında ısı akmaz. Bu yasa çok açık görünse de, sıcaklık kavramını mümkün kılan şey odur. Yasa birinci ve ikinci yasadan sonra fark edildiği, ama mantıksal olarak onlardan önce geldiği için "sıfırıncı" diye adlandırılmıştır.</p>
+<p>Böylece sıcaklığı şöyle tanımlarız: <b>Sıcaklık, bir cismin diğer cisimlerle ısıl dengede olup olmadığını belirleyen özelliktir.</b> Isıl dengedeki cisimlerin sıcaklıkları eşittir.</p>
+
+<h4>Termometreler ve kalibrasyon</h4>
+<p>Her termometre, sıcaklıkla birlikte düzenli ve tekrarlanabilir biçimde değişen bir fiziksel özellikten yararlanır:</p>
+<ol>
+<li>Bir sıvının hacmi (cıvalı ve alkollü termometreler)</li>
+<li>Bir katının boyu (bimetal termometreler)</li>
+<li>Sabit hacimdeki bir gazın basıncı (gaz termometresi)</li>
+<li>Sabit basınçtaki bir gazın hacmi</li>
+<li>Bir iletkenin elektriksel direnci (dijital termometreler)</li>
+<li>Bir cismin rengi (kızgın demirin rengi, kızılötesi termometreler)</li>
+</ol>
+<p><b>Kalibrasyon (ayarlama):</b> Bir termometrenin gösterdiği değeri bir sıcaklık sayısına dönüştürmek için onu, atmosfer basıncında sıcaklığı kendiliğinden sabit kalan doğal sistemlerle ısıl temasa sokarız. <b>Celsius</b> ölçeğinde iki referans nokta kullanılır:</p>
+<ul>
+<li><b>Buz noktası (0 °C):</b> su ile buzun birlikte dengede bulunduğu sıcaklık</li>
+<li><b>Buhar noktası (100 °C):</b> su ile su buharının birlikte dengede bulunduğu sıcaklık</li>
+</ul>
+<p>Cıvalı termometrede cıva sütununun bu iki noktadaki boyları işaretlenir ve aradaki uzaklık 100 eşit parçaya bölünür. Her parça 1 °C'dir.</p>
+
+<h4>Sabit hacimli gaz termometresi</h4>
+<p>Farklı sıvılarla yapılan termometreler 0 °C ve 100 °C'de aynı değeri gösterir, ama aradaki sıcaklıklarda biraz farklı okumalar verebilir, çünkü her sıvının genleşmesi sıcaklıkla tam olarak doğrusal değildir. Maddeye bağlı olmayan bir ölçek için <b>gaz termometresi</b> kullanılır.</p>
+<p>Bir balonun içindeki gaz, hacmi sabit tutularak ölçülmek istenen ortama konur. Gaz ısındıkça basıncı artar. Basınç, balona bağlı U şeklindeki bir cıva borusuyla (manometre) ölçülür. Cıva sütunları arasındaki h yükseklik farkından:</p>
+<span class="f">P = P₀ + ρ·g·h</span>
+<p>Burada P₀ atmosfer basıncı, ρ cıvanın yoğunluğu, g yerçekimi ivmesidir. Gazın hacmini sabit tutmak için borunun hareketli kolu yukarı ya da aşağı kaydırılarak sol koldaki cıva hep aynı seviyeye getirilir.</p>
+<p><b>Kalibrasyon doğrusu:</b> Gaz termometresi buz noktasında P<sub>buz</sub>, buhar noktasında P<sub>buhar</sub> basıncını okur. Basınç sıcaklıkla doğrusal değiştiğinden, bu iki (T, P) noktasından geçen doğru kalibrasyon doğrusudur. Bilinmeyen bir T<sub>x</sub> sıcaklığında P<sub>x</sub> okunursa, doğrunun eğimini iki yoldan yazıp eşitleriz:</p>
+<span class="f">(P<sub>buhar</sub> − P<sub>buz</sub>)/(100 °C − 0 °C) = (P<sub>x</sub> − P<sub>buz</sub>)/(T<sub>x</sub> − 0 °C)
+
+T<sub>x</sub> = 100 °C · (P<sub>x</sub> − P<sub>buz</sub>) / (P<sub>buhar</sub> − P<sub>buz</sub>)</span>
+
+<h4>Mutlak sıfır ve Kelvin ölçeği</h4>
+<p>Farklı gazlarla ve farklı başlangıç basınçlarıyla yapılan gaz termometrelerinin basınç–sıcaklık doğrularını çizelim. Doğruların eğimleri farklıdır. Ama hepsini düşük sıcaklıklara doğru uzatıp basıncın sıfır olacağı yeri bulduğumuzda, <b>bütün doğrular aynı noktada</b> kesişir: <b>−273,15 °C</b>.</p>
+<p>Bu sıcaklığa <b>mutlak sıfır</b> denir. Basınç negatif olamayacağına göre bu, ulaşılabilecek en düşük sıcaklıktır. <b>Kelvin ölçeği</b> sıfır noktasını buraya koyar:</p>
+<span class="f">T(K) = T(°C) + 273,15
+T(°F) = (9/5)·T(°C) + 32</span>
+<ul>
+<li>Kelvin ölçeğinde bir derecelik aralık Celsius'takiyle aynı büyüklüktedir. Bu yüzden sıcaklık <b>farkları</b> iki ölçekte aynı sayıyla gösterilir: ΔT = 10 °C = 10 K.</li>
+<li>Kelvin ölçeğinde "derece" kullanılmaz: 300 K ("300 kelvin") yazılır, "300 °K" yazılmaz.</li>
+<li>Kelvin ölçeğinin ikinci sabit noktası suyun <b>üçlü noktasıdır</b>: buz, su ve su buharının aynı anda dengede bulunduğu 273,16 K (0,01 °C).</li>
+</ul>
+<div class="tip"><b>Dikkat:</b> İdeal gaz yasasında, oranlarda ve çarpımlarda sıcaklık <b>her zaman Kelvin</b> cinsinden kullanılır. 20 °C'den 40 °C'ye çıkan bir gazın sıcaklığı iki katına çıkmış olmaz; 293 K'den 313 K'ye çıkmıştır, yani yalnızca %7 artmıştır. Yalnızca sıcaklık <b>farkı</b> (ΔT) gerektiğinde Celsius ile Kelvin arasında fark yoktur.</div>
+
+<h4>Katı ve sıvıların ısıl genleşmesi</h4>
+<p>Maddelerin sıcaklığı arttıkça hacimleri neredeyse her zaman artar. Bunun nedeni mikroskobiktir: katıdaki atomlar, yay gibi davranan kuvvetlerle birbirine bağlı olarak denge konumları etrafında titreşir. Sıcaklık arttıkça titreşimin genliği büyür. Atomlar arası kuvvet simetrik olmadığı için (atomları birbirine itmek, birbirinden uzaklaştırmaktan daha zordur) atomlar arası <b>ortalama uzaklık</b> artar ve cisim büyür. Buna <b>ısıl genleşme</b> denir.</p>
+<p><b>Doğrusal (boyca) genleşme:</b> Genleşme ilk boyutlara göre küçükse, herhangi bir boyuttaki değişim hem ilk boya hem de sıcaklık değişimine doğrusal olarak bağlıdır. 2 m'lik çubuk, 1 m'likten iki kat fazla uzar; 20 °C ısıtılan çubuk 10 °C ısıtılandan iki kat fazla uzar:</p>
+<span class="f">α = (ΔL/Lᵢ) / ΔT     →     ΔL = α · Lᵢ · ΔT</span>
+<ul>
+<li><b>α:</b> ortalama doğrusal genleşme katsayısı, birimi (°C)⁻¹ ya da K⁻¹</li>
+<li><b>ΔL/Lᵢ:</b> boydaki bağıl (oransal) değişim</li>
+<li><b>ΔL:</b> boydaki değişim; <b>Lᵢ:</b> ilk boy; <b>ΔT:</b> sıcaklık değişimi</li>
+</ul>
+<table class="stack" style="max-width:560px;margin:4px 0 14px">
+<thead><tr><th>Madde</th><th>α (10⁻⁶ /°C)</th></tr></thead>
+<tbody><tr><td>Alüminyum</td><td>24</td></tr><tr><td>Pirinç</td><td>19</td></tr><tr><td>Bakır</td><td>17</td></tr><tr><td>Beton</td><td>12</td></tr><tr><td>Çelik</td><td>11</td></tr><tr><td>Sıradan cam</td><td>9</td></tr><tr><td>Pyrex cam</td><td>3,2</td></tr></tbody></table>
+<p><b>Hacimce genleşme:</b> Aynı mantıkla hacim için de bir orantı katsayısı tanımlanır:</p>
+<span class="f">ΔV = β · Vᵢ · ΔT       (β: ortalama hacim genleşme katsayısı)</span>
+<p><b>β ile α arasındaki ilişkinin ispatı:</b> Kenarları x, y, z olan dikdörtgenler prizması şeklinde bir katı düşünelim: Vᵢ = xyz. Her kenar aynı α katsayısıyla genleşir, yani x → x + αxΔT olur (y ve z için de aynı):</p>
+<span class="f">Vᵢ + ΔV = (x + αxΔT)(y + αyΔT)(z + αzΔT)
+        = xyz · (1 + αΔT)³
+        = xyz · [1 + 3αΔT + 3(αΔT)² + (αΔT)³]
+
+ΔV/Vᵢ = 3αΔT + 3(αΔT)² + (αΔT)³</span>
+<p>αΔT çok küçük bir sayıdır (çelik 100 °C ısıtılsa bile αΔT = 0,0011). Karesi (~10⁻⁶) ve küpü (~10⁻⁹) ilk terimin yanında ihmal edilebilir:</p>
+<span class="f">ΔV/Vᵢ ≈ 3αΔT     →     β = 3α</span>
+<p>Aynı yöntemle yüzey için ΔA = 2α·Aᵢ·ΔT bulunur. Bir plakadaki <b>delik</b> de, sanki o bölgede malzeme varmış gibi genleşir, yani küçülmez, <b>büyür</b>.</p>
+<p><b>Günlük hayattan örnekler:</b> Köprülerde ve tren raylarında genleşme aralıkları bırakılır; yazın beton yollar bu aralıklar olmasa çatlar. İki farklı metalin yapıştırılmasıyla elde edilen <b>bimetal şerit</b>, ısıtılınca katsayısı büyük olan metal daha çok uzadığı için bükülür; ütülerde ve termostatlarda devreyi açıp kapatan anahtar olarak kullanılır. Sıkışmış bir kavanoz kapağı sıcak suya tutulunca açılır, çünkü metal kapak camdan daha çok genleşir.</p>
+<p><b>Suyun ayrıksı davranışı:</b> Su bu kuralın önemli bir istisnasıdır. 0 °C ile 4 °C arasında ısıtılan su <b>büzülür</b> ve en yüksek yoğunluğuna 4 °C'de ulaşır. Kışın göl yüzeyindeki su soğuyunca dibe çökmez; 4 °C'deki en yoğun su dipte toplanır ve buz yüzeyde oluşur. Buz tabakası alttaki suyu yalıttığı için göller dibe kadar donmaz ve canlılar kışı atlatır.</p>
+
+<h4>İdeal gazın makroskobik tanımı</h4>
+<p>Sıvı ve katıların genleşmesi küçüktür ve maddeye göre değişir. Gazlarda durum farklıdır: Gaz kabın tamamını doldurur, hacmi kabın hacmidir. Bu yüzden bir gazı tanımlamak için kütle (m), hacim (V), basınç (P) ve sıcaklık (T) arasındaki ilişkiyi, yani <b>hâl denklemini</b> bilmemiz gerekir. Gaz çok düşük basınçta ve düşük yoğunlukta tutulursa bu denklem deneysel olarak çok basit bir hâl alır. Bu koşullardaki gaza <b>ideal gaz</b> denir.</p>
+<p><b>Mol kavramı:</b> Gaz miktarını kütleyle değil, molekül sayısıyla ifade etmek daha kullanışlıdır. Avogadro sayısı N<sub>A</sub> = 6,022×10²³ kadar atom ya da molekül içeren madde miktarına <b>1 mol</b> denir. M molar kütle (1 molün kütlesi, örneğin O₂ için 32 g/mol) olmak üzere mol sayısı:</p>
+<span class="f">n = m / M</span>
+<p><b>Deneysel gözlemler:</b> Pistonlu bir silindire konan gaz üzerinde deneyler yapıldığında şu bulunur:</p>
+<ol>
+<li>T sabitken: P ∝ 1/V, yani PV = sabit (<b>Boyle yasası</b>). Gaz sıkıştırılınca basınç artar.</li>
+<li>P sabitken: V ∝ T (<b>Charles ve Gay-Lussac yasası</b>). Gaz ısıtılınca genleşir.</li>
+<li>V sabitken: P ∝ T. Kapalı kap ısıtılınca basınç artar (gaz termometresinin ilkesi).</li>
+</ol>
+<p>Bu gözlemlerin hepsi tek bir denklemde birleşir:</p>
+<span class="f">P·V = n·R·T</span>
+<p><b>R evrensel gaz sabitidir</b> ve her gaz için aynıdır. Birimini SI'da bulalım:</p>
+<span class="f">[R] = [PV/(nT)] = (N/m²)(m³) / (mol·K) = N·m/(mol·K) = J/(mol·K)
+
+R = 8,314 J/(mol·K)
+R = 0,0821 L·atm/(mol·K)   (basınç atm, hacim litre verilirse)</span>
+<p><b>Molar hacim:</b> 0 °C (273,15 K) ve 1 atm (101 325 Pa) basınçta 1 mol ideal gazın hacmi, gazın cinsi ne olursa olsun:</p>
+<span class="f">V = nRT/P = (1)(8,314)(273,15)/(101325) = 0,0224 m³ = 22,4 L</span>
+<p><b>Boltzmann sabiti:</b> Toplam molekül sayısı N = n·N<sub>A</sub> ise denklemi molekül sayısıyla da yazabiliriz:</p>
+<span class="f">PV = nRT = (N/N<sub>A</sub>)·R·T      k<sub>B</sub> = R/N<sub>A</sub> = 1,38×10⁻²³ J/K
+
+P·V = N·k<sub>B</sub>·T</span>
+<p>P, V ve T'ye ideal gazın <b>termodinamik değişkenleri</b> denir. Gaz miktarı sabitse ve gaz bir durumdan diğerine geçiyorsa nR sabit olduğundan:</p>
+<span class="f">P₁V₁/T₁ = P₂V₂/T₂</span>
+<div class="tip"><b>Birim kontrol listesi:</b> P pascal (Pa = N/m²), V metreküp (1 L = 10⁻³ m³), T kelvin olmalı. Basınç "gösterge basıncı" olarak verilmişse (örneğin lastik basıncı) atmosfer basıncı eklenerek <b>mutlak basınca</b> çevrilmelidir.</div>
+</div>
+
+<h3>Sanal deneyler</h3>
+<div class="lab sim" data-run="f19c">
+<h4>Sıcaklık ölçekleri arasında dönüşüm</h4>
+<p class="note">Herhangi bir kutuya değer yaz, diğerleri hemen güncellenir.</p>
+<div class="row"><label>Celsius (°C)<input id="C19" type="number" step="any" value="37"></label><label>Fahrenheit (°F)<input id="F19" type="number" step="any" value="98.6"></label><label>Kelvin (K)<input id="K19" type="number" step="any" value="310.15"></label></div>
+<p class="note" id="o19c"></p>
+</div>
+
+<div class="lab sim" data-run="f19a">
+<h4>Isıl genleşme: çubuğu ısıt</h4>
+<p class="note">20 °C'de boyu L₀ olan bir çubuğu ısıt ya da soğut. Kesikli çizgi çubuğun 20 °C'deki boyunu gösteriyor. Değişim gözle görülsün diye 100 kat büyütülerek çizildi.</p>
+<div class="row"><label>Malzeme<select id="m19a"><option value="24e-6">Alüminyum</option><option value="19e-6">Pirinç</option><option value="17e-6">Bakır</option><option value="11e-6" selected>Çelik</option><option value="9e-6">Sıradan cam</option><option value="3.2e-6">Pyrex cam</option></select></label><label>L₀ (m)<input id="L19a" type="number" step="any" value="2"></label><label>Sıcaklık: <span><b id="T19ao">150</b> °C</span><input id="T19a" type="range" min="-50" max="300" value="150"></label></div>
+<canvas class="cv" id="c19a"></canvas>
+<div class="read" id="o19a"></div>
+</div>
+
+<div class="lab sim" data-run="f19b">
+<h4>İdeal gaz: pistonlu silindir</h4>
+<p class="note">Mol sayısını, sıcaklığı ve hacmi değiştir. Moleküllerin hızı sıcaklıkla artar; basınç PV = nRT ile hesaplanır. Sağdaki grafikte o sıcaklıktaki izoterm (Boyle eğrisi) ve gazın durumu var.</p>
+<div class="row"><label>Mol sayısı: <span><b id="n19bo">1.0</b> mol</span><input id="n19b" type="range" min="0.5" max="3" step="0.1" value="1"></label><label>Sıcaklık: <span><b id="T19bo">300</b> K</span><input id="T19b" type="range" min="100" max="600" step="10" value="300"></label><label>Hacim: <span><b id="V19bo">25</b> L</span><input id="V19b" type="range" min="5" max="50" step="1" value="25"></label></div>
+<div class="two"><canvas class="cv" id="c19b"></canvas><svg class="plot" id="p19b"></svg></div>
+<div class="read" id="o19b"></div>
+</div>
+
+<h3>Çözümlü örnekler</h3>
+<h4>Kolay</h4>
+<div class="ex"><p><b>Sıfırıncı yasa.</b> Bir C termometresi, A cismiyle ısıl dengedeyken 36,6 °C, B cismiyle ısıl dengedeyken 309,75 K gösteriyor. A ile B arasındaki sıcaklık farkı nedir? A ile B birbirine değdirilirse aralarında ısı akar mı?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>İki değeri aynı ölçeğe çevirelim:</p>
+<span class="f">T<sub>A</sub> = 36,6 + 273,15 = 309,75 K
+T<sub>B</sub> = 309,75 K
+ΔT = T<sub>B</sub> − T<sub>A</sub> = 0 K</span>
+<p><b>Sonuç:</b> Sıcaklık farkı sıfırdır. Sıfırıncı yasaya göre A ve B ısıl dengededir; birbirine değdirilirse aralarında net ısı akışı olmaz.</p></div></details></div>
+
+<div class="ex"><p><b>Ateş ölçümü.</b> Fahrenheit kullanılan bir ülkede bir hastanın ateşi 98,6 °F ölçülüyor. Bu sıcaklık Celsius ve Kelvin cinsinden kaçtır?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>T<sub>F</sub> = (9/5)T<sub>C</sub> + 32 bağıntısından T<sub>C</sub>'yi çekelim:</p>
+<span class="f">T<sub>C</sub> = (5/9)(T<sub>F</sub> − 32) = (5/9)(98,6 − 32) = (5/9)(66,6) = 37,0 °C
+T = T<sub>C</sub> + 273,15 = 310,15 K</span>
+<p><b>Sonuç:</b> 37,0 °C ve yaklaşık 310 K. Yani normal vücut sıcaklığı.</p></div></details></div>
+
+<div class="ex"><p><b>Alüminyum ve çelik çubuk.</b> Alüminyum ve çelikten yapılmış iki çubuğun boyu 20 °C'de 1,00 m. İkisi de 70 °C'ye ısıtılıyor. Alüminyum çubuk çelikten ne kadar uzun olur? (α<sub>Al</sub> = 24×10⁻⁶ /°C, α<sub>çelik</sub> = 11×10⁻⁶ /°C)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">ΔT = 70 − 20 = 50 °C
+ΔL<sub>Al</sub> − ΔL<sub>çelik</sub> = Lᵢ·ΔT·(α<sub>Al</sub> − α<sub>çelik</sub>)
+                 = (1,00 m)(50 °C)(24 − 11)×10⁻⁶ /°C
+                 = 6,5×10⁻⁴ m = 0,65 mm</span>
+<p><b>Sonuç:</b> Alüminyum çubuk 0,65 mm daha uzun olur. Bimetal şeritler tam olarak bu farktan yararlanır.</p></div></details></div>
+
+<div class="ex"><p><b>Demiryolu rayı.</b> Çelikten yapılmış 30,0 m uzunluğundaki bir ray, kışın −10 °C'den yazın 40 °C'ye kadar ısınıyor. Ray ne kadar uzar? (α<sub>çelik</sub> = 11×10⁻⁶ /°C)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">ΔT = 40 − (−10) = 50 °C
+ΔL = α·Lᵢ·ΔT = (11×10⁻⁶)(30,0)(50) = 1,65×10⁻² m</span>
+<p><b>Sonuç:</b> Ray yaklaşık <b>16,5 mm</b> uzar. Raylar arasına bu yüzden genleşme boşluğu bırakılır.</p></div></details></div>
+
+<h4>Orta</h4>
+<div class="ex"><p><b>Gaz termometresi.</b> Sabit hacimli bir gaz termometresi buz noktasında (0 °C) 1,20 atm okuyor. Gazın ideal davrandığını kabul ederek buhar noktasında (100 °C) ne okur?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>n ve V sabit olduğundan PV = nRT'den P/T = nR/V = sabit, yani P₁/T₁ = P₂/T₂:</p>
+<span class="f">P₂ = P₁ · T₂/T₁ = (1,20 atm)(373,15 K)/(273,15 K) ≈ 1,64 atm</span>
+<p><b>Sonuç:</b> 1,64 atm. Sıcaklıklar mutlaka Kelvin'e çevrilmelidir.</p></div></details></div>
+
+<div class="ex"><p><b>Isıtılan kap.</b> Kapalı, sert bir kapta 27 °C'de 1,5 atm basınçta ideal gaz var. Kap 127 °C'ye ısıtılırsa yeni basınç ne olur?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">P₂ = P₁ · T₂/T₁ = (1,5 atm)(127 + 273,15)/(27 + 273,15) = 1,5 × 400,15/300,15 ≈ 2,0 atm</span>
+<p><b>Sonuç:</b> 2,0 atm. Celsius değerleriyle (127/27) hesaplasaydık 7 kat gibi tamamen yanlış bir sonuç bulurduk.</p></div></details></div>
+
+<div class="ex"><p><b>Taşan benzin.</b> 70,0 L hacimli çelik bir depo, 20 °C'de ağzına kadar benzinle doldurulmuş. Depo ve benzin 40 °C'ye ısınıyor. Ne kadar benzin taşar? (β<sub>benzin</sub> = 9,6×10⁻⁴ /°C, α<sub>çelik</sub> = 11×10⁻⁶ /°C)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>Hem benzin hem de deponun iç hacmi genleşir; taşan miktar ikisinin farkıdır. Çeliğin hacim katsayısı β = 3α'dır.</p>
+<span class="f">ΔT = 40 − 20 = 20 °C
+ΔV<sub>benzin</sub> = Vᵢ·β<sub>benzin</sub>·ΔT = (70,0 L)(9,6×10⁻⁴)(20) = 1,344 L
+ΔV<sub>depo</sub>   = Vᵢ·(3α)·ΔT = (70,0 L)(3 × 11×10⁻⁶)(20) = 0,046 L
+Taşan     = 1,344 − 0,046 ≈ 1,30 L</span>
+<p><b>Sonuç:</b> Yaklaşık 1,3 L benzin taşar. Benzinin genleşme katsayısı çeliğinkinden yaklaşık 30 kat büyük olduğu için deponun genleşmesi neredeyse önemsizdir.</p></div></details></div>
+
+<div class="ex"><p><b>Halkayı geçirmek.</b> 20 °C'de iç çapı 2,000 cm olan alüminyum bir halka, çapı 2,010 cm olan bir çubuğa geçirilmek isteniyor. Çubuk 20 °C'de tutulursa, halka en az kaç °C'ye ısıtılmalıdır? (α<sub>Al</sub> = 24×10⁻⁶ /°C)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>Halkanın deliği, delik yerinde metal varmış gibi genleşir. Çap için doğrusal genleşme bağıntısını kullanırız:</p>
+<span class="f">ΔD = α·Dᵢ·ΔT   →   ΔT = ΔD / (α·Dᵢ)
+ΔT = (2,010 − 2,000) / (24×10⁻⁶ × 2,000) = 0,010 / 4,8×10⁻⁵ ≈ 208 °C
+T = 20 + 208 ≈ 228 °C</span>
+<p><b>Sonuç:</b> Halka yaklaşık <b>228 °C</b>'ye ısıtılmalıdır. Soğuyunca çubuğu sıkıca kavrar ("sıcak geçme").</p></div></details></div>
+
+<div class="ex"><p><b>Pistonun denge yüksekliği.</b> Kesit alanı A olan dik bir silindir, sürtünmesiz ve sızdırmaz, kütlesi m olan bir pistonla kapatılmış. İçinde T sıcaklığında n mol ideal gaz var; dışarıda P₀ atmosfer basıncı var. (a) Piston kendi ağırlığıyla dengedeyken yüksekliği h nedir? (b) n = 0,20 mol, T = 400 K, A = 0,0080 m², m = 20,0 kg, P₀ = 1,013×10⁵ Pa için h'yi bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>(a) Pistonun dengesi: gazın yukarı itme kuvveti, atmosferin ve ağırlığın aşağı kuvvetine eşittir. Gaz basıncı:</p>
+<span class="f">P = P₀ + mg/A
+Gazın hacmi: V = A·h
+PV = nRT  →  (P₀ + mg/A)·(A·h) = nRT
+
+h = nRT / (A·P₀ + m·g)</span>
+<p>(b) Sayıları yerleştirelim:</p>
+<span class="f">h = (0,20)(8,314)(400) / [(0,0080)(1,013×10⁵) + (20,0)(9,81)]
+  = 665,1 / (810,4 + 196,2) ≈ 0,661 m</span>
+<p><b>Sonuç:</b> h ≈ 0,66 m. Gaz ısıtılırsa h, T ile doğru orantılı olarak artar (sabit basınçta genleşme).</p></div></details></div>
+
+<h4>Zor</h4>
+<div class="ex"><p><b>Odadan çıkan hava.</b> Hacmi 80,0 m³ olan bir odada basınç 101 325 Pa. Hava %20 O₂ ve %80 N₂'den oluşuyor. Oda 18 °C'den 25 °C'ye ısıtılırsa, basınç sabit kaldığına göre odadan kaç kilogram hava çıkar? (M<sub>O</sub>₂ = 32 g/mol, M<sub>N</sub>₂ = 28 g/mol)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>Önce genel ifadeyi türetelim. P ve V sabittir; değişen, odadaki mol sayısıdır:</p>
+<span class="f">n₁ = PV/(RT₁)      n₂ = PV/(RT₂)
+Δn = n₁ − n₂ = (PV/R)·(1/T₁ − 1/T₂)
+Δm = M·Δn = (M·P·V/R)·(1/T₁ − 1/T₂)</span>
+<p>Havanın ortalama molar kütlesi, bileşenlerin oranlarıyla ağırlıklı ortalamadır:</p>
+<span class="f">M<sub>hava</sub> = 0,20 × 32 + 0,80 × 28 = 28,8 g/mol = 0,0288 kg/mol
+T₁ = 291,15 K    T₂ = 298,15 K
+
+Δm = (0,0288)(101325)(80,0)/8,314 × (1/291,15 − 1/298,15)
+   = 28 080 × 8,064×10⁻⁵ ≈ 2,26 kg</span>
+<p><b>Sonuç:</b> Yaklaşık <b>2,3 kg</b> hava odadan dışarı çıkar. Oda ısınırken basınç sabit kalır, çünkü fazla hava kapı ve pencere aralıklarından kaçar.</p></div></details></div>
+
+<div class="ex"><p><b>Sıcak hava balonu.</b> Bir sıcak hava balonunun ve yükünün kütlesi (içindeki hava hariç) 200 kg, balonun hacmi 400 m³. Dışarıdaki hava 10 °C ve 101 kPa; bu koşullarda havanın yoğunluğu 1,25 kg/m³. Balonun havalanabilmesi için içindeki hava en az kaç kelvine ısıtılmalıdır? (M<sub>hava</sub> = 29 g/mol)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>Balona etki eden kuvvetler: yukarı doğru kaldırma kuvveti B = ρ<sub>hava</sub>·V·g; aşağı doğru içteki sıcak havanın ağırlığı ρ<sub>sıcak</sub>·V·g ve yükün ağırlığı m<sub>y</sub>·g. Havalanma sınırında net kuvvet sıfırdır:</p>
+<span class="f">ρ<sub>hava</sub>·V·g − ρ<sub>sıcak</sub>·V·g − m<sub>y</sub>·g = 0
+ρ<sub>sıcak</sub> = ρ<sub>hava</sub> − m<sub>y</sub>/V = 1,25 − 200/400 = 0,75 kg/m³</span>
+<p>İçteki havanın mol sayısı ve ideal gaz yasası (içerideki basınç dışarıdakine eşit):</p>
+<span class="f">n = m/M = ρ<sub>sıcak</sub>·V/M = (0,75)(400)/(0,029) ≈ 1,03×10⁴ mol
+T = PV/(nR) = (101325)(400)/[(1,03×10⁴)(8,314)] ≈ 471 K</span>
+<p><b>Sonuç:</b> İçteki hava yaklaşık <b>471 K</b>'e (≈ 198 °C) ısıtılmalıdır. Yoğunluk sıcaklıkla ters orantılı olduğundan (ρ = PM/RT), havayı 283 K'den 471 K'ye ısıtmak yoğunluğu 1,25'ten 0,75 kg/m³'e düşürür.</p></div></details></div>
+
+<div class="ex"><p><b>Yükselen hava kabarcığı.</b> Bir gölün 25,0 m derinliğinde, sıcaklığın 5,0 °C olduğu yerde hacmi 1,00 cm³ olan bir hava kabarcığı oluşuyor. Kabarcık sıcaklığı 20,0 °C olan yüzeye çıktığında hacmi ne olur? (P<sub>atm</sub> = 1,013×10⁵ Pa, ρ<sub>su</sub> = 1000 kg/m³, g = 9,80 m/s²)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">P₁ = P<sub>atm</sub> + ρgh = 1,013×10⁵ + (1000)(9,80)(25,0) = 3,463×10⁵ Pa</span>
+<p>Kabarcıktaki gaz miktarı sabit: P₁V₁/T₁ = P₂V₂/T₂ (T₁ = 278,15 K, T₂ = 293,15 K):</p>
+<span class="f">V₂ = V₁ · (P₁/P₂) · (T₂/T₁)
+   = 1,00 cm³ × (3,463/1,013) × (293,15/278,15)
+   = 1,00 × 3,418 × 1,054 ≈ 3,60 cm³</span>
+<p><b>Sonuç:</b> Kabarcık yaklaşık <b>3,6 cm³</b>'e büyür. Büyümenin çoğu basınç düşüşünden (3,4 kat), küçük bir kısmı ısınmadan (%5) gelir.</p></div></details></div>
+<nav class="pn"><a href="#fizik3">← Ana sayfa</a><a href="#fizik3-20">Termodinamiğin birinci yasası →</a></nav>
+</section>
+
+<section class="view topic" id="fizik3-20" data-g="f">
+<div class="th"><div><p class="grp">Fizik III</p><h2>Termodinamiğin birinci yasası</h2></div></div>
+
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<div class="key"><b>Bu ünitede:</b> ısı ile iç enerjinin farkını, bir maddeyi ısıtmak için ne kadar enerji gerektiğini (ısı sığası, özgül ısı), karışımlarda son sıcaklığın nasıl bulunduğunu (kalorimetri), hâl değişimlerini (gizli ısı), bir gazın yaptığı işi, enerjinin korunumunun ısıyı da kapsayan hâli olan birinci yasayı ve onun özel süreçlerdeki uygulamalarını öğreneceğiz.</div>
+
+<div class="tip"><b>İşaret kuralı (bu sitede ve derste):</b> <b>W, gazın (sistemin) yaptığı iştir.</b> Gaz genleşirse W &gt; 0, sıkıştırılırsa W &lt; 0. Birinci yasa <b>ΔE<sub>int</sub> = Q − W</b> şeklinde yazılır. Serway'in 9. baskısı W'yi gaz <b>üzerine</b> yapılan iş olarak alır ve ΔE<sub>int</sub> = Q + W yazar. İki yazım aynı fiziği anlatır; yalnızca W'nin işareti terstir. Kitaptan çalışırken buna dikkat et.</div>
+
+<h4>Tarihçe: ısı bir madde mi, enerji mi?</h4>
+<p>1850'lere kadar termodinamik ve mekanik ayrı bilim dalları olarak görülüyordu. Isının "kalorik" adlı, sıcak cisimden soğuk cisme akan görünmez bir akışkan olduğu düşünülüyordu. 19. yüzyılda James Joule ve diğer bilim insanları, bir sistemin enerjisinin <b>ısı yoluyla da, iş yapılarak da</b> değiştirilebileceğini gösterdiler. Bugün iç enerjinin mekanik enerjiye dönüşebildiğini ve enerjinin korunumu ilkesinin iç enerjiyi de kapsayacak şekilde genişletilebileceğini biliyoruz. Bu, doğanın evrensel bir yasasıdır.</p>
+
+<h4>Isı ve iç enerji</h4>
+<p><b>İç enerji (E<sub>int</sub>):</b> Cisme göre durgun bir gözlemcinin gördüğü, sistemin mikroskobik bileşenleriyle ilgili enerjilerin tamamıdır. İçinde şunlar vardır:</p>
+<ul>
+<li>moleküllerin <b>öteleme</b> (bir yerden bir yere gitme), <b>dönme</b> ve <b>titreşim</b> kinetik enerjileri,</li>
+<li>moleküller arasındaki ve molekül içindeki (atomlar arası) <b>potansiyel enerji</b>.</li>
+</ul>
+<p>Bir topun havada uçarken sahip olduğu kinetik enerji iç enerji değildir; o, topun bütün olarak hareketidir. İç enerji, topun içindeki moleküllerin rastgele hareketiyle ilgilidir.</p>
+<p><b>Isı (Q):</b> Sistemle çevresi arasındaki <b>sıcaklık farkı nedeniyle</b> sistemin sınırından geçen enerjidir.</p>
+<p>Fark şudur: İç enerji sistemin <b>sahip olduğu</b> bir niceliktir; ısı ise bir enerji <b>aktarma yoludur</b>. "Bu çayın ısısı çok" demek fiziksel olarak yanlıştır; doğrusu "bu çayın sıcaklığı (ya da iç enerjisi) yüksek"tir. Benzer şekilde iş de bir enerji aktarma yoludur ve bir cisim "iş içermez".</p>
+<p><b>Birimler:</b> SI sisteminde ısının birimi diğer enerjiler gibi <b>joule (J)</b>'dür. Tarihsel birim <b>kalori (cal)</b>, 1 g suyun sıcaklığını 14,5 °C'den 15,5 °C'ye çıkarmak için gereken enerjidir. (Besinlerdeki "Kalori" büyük harfle yazılır ve 1000 cal = 1 kcal'dir.)</p>
+<p><b>Joule deneyi (ısının mekanik eşdeğeri):</b> Joule, yalıtılmış bir su kabının içine kanatlı bir çark yerleştirdi. Çarkı, makaralar üzerinden geçen iplere bağlı iki m kütlesi döndürüyordu. Kütleler h kadar inerken yerçekimi potansiyel enerjisindeki azalma ΔU<sub>g</sub> = 2mgh olur. Bu enerji kanatların suyu çalkalamasıyla suya aktarılır ve suyun sıcaklığı ΔT kadar artar. Joule, 2mgh ile ΔT'nin orantılı olduğunu ölçtü ve oranından şunu buldu:</p>
+<span class="f">1 cal = 4,186 J</span>
+<p>Yani suyu ısıtmak için ısı vermek yerine üzerine iş yapmak da aynı sonucu verir. Isı ile iş aynı şeyin, yani enerjinin iki farklı aktarılma biçimidir.</p>
+
+<h4>Isı sığası ve özgül ısı</h4>
+<p>1 kg suyu 1 °C ısıtmak için 4186 J gerekirken, 1 kg bakırı 1 °C ısıtmak için yalnızca 387 J yeterlidir. Maddeler ısıya farklı "tepki" verir.</p>
+<p><b>Isı sığası (C):</b> Bir cismin sıcaklığını 1 °C artırmak için gereken enerjidir:</p>
+<span class="f">Q = C · ΔT</span>
+<p>Isı sığası cismin büyüklüğüne bağlıdır: bir kova suyun ısı sığası bir bardak suyunkinden büyüktür. Maddenin kendisini tanımlamak için birim kütle başına ısı sığası kullanılır:</p>
+<p><b>Özgül ısı (c):</b> Birim kütlenin ısı sığasıdır, c = C/m. Böylece:</p>
+<span class="f">Q = m · c · ΔT</span>
+<ul>
+<li>Q: ısı yoluyla aktarılan enerji (J). Cisim ısınıyorsa Q &gt; 0, soğuyorsa Q &lt; 0.</li>
+<li>m: kütle (kg); c: özgül ısı (J/kg·°C); ΔT = T<sub>son</sub> − T<sub>ilk</sub></li>
+</ul>
+<table class="stack" style="max-width:560px;margin:4px 0 14px">
+<thead><tr><th>Madde</th><th>c (J/kg·°C)</th></tr></thead>
+<tbody><tr><td>Su</td><td>4186</td></tr><tr><td>Buz</td><td>2090</td></tr><tr><td>Su buharı</td><td>2010</td></tr><tr><td>Alüminyum</td><td>900</td></tr><tr><td>Demir</td><td>448</td></tr><tr><td>Bakır</td><td>387</td></tr><tr><td>Gümüş</td><td>234</td></tr><tr><td>Kurşun</td><td>128</td></tr></tbody></table>
+<p><b>Özgül ısı sıcaklıkla değişirse:</b> Aslında c sıcaklığa biraz bağlıdır. Sıcaklık geniş bir aralıkta değişiyorsa küçük adımlarla toplamamız (integral almamız) gerekir:</p>
+<span class="f">Q = m ∫ c(T) dT     (Tᵢ'den T<sub>s</sub>'ye)
+
+c sabitse:  Q = m·c ∫ dT = m·c·ΔT</span>
+<p>Suyun özgül ısısının çok büyük olması hayatımızı etkiler: denizler ve göller çok yavaş ısınıp çok yavaş soğur. Bu yüzden kıyı şehirlerinde gece–gündüz ve yaz–kış sıcaklık farkları iç bölgelere göre daha azdır.</p>
+
+<h4>Enerjinin korunumu: kalorimetri</h4>
+<p><b>Kalorimetri</b>, bir maddenin özgül ısısını ölçme yöntemidir; kullanılan yalıtılmış kaba <b>kalorimetre</b> denir. Sıcaklığı T<sub>x</sub> olan, özgül ısısı bilinmeyen bir cisim, sıcaklığı T<sub>w</sub> olan bilinen miktarda suya bırakılır. Kap yalıtılmış olduğundan enerji dışarı kaçmaz; sıcak cismin kaybettiği enerji soğuk cismin kazandığına eşittir:</p>
+<span class="f">ΣQ = 0   →   Q<sub>soğuk</sub> + Q<sub>sıcak</sub> = 0   →   Q<sub>soğuk</sub> = −Q<sub>sıcak</sub>
+
+m<sub>x</sub>·c<sub>x</sub>·(T<sub>s</sub> − T<sub>x</sub>) = −m<sub>w</sub>·c<sub>w</sub>·(T<sub>s</sub> − T<sub>w</sub>)
+
+c<sub>x</sub> = m<sub>w</sub>·c<sub>w</sub>·(T<sub>w</sub> − T<sub>s</sub>) / [m<sub>x</sub>·(T<sub>s</sub> − T<sub>x</sub>)]</span>
+<p>Burada T<sub>s</sub> ortak son sıcaklıktır. Her terimde ΔT'yi hep "son − ilk" olarak yazarsak işaretler kendiliğinden doğru çıkar: sıcak cisim için ΔT negatif, soğuk cisim için pozitiftir.</p>
+
+<h4>Gizli ısı ve hâl değişimi</h4>
+<p>Kaynayan suya enerji vermeye devam ettiğimiz hâlde sıcaklığı 100 °C'de sabit kalır. Verilen enerji sıcaklığı artırmak yerine moleküller arasındaki bağları koparmaya, yani maddenin <b>hâlini</b> (katı → sıvı → gaz) değiştirmeye harcanır.</p>
+<p><b>Gizli ısı:</b> Bir maddenin hâl değişimi (erime, donma, buharlaşma, yoğuşma) sırasında, sıcaklığı tamamen sabit kalırken soğurduğu ya da açığa çıkardığı ısı enerjisidir:</p>
+<span class="f">Q = ± m · L</span>
+<ul>
+<li>L: gizli ısı katsayısı (J/kg). Erime için L<sub>f</sub>, buharlaşma için L<sub>v</sub> kullanılır.</li>
+<li>Erime ve buharlaşmada enerji verilir (+), donma ve yoğuşmada enerji açığa çıkar (−).</li>
+<li>Su için: L<sub>f</sub> = 3,33×10⁵ J/kg, L<sub>v</sub> = 2,26×10⁶ J/kg</li>
+</ul>
+<p><b>Isıtma eğrisi:</b> −30 °C'deki 1,00 g buzu 120 °C'de buhara çevirelim ve her aşamada gereken enerjiyi bulalım (m = 10⁻³ kg):</p>
+<span class="f">A) Buz −30 → 0 °C : Q = m·c<sub>buz</sub>·ΔT = (10⁻³)(2090)(30)   =  62,7 J
+B) Buz eriyor     : Q = m·L<sub>f</sub>       = (10⁻³)(3,33×10⁵)  = 333   J
+C) Su 0 → 100 °C  : Q = m·c<sub>su</sub>·ΔT   = (10⁻³)(4190)(100) = 419   J
+D) Su kaynıyor    : Q = m·L<sub>v</sub>       = (10⁻³)(2,26×10⁶)  = 2260  J
+E) Buhar 100→120  : Q = m·c<sub>buhar</sub>·ΔT= (10⁻³)(2010)(20)  =  40,2 J
+                                          Toplam ≈ 3115 J</span>
+<p>Sıcaklık–enerji grafiğinde eğimli bölgeler (A, C, E) tek hâlin ısındığı, yatay bölgeler (B, D) hâl değişiminin olduğu aralıklardır. Toplam enerjinin yaklaşık üçte ikisi (2260 J) yalnızca kaynatmaya gider. Bunun nedeni, sıvıdaki molekülleri birbirinden tamamen ayırmanın, katı örgüyü gevşetmekten çok daha fazla enerji istemesidir. Aşağıdaki "Buzdan buhara" deneyinde bu eğriyi adım adım izleyebilirsin.</p>
+
+<h4>Termodinamik süreçlerde iş</h4>
+<p>Gazın <b>makroskobik değişkenleri</b> basınç (P), hacim (V), sıcaklık (T) ve iç enerjidir (E<sub>int</sub>). <b>Termodinamik denge:</b> gazın her yerinin aynı basınç ve sıcaklıkta olmasıdır. Dengedeyken gazın hâli P–V diyagramında tek bir nokta ile gösterilir.</p>
+<p><b>Gazın yaptığı işin türetilmesi:</b> Kesit alanı A olan bir silindirdeki gazı düşünelim. Dengede gaz V hacmini kaplar ve pistona ve duvarlara her yerde aynı P basıncını uygular. Gazın pistona uyguladığı kuvvet:</p>
+<span class="f">F = P · A</span>
+<p>Gaz <b>çok yavaş (yarı-statik)</b> genleşsin; yani her an termodinamik dengede kalsın. Piston dy kadar dışarı kayarsa gazın yaptığı iş:</p>
+<span class="f">dW = F·dy = P·A·dy      (A·dy = dV)
+dW = P·dV
+
+W = ∫ P dV     (Vᵢ'den V<sub>s</sub>'ye)</span>
+<ul>
+<li>Gaz genleşirse dV &gt; 0 ve gazın yaptığı iş <b>pozitiftir</b>; enerji sistemden dışarı aktarılır.</li>
+<li>Gaz sıkıştırılırsa dV &lt; 0 ve W <b>negatiftir</b>; dışarıdan sisteme enerji aktarılır.</li>
+<li>Termodinamik sistem, çevresiyle enerji alışverişi yapan madde parçasıdır (burada silindirdeki gaz).</li>
+</ul>
+<p><b>İş = P–V eğrisinin altındaki alan.</b> Gazın başlangıç durumundan son duruma genleşirken yaptığı iş, P–V diyagramında eğrinin altında kalan alana eşittir.</p>
+<p><b>İş yola bağlıdır.</b> Aynı (Pᵢ, Vᵢ) başlangıç ve (P<sub>s</sub>, V<sub>s</sub>) bitiş durumları arasında üç farklı yol düşünelim:</p>
+<ul>
+<li><b>Yol 1:</b> Önce sabit hacimde basınç Pᵢ'den P<sub>s</sub>'ye düşürülür, sonra P<sub>s</sub> basıncında genleşilir. Alan küçüktür: W₁ = P<sub>s</sub>(V<sub>s</sub> − Vᵢ).</li>
+<li><b>Yol 2:</b> Önce Pᵢ basıncında genleşilir, sonra sabit hacimde basınç düşürülür. Alan büyüktür: W₂ = Pᵢ(V<sub>s</sub> − Vᵢ).</li>
+<li><b>Yol 3:</b> Basınç genleşme boyunca yavaş yavaş düşer (eğri). Alan arada kalır.</li>
+</ul>
+<span class="f">W₂ &gt; W₃ &gt; W₁</span>
+<p>Uç noktalar aynı olsa bile iş farklıdır. Aynı şekilde <b>ısı yoluyla aktarılan enerji (Q) de yola bağlıdır.</b></p>
+
+<h4>Termodinamiğin birinci yasası</h4>
+<p>Mekanikteki enerjinin korunumu ifadesinde iç enerji yoktu. Birinci yasa, iç enerjideki değişimi de içeren ve evrensel olarak geçerli olan yasadır. Bir sistemin enerjisi iki yoldan değişebilir:</p>
+<ol>
+<li>sistem iş yapar (ya da üzerine iş yapılır),</li>
+<li>sisteme ısı aktarılır (ya da sistemden ısı çıkar).</li>
+</ol>
+<span class="f">ΔE<sub>int</sub> = Q − W
+
+ΔE<sub>int</sub> : iç enerjideki değişim
+Q      : ısı yoluyla sisteme verilen enerji
+W      : sistemin (gazın) yaptığı iş</span>
+<p>Okuması: <b>Sisteme verilen ısı = iç enerjinin artışı + sistemin dışarıya yaptığı iş.</b> Q ve W tek başlarına yola bağlı olsa da, <b>Q − W farkı yalnızca başlangıç ve bitiş durumlarına bağlıdır</b>, yoldan bağımsızdır. Çok küçük değişimler için diferansiyel biçimi:</p>
+<span class="f">dE<sub>int</sub> = dQ − dW</span>
+<p><b>İç enerji bir durum fonksiyonudur:</b> E<sub>int</sub>, sistemin (P, V, T) durumuyla tamamen belirlenir. Bir dağın tepesine hangi yoldan çıkarsan çık yükseklik farkı aynıdır; ama yürüdüğün mesafe yola bağlıdır. E<sub>int</sub> yükseklik gibi, Q ve W yürünen mesafe gibidir.</p>
+<p><b>Özel durumlar:</b></p>
+<ol>
+<li><b>Yalıtılmış sistem:</b> Çevresiyle hiç etkileşmez. Q = 0, W = 0, dolayısıyla ΔE<sub>int</sub> = 0. Yalıtılmış bir sistemin iç enerjisi sabittir.</li>
+<li><b>Çevrimsel süreç:</b> Sistem başladığı duruma geri döner. Başlangıç ve son durum aynı olduğundan ΔE<sub>int</sub> = 0 ve <b>Q = W</b>. Çevrimde gazın yaptığı net iş, P–V diyagramında çevrimin çevrelediği alandır. Çevrim saat yönünde dönülüyorsa W &gt; 0, ters yönde dönülüyorsa W &lt; 0'dır.</li>
+<li><b>Sistemin yaptığı iş sıfırsa:</b> W = 0 → ΔE<sub>int</sub> = Q. Q &gt; 0 ise iç enerji artar, Q &lt; 0 ise azalır.</li>
+<li><b>Isı alışverişi yoksa:</b> Q = 0 → ΔE<sub>int</sub> = −W. Gaz iş yaparsa iç enerjisi azalır.</li>
+</ol>
+
+<h4>Birinci yasanın uygulamaları</h4>
+<p><b>Adyabatik süreç (Q = 0):</b> Sisteme ısı girmez ve sistemden ısı çıkmaz. Bu ya çok iyi yalıtılmış bir kapta ya da çok hızlı gerçekleşen (ısının akmaya vakit bulamadığı) bir süreçte olur.</p>
+<span class="f">Q = 0   →   ΔE<sub>int</sub> = −W</span>
+<p>Gaz adyabatik genleşirse (W &gt; 0) iç enerjisi ve sıcaklığı azalır; sıkıştırılırsa (W &lt; 0) ısınır. Bisiklet pompasının ucunun ısınması bu yüzdendir.</p>
+<p><b>Adyabatik serbest genleşme:</b> Gaz, sert ve ısıca yalıtılmış bir kabın içindeki boşluğa (vakuma) doğru genleşir. Yalıtım nedeniyle Q = 0'dır. Gaz boşluğa karşı genleştiği için itebileceği bir piston yoktur, W = 0'dır. Dolayısıyla ΔE<sub>int</sub> = 0. İdeal gazda iç enerji yalnızca sıcaklığa bağlı olduğundan sıcaklık da değişmez. Bu süreç <b>tersinmezdir</b>: gaz kendiliğinden geri toplanmaz.</p>
+<p><b>İzobarik süreç (P sabit):</b></p>
+<span class="f">W = ∫ P dV = P ∫ dV = P·ΔV = P(V<sub>s</sub> − Vᵢ)
+Q = ΔE<sub>int</sub> + W</span>
+<p><b>İzokorik (izovolümetrik, sabit hacim) süreç:</b></p>
+<span class="f">ΔV = 0   →   W = ∫ P dV = 0   →   ΔE<sub>int</sub> = Q</span>
+<p>Sabit hacimde verilen ısının tamamı iç enerjiyi artırır.</p>
+<p><b>İzotermal süreç (T sabit):</b> İdeal gazın iç enerjisi yalnızca sıcaklığa bağlıdır, bu yüzden:</p>
+<span class="f">ΔT = 0   →   ΔE<sub>int</sub> = 0   →   Q = W</span>
+<p><b>İzotermal işin türetilmesi</b> (sınavlarda sıkça sorulur): PV = nRT'den P = nRT/V yazıp integrale koyarız. T sabit olduğu için nRT integralin dışına çıkar:</p>
+<span class="f">W = ∫ P dV = ∫ (nRT/V) dV = nRT ∫ dV/V
+  = nRT [ln V] (Vᵢ'den V<sub>s</sub>'ye)
+  = nRT (ln V<sub>s</sub> − ln Vᵢ)
+
+W = nRT · ln(V<sub>s</sub> / Vᵢ)</span>
+<p>Genleşmede (V<sub>s</sub> &gt; Vᵢ) ln pozitiftir, W &gt; 0 ve Q = W &gt; 0: gaz aldığı ısının tamamını işe çevirir. Sıkıştırmada W &lt; 0, Q &lt; 0: gaz üzerine yapılan iş kadar ısı dışarı verilir.</p>
+<p><b>P–V diyagramında karşılaştırma:</b> Aynı başlangıç noktasından çıkan dört süreç: <b>izobarik</b> yatay bir doğrudur; <b>izokorik</b> dikey bir doğrudur; <b>izotermal</b> P ∝ 1/V hiperbolüdür; <b>adyabatik</b> eğri ise izotermalden daha diktir (gaz genleşirken aynı zamanda soğuduğu için basıncı daha hızlı düşer; bkz. Gazların kinetik teorisi). Aşağıdaki P–V deneyinde dördünü de deneyebilirsin.</p>
+
+<h4>Isıl süreçlerde enerji aktarım yolları</h4>
+<p class="note">Bu bölüm ders notlarında yer almıyor; kitaptaki konu bütünlüğü için eklendi.</p>
+<p><b>İletim (kondüksiyon):</b> Enerji, maddenin içinde atomdan atoma, çarpışmalar ve titreşimlerle aktarılır. Kalınlığı L, alanı A olan bir levhanın iki yüzü arasında sıcaklık farkı varsa geçen güç (birim zamanda aktarılan enerji):</p>
+<span class="f">P = k · A · (T<sub>sıcak</sub> − T<sub>soğuk</sub>) / L</span>
+<p>k ısıl iletkenliktir: bakır için ~400, cam için ~0,8, hava için ~0,023 W/(m·°C). Üst üste konmuş katmanlarda her katmanın <b>ısıl direnci</b> R = L/k toplanır: P = A·ΔT / ΣRᵢ. Çift camlı pencerelerin işe yaramasının nedeni aradaki hava katmanının ısıl direncinin çok büyük olmasıdır.</p>
+<p><b>Konveksiyon:</b> Isınan akışkan genleşir, yoğunluğu azalır ve yükselir; yerine soğuk akışkan gelir. Kaloriferli odada havanın dolaşması ve tencerede suyun kaynarken çalkalanması böyledir.</p>
+<p><b>Işıma:</b> Her cisim sıcaklığının dördüncü kuvvetiyle orantılı elektromanyetik dalga yayar (Stefan yasası). e yayınım katsayısıdır (0 ile 1 arası):</p>
+<span class="f">P = σ · A · e · T⁴       σ = 5,67×10⁻⁸ W/(m²·K⁴)
+Net güç: P<sub>net</sub> = σ · A · e · (T⁴ − T<sub>çevre</sub>⁴)</span>
+</div>
+
+<h3>Sanal deneyler</h3>
+<div class="lab sim" data-run="f20a">
+<h4>Kalorimetre: sıcak metali suya at</h4>
+<p class="note">Yalıtılmış bir kaptaki suya sıcak bir metal parçası bırakılıyor. Grafik iki cismin sıcaklıklarının zamanla ortak denge sıcaklığına nasıl yaklaştığını gösteriyor.</p>
+<div class="row"><label>Metal<select id="m20a"><option value="900">Alüminyum</option><option value="448">Demir</option><option value="387">Bakır</option><option value="234">Gümüş</option><option value="128">Kurşun</option></select></label><label>Metal kütlesi (kg)<input id="mm20a" type="number" step="any" value="0.25"></label><label>Metal sıcaklığı (°C)<input id="tm20a" type="number" step="any" value="150"></label><label>Su kütlesi (kg)<input id="mw20a" type="number" step="any" value="0.4"></label><label>Su sıcaklığı (°C)<input id="tw20a" type="number" step="any" value="20"></label></div>
+<svg class="plot" id="p20a"></svg>
+<div class="read" id="o20a"></div>
+</div>
+
+<div class="lab sim" data-run="f20b">
+<h4>Buzdan buhara ısıtma eğrisi</h4>
+<p class="note">Kaydırıcıyla buza verilen toplam enerjiyi artır. Hâl değişimi sırasında enerji verilmeye devam etse de sıcaklığın değişmediğine dikkat et.</p>
+<div class="row"><label>Buz kütlesi (kg)<input id="m20b" type="number" step="any" value="0.5"></label><label>Başlangıç sıcaklığı (°C)<input id="t20b" type="number" step="any" value="-20" max="0"></label><label>Isıtıcı gücü (W)<input id="P20b" type="number" step="any" value="1000"></label><label>Verilen enerji: <span><b id="q20bo">0</b> kJ</span><input id="q20b" type="range" min="0" max="1000" value="300"></label></div>
+<svg class="plot" id="p20b"></svg>
+<div class="read" id="o20b"></div>
+</div>
+
+<div class="lab sim" data-run="f20c">
+<h4>P–V diyagramında termodinamik süreçler</h4>
+<p class="note">1 mol ideal gaz Vᵢ = 10 L, Tᵢ = 300 K durumundan başlıyor. Süreci seç ve son durumu değiştir. Taralı alan gazın yaptığı işin büyüklüğünü gösteriyor. W gazın yaptığı iş, ΔE<sub>int</sub> = Q − W.</p>
+<div class="row"><label>Gaz<select id="g20c"><option value="1.5">Tek atomlu (He, Ar)</option><option value="2.5">İki atomlu (N₂, O₂)</option></select></label><label>Süreç<select id="s20c"><option value="p">İzobarik (P sabit)</option><option value="v">İzokorik (V sabit)</option><option value="t" selected>İzotermal (T sabit)</option><option value="a">Adyabatik (Q = 0)</option></select></label><label id="lv20c">Son hacim: <span><b id="v20co">25</b> L</span><input id="v20c" type="range" min="2" max="40" value="25"></label><label id="lt20c">Son sıcaklık: <span><b id="t20co">500</b> K</span><input id="t20c" type="range" min="100" max="900" step="10" value="500"></label></div>
+<svg class="plot" id="p20c"></svg>
+<div class="read" id="o20c"></div>
+</div>
+
+<h3>Çözümlü örnekler</h3>
+<h4>Kolay</h4>
+<div class="ex"><p><b>Su ısıtmak.</b> 0,500 kg su 20 °C'den 80 °C'ye ısıtılıyor. (a) Suya ne kadar enerji verilmelidir? (b) 1500 W gücündeki bir ısıtıcı bunu ne kadar sürede yapar (kayıpları ihmal edin)?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">(a) Q = m·c·ΔT = (0,500)(4186)(80 − 20) = 1,26×10⁵ J
+(b) t = Q/P = 1,256×10⁵ / 1500 ≈ 83,7 s</span>
+<p><b>Sonuç:</b> Yaklaşık 126 kJ enerji gerekir; ısıtıcı bunu 1,4 dakikada verir.</p></div></details></div>
+
+<div class="ex"><p><b>Buzu eritmek.</b> 0 °C'deki 200 g buzu tamamen 0 °C'de suya çevirmek için ne kadar enerji gerekir?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">Q = m·L<sub>f</sub> = (0,200)(3,33×10⁵) = 6,66×10⁴ J</span>
+<p><b>Sonuç:</b> 66,6 kJ. Bu enerjiyle aynı kütledeki su yaklaşık 80 °C ısıtılabilirdi; burada ise sıcaklık hiç değişmez.</p></div></details></div>
+
+<div class="ex"><p><b>Sıvı helyumu kaynatmak.</b> Sıvı helyumun kaynama noktası 4,2 K, buharlaşma ısısı çok küçüktür: L<sub>v</sub> = 2,09×10⁴ J/kg. Kaynama noktasındaki helyum kabına 10 W hızla enerji veriliyorsa, 1 kg sıvının tamamen buharlaşması ne kadar sürer?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">Q = m·L<sub>v</sub> = (1 kg)(2,09×10⁴ J/kg) = 2,09×10⁴ J
+Güç = Q/t   →   t = Q/Güç = 2,09×10⁴ J / 10 W = 2090 s ≈ 35 dk</span>
+<p><b>Sonuç:</b> Yaklaşık 35 dakika. Suyun buharlaşma ısısı helyumunkinin 100 katından fazla olduğu için aynı ısıtıcı 1 kg suyu kaynatmak için 2,5 günden fazla çalışmalıydı.</p></div></details></div>
+
+<h4>Orta</h4>
+<div class="ex"><p><b>Kalorimetre: son sıcaklık.</b> 150 °C'deki 0,250 kg alüminyum parça, 20,0 °C'deki 0,400 kg suyun içine bırakılıyor. Kabın ısı sığasını ve kayıpları ihmal ederek son sıcaklığı bulun. (c<sub>Al</sub> = 900, c<sub>su</sub> = 4186 J/kg·°C)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">m<sub>Al</sub>·c<sub>Al</sub>·(150 − T) = m<sub>su</sub>·c<sub>su</sub>·(T − 20)
+225·(150 − T) = 1674,4·(T − 20)
+33750 + 33488 = (225 + 1674,4)·T
+T = 67238 / 1899,4 ≈ 35,4 °C</span>
+<p><b>Sonuç:</b> Son sıcaklık yaklaşık <b>35,4 °C</b>. Suyun ısı sığası alüminyumunkinin yaklaşık 7,4 katı olduğu için denge sıcaklığı suyunkine çok yakın çıkıyor.</p></div></details></div>
+
+<div class="ex"><p><b>Kalorimetre: özgül ısıyı bulmak.</b> 0,050 kg kütleli bir metal 200 °C'ye ısıtılıp, başlangıçta 20 °C olan 0,40 kg su bulunan bir kaba bırakılıyor. Karışımın son sıcaklığı 22,4 °C ölçülüyor. Metalin özgül ısısını bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">c<sub>x</sub> = m<sub>w</sub>·c<sub>w</sub>·(T<sub>w</sub> − T<sub>s</sub>) / [m<sub>x</sub>·(T<sub>s</sub> − T<sub>x</sub>)]
+    = (0,40)(4186)(20 − 22,4) / [(0,050)(22,4 − 200)]
+    = (−4018,6) / (−8,88) ≈ 453 J/(kg·°C)</span>
+<p><b>Sonuç:</b> c ≈ 453 J/(kg·°C). Tablodaki değerlerle karşılaştırınca metal büyük olasılıkla <b>demirdir</b> (448).</p></div></details></div>
+
+<div class="ex"><p><b>İzotermal genleşme ve izobarik dönüş.</b> 1 mol ideal gaz 0 °C sabit sıcaklıkta 3,0 L'den 10,0 L'ye genleşiyor. (a) Genleşmede gaz ne kadar iş yapar? (b) Çevreyle ısı yoluyla ne kadar enerji alışverişi olur? (c) Gaz ilk hacmine izobarik bir süreçle döndürülürse gazın yaptığı iş nedir?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>n = 1 mol, T = 273 K, Vᵢ = 3,0×10⁻³ m³, V<sub>s</sub> = 10,0×10⁻³ m³.</p>
+<span class="f">(a) W = nRT·ln(V<sub>s</sub>/Vᵢ) = (1)(8,314)(273)·ln(10/3) = 2270 × 1,204 ≈ 2,73×10³ J</span>
+<p>(b) İzotermal süreçte ΔT = 0 → ΔE<sub>int</sub> = 0:</p>
+<span class="f">ΔE<sub>int</sub> = Q − W = 0   →   Q = W ≈ 2,73×10³ J  (gaz ısı alır)</span>
+<p>(c) Önce 10 L'deki basıncı bulalım, sonra sabit basınçta 10 L'den 3 L'ye dönüşte işi hesaplayalım:</p>
+<span class="f">P = nRT/V = (1)(8,314)(273)/(10×10⁻³) ≈ 2,27×10⁵ Pa
+W = P(V<sub>s</sub> − Vᵢ) = (2,27×10⁵)(3,0 − 10,0)×10⁻³ ≈ −1,59×10³ J</span>
+<p><b>Sonuç:</b> (a) 2,73 kJ, (b) Q = +2,73 kJ, (c) W ≈ −1,6 kJ. Negatif işaret, sıkıştırmada gaz üzerine iş yapıldığını gösterir. Bu soru tipi ders notlarında sınav sorusu olarak işaretlenmiş.</p></div></details></div>
+
+<div class="ex"><p><b>Dikdörtgen çevrim.</b> Bir ideal gaz Pᵢ, Vᵢ, Tᵢ durumundan başlayıp A → B → C → D → A çevrimini tamamlıyor. A(Vᵢ, Pᵢ), B(Vᵢ, 3Pᵢ), C(3Vᵢ, 3Pᵢ), D(3Vᵢ, Pᵢ). (a) Çevrimde gazın yaptığı net işi, (b) ısıyla verilen net enerjiyi, (c) başlangıçta 0 °C'deki 1 mol gaz için net işi bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>(a) <b>1. yol (alan):</b> Çevrim saat yönünde; iş, dikdörtgenin alanıdır:</p>
+<span class="f">W = (3Pᵢ − Pᵢ)(3Vᵢ − Vᵢ) = (2Pᵢ)(2Vᵢ) = 4PᵢVᵢ</span>
+<p><b>2. yol (adım adım):</b></p>
+<span class="f">W<sub>AB</sub> = 0                         (izokorik)
+W<sub>BC</sub> = 3Pᵢ(3Vᵢ − Vᵢ) = 6PᵢVᵢ     (izobarik genleşme)
+W<sub>CD</sub> = 0                         (izokorik)
+W<sub>DA</sub> = Pᵢ(Vᵢ − 3Vᵢ) = −2PᵢVᵢ     (izobarik sıkıştırma)
+W = 0 + 6PᵢVᵢ + 0 − 2PᵢVᵢ = 4PᵢVᵢ</span>
+<p>(b) Çevrimde ΔE<sub>int</sub> = 0 → Q = W = 4PᵢVᵢ.</p>
+<p>(c) PᵢVᵢ = nRTᵢ olduğundan:</p>
+<span class="f">W = 4nRTᵢ = 4(1)(8,314)(273,15) ≈ 9,08×10³ J</span>
+<p><b>Sonuç:</b> W = Q = 4PᵢVᵢ; 1 mol gaz için yaklaşık 9,08 kJ.</p></div></details></div>
+
+<div class="ex"><p><b>P = αV² süreci.</b> Bir gazın P–V ilişkisi P = αV², α = 5,00 atm/m⁶. Hacim 1,00 m³'ten 2,00 m³'e çıkarken gazın yaptığı işi bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">W = ∫ P dV = ∫ αV² dV = α·[V³/3] (Vᵢ'den V<sub>s</sub>'ye)
+  = (α/3)(V<sub>s</sub>³ − Vᵢ³) = (5/3)(2³ − 1³) = 35/3 ≈ 11,7 atm·m³</span>
+<p>SI'ya çevirelim (1 atm = 1,013×10⁵ Pa):</p>
+<span class="f">W ≈ 11,67 × 1,013×10⁵ ≈ 1,18×10⁶ J</span>
+<p><b>Sonuç:</b> W = 35/3 atm·m³ ≈ 1,18 MJ. P sabit olmadığında iş mutlaka integral (eğrinin altındaki alan) ile bulunur.</p></div></details></div>
+
+<h4>Zor</h4>
+<div class="ex"><p><b>Buz ve su karışımı.</b> Yalıtılmış bir kapta 30,0 °C'deki 0,300 kg suya −10,0 °C'deki 0,100 kg buz atılıyor. Buzun tamamı erir mi? Son sıcaklık kaçtır? (c<sub>buz</sub> = 2090 J/kg·°C, L<sub>f</sub> = 3,33×10⁵ J/kg)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p><b>1. Adım: Buzu tamamen eritmek için gereken enerji:</b></p>
+<span class="f">Buzu 0 °C'ye ısıtmak : (0,100)(2090)(10) = 2090 J
+Buzu eritmek         : (0,100)(3,33×10⁵) = 33300 J
+Toplam               : 35390 J</span>
+<p><b>2. Adım: Su 0 °C'ye kadar soğurken verebileceği en fazla enerji:</b></p>
+<span class="f">(0,300)(4186)(30) = 37674 J  &gt;  35390 J</span>
+<p>Su yeterli enerjiye sahip; buzun tamamı erir ve son sıcaklık 0 °C'nin üzerinde olur.</p>
+<p><b>3. Adım: Enerji dengesi</b> (eriyen buzdan oluşan su da T'ye ısınır):</p>
+<span class="f">2090 + 33300 + (0,100)(4186)(T − 0) = (0,300)(4186)(30 − T)
+35390 + 418,6·T = 37674 − 1255,8·T
+1674,4·T = 2284   →   T ≈ 1,36 °C</span>
+<p><b>Sonuç:</b> Buzun tamamı erir, son sıcaklık yaklaşık <b>1,4 °C</b> olur. Bu tür sorularda önce hâl değişiminin tamamlanıp tamamlanmadığı kontrol edilmelidir.</p></div></details></div>
+
+<div class="ex"><p><b>İş biliniyor, hacim ve sıcaklık bilinmiyor.</b> 1 mol ideal gaz izotermal olarak genleşirken çevresine 3000 J iş yapıyor ve son durumda basıncı 1,00 atm, hacmi 25,0 L oluyor. (a) İlk hacmi, (b) gazın sıcaklığını bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>(a) Sıcaklık sabit olduğundan PV = nRT = sabit, yani nRT = P<sub>s</sub>·V<sub>s</sub> yazabiliriz:</p>
+<span class="f">W = nRT·ln(V<sub>s</sub>/Vᵢ) = P<sub>s</sub>·V<sub>s</sub>·ln(V<sub>s</sub>/Vᵢ)
+ln(V<sub>s</sub>/Vᵢ) = W/(P<sub>s</sub>·V<sub>s</sub>)
+Vᵢ = V<sub>s</sub> · e^(−W/(P<sub>s</sub>·V<sub>s</sub>))
+   = (25,0×10⁻³ m³) · exp[−3000 / ((101325)(25,0×10⁻³))]
+   = 0,0250 × e^(−1,184) ≈ 7,65×10⁻³ m³ = 7,65 L</span>
+<p>(b)</p>
+<span class="f">T = P<sub>s</sub>·V<sub>s</sub>/(nR) = (101325)(25,0×10⁻³)/[(1)(8,314)] ≈ 305 K</span>
+<p><b>Sonuç:</b> Vᵢ ≈ 7,65 L, T ≈ 305 K. İpucu: izotermal soruda nRT yerine herhangi bir noktadaki PV çarpımı kullanılabilir.</p></div></details></div>
+
+<div class="ex"><p><b>Su buharının verdiği ısıyla genleşen gaz.</b> 373 K'deki 1 mol su buharı yoğuşup 283 K'deki suya dönüşüyor. Bu sırada açığa çıkan ısının tamamı, 273 K sabit sıcaklıkta genleşen 10 mol ideal gaz tarafından soğuruluyor. İdeal gazın son hacmi 20 L ise ilk hacmi nedir? (M<sub>su</sub> = 18 g/mol)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>Buharın verdiği ısı iki parçadan oluşur: 100 °C'de yoğuşma ve oluşan suyun 100 °C'den 10 °C'ye soğuması.</p>
+<span class="f">m = n·M = (1)(18 g) = 0,018 kg
+Q = m·L<sub>v</sub> + m·c<sub>su</sub>·ΔT = (0,018)(2,26×10⁶) + (0,018)(4186)(90)
+  = 40680 + 6781 ≈ 4,75×10⁴ J</span>
+<p>İdeal gaz sabit sıcaklıkta: ΔE<sub>int</sub> = Q − W = 0 → W = Q.</p>
+<span class="f">W = nRT·ln(V<sub>s</sub>/Vᵢ)   →   Vᵢ = V<sub>s</sub> · e^(−W/(nRT))
+Vᵢ = (20 L) · exp[−47461 / ((10)(8,314)(273))] = 20 × e^(−2,091) ≈ 2,47 L</span>
+<p><b>Sonuç:</b> Gazın ilk hacmi yaklaşık 2,47 L. Gaz, aldığı ısının tamamını işe çevirerek hacmini 8 katına çıkarmıştır.</p></div></details></div>
+
+<div class="ex"><p><b>Üçgen çevrim ve işaretler.</b> Bir gaz A(6 m³, 2 kPa) → B(10 m³, 8 kPa) → C(10 m³, 2 kPa) → A çevrimini izliyor. (a) Bir tam çevrimde ısıyla verilen net enerji nedir? (b) Çevrim ters yönde izlenirse? (c) BC'de Q negatif, CA'da ΔE<sub>int</sub> negatifse her adımda Q, W ve ΔE<sub>int</sub>'in işaretleri nedir?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>(a) Çevrimde ΔE<sub>int</sub> = 0 → Q = W. İş, üçgenin alanıdır (çevrim saat yönünde, W &gt; 0):</p>
+<span class="f">Q = W = ½ · (10 − 6) m³ · (8 − 2)×10³ Pa = ½ · 4 · 6000 = 12 kJ</span>
+<p>(b) Ters yönde W<sub>AB</sub> &lt; 0 olur ve çevrimin alanı negatif sayılır: Q = W = −12 kJ.</p>
+<p>(c) Adım adım:</p>
+<ul>
+<li><b>BC</b> (izokorik, V sabit): W<sub>BC</sub> = 0. Q<sub>BC</sub> &lt; 0 verilmiş → ΔE<sub>BC</sub> = Q<sub>BC</sub> − 0 &lt; 0.</li>
+<li><b>CA</b> (izobarik sıkıştırma, hacim azalıyor): W<sub>CA</sub> &lt; 0. ΔE<sub>CA</sub> &lt; 0 verilmiş → Q<sub>CA</sub> = ΔE<sub>CA</sub> + W<sub>CA</sub> &lt; 0.</li>
+<li><b>AB</b> (genleşme): W<sub>AB</sub> &gt; 0. Çevrimde ΔE<sub>AB</sub> + ΔE<sub>BC</sub> + ΔE<sub>CA</sub> = 0 → ΔE<sub>AB</sub> = −(ΔE<sub>BC</sub> + ΔE<sub>CA</sub>) &gt; 0. Q<sub>AB</sub> = ΔE<sub>AB</sub> + W<sub>AB</sub> &gt; 0.</li>
+</ul>
+<table style="max-width:420px"><thead><tr><th></th><th>Q</th><th>W</th><th>ΔE<sub>int</sub></th></tr></thead><tbody><tr><td>BC</td><td>−</td><td>0</td><td>−</td></tr><tr><td>CA</td><td>−</td><td>−</td><td>−</td></tr><tr><td>AB</td><td>+</td><td>+</td><td>+</td></tr></tbody></table></div></details></div>
+
+<div class="ex"><p><b>İki izotermal, iki izobarik.</b> Bir ideal gaz A → B (T₁ sıcaklığında izotermal sıkıştırma, P₁'den P₂'ye), B → C (P₂ basıncında izobarik genleşme), C → D (T₂ sıcaklığında izotermal genleşme, P₂'den P₁'e), D → A (P₁ basıncında izobarik sıkıştırma) çevrimini izliyor. V<sub>A</sub> = V₁ ve V<sub>D</sub> = V₂ olmak üzere net işin W<sub>net</sub> = P₁(V₂ − V₁)·ln(P₂/P₁) olduğunu gösterin.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">W<sub>AB</sub> = nRT₁·ln(V<sub>B</sub>/V<sub>A</sub>)        (izotermal)
+W<sub>BC</sub> = P<sub>B</sub>(V<sub>C</sub> − V<sub>B</sub>)          (izobarik, P<sub>B</sub> = P<sub>C</sub> = P₂)
+W<sub>CD</sub> = nRT₂·ln(V<sub>D</sub>/V<sub>C</sub>)        (izotermal)
+W<sub>DA</sub> = P<sub>D</sub>(V<sub>A</sub> − V<sub>D</sub>)          (izobarik, P<sub>D</sub> = P<sub>A</sub> = P₁)</span>
+<p>İzotermallerde PV sabittir: P<sub>A</sub>·V<sub>A</sub> = P<sub>B</sub>·V<sub>B</sub> → V<sub>B</sub>/V<sub>A</sub> = P<sub>A</sub>/P<sub>B</sub>, ve P<sub>C</sub>·V<sub>C</sub> = P<sub>D</sub>·V<sub>D</sub> → V<sub>D</sub>/V<sub>C</sub> = P<sub>C</sub>/P<sub>D</sub>. Ayrıca nRT₁ = P<sub>A</sub>·V<sub>A</sub> ve nRT₂ = P<sub>D</sub>·V<sub>D</sub>.</p>
+<span class="f">W<sub>net</sub> = P<sub>A</sub>·V<sub>A</sub>·ln(P<sub>A</sub>/P<sub>B</sub>) + P<sub>B</sub>·V<sub>C</sub> − P<sub>B</sub>·V<sub>B</sub> + P<sub>D</sub>·V<sub>D</sub>·ln(P<sub>C</sub>/P<sub>D</sub>) + P<sub>D</sub>·V<sub>A</sub> − P<sub>D</sub>·V<sub>D</sub></span>
+<p>Ara terimler sadeleşir: P<sub>B</sub>·V<sub>B</sub> = P<sub>A</sub>·V<sub>A</sub> ve P<sub>C</sub>·V<sub>C</sub> = P<sub>D</sub>·V<sub>D</sub> olduğundan P<sub>B</sub>·V<sub>C</sub> − P<sub>B</sub>·V<sub>B</sub> + P<sub>D</sub>·V<sub>A</sub> − P<sub>D</sub>·V<sub>D</sub> = P<sub>D</sub>·V<sub>D</sub> − P<sub>A</sub>·V<sub>A</sub> + P<sub>A</sub>·V<sub>A</sub> − P<sub>D</sub>·V<sub>D</sub> = 0. Geriye kalan:</p>
+<span class="f">W<sub>net</sub> = P₁V₁·ln(P₁/P₂) + P₁V₂·ln(P₂/P₁)
+      = ln(P₂/P₁)·(P₁V₂ − P₁V₁)
+
+W<sub>net</sub> = P₁(V₂ − V₁)·ln(P₂/P₁)</span>
+<p><b>Sonuç:</b> İstenen ifade elde edildi. P₂ &gt; P₁ ve V₂ &gt; V₁ olduğundan W<sub>net</sub> &gt; 0'dır; çevrim saat yönündedir.</p></div></details></div>
+
+<div class="ex"><p><b>Tek ve çift cam.</b> Alanı 2,00 m² olan bir pencerede iç ve dış sıcaklık farkı 20,0 °C. (a) Pencere tek kat 4,0 mm camsa ısı kaybı gücü ne olur? (b) Arasında 5,0 mm hava boşluğu olan iki kat 4,0 mm camdan yapılırsa? (k<sub>cam</sub> = 0,80, k<sub>hava</sub> = 0,0234 W/m·°C; yüzeydeki durgun hava katmanlarını ihmal edin.)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">(a) P = k·A·ΔT/L = (0,80)(2,00)(20,0)/(0,0040) = 8,0×10³ W</span>
+<p>(b) Katmanlar seri bağlıdır; ısıl dirençler (R = L/k) toplanır:</p>
+<span class="f">R<sub>cam</sub>  = 0,0040/0,80   = 0,0050 m²·°C/W   (iki tane: 0,0100)
+R<sub>hava</sub> = 0,0050/0,0234 = 0,2137 m²·°C/W
+ΣR = 0,2237 m²·°C/W
+P = A·ΔT/ΣR = (2,00)(20,0)/0,2237 ≈ 179 W</span>
+<p><b>Sonuç:</b> Tek camda 8 kW, çift camda yaklaşık 0,18 kW. İnce hava tabakası kaybı yaklaşık 45 kat azaltıyor.</p></div></details></div>
+<nav class="pn"><a href="#fizik3-19">← Sıcaklık</a><a href="#fizik3-21">Gazların kinetik teorisi →</a></nav>
+</section>
+
+<section class="view topic" id="fizik3-21" data-g="f">
+<div class="th"><div><p class="grp">Fizik III</p><h2>Gazların kinetik teorisi</h2></div></div>
+
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<div class="key"><b>Bu ünitede:</b> basıncın ve sıcaklığın moleküllerin hareketinden nasıl doğduğunu türetecek, ideal gazın molar özgül ısılarını (C<sub>V</sub>, C<sub>P</sub>, γ) bulacak, enerjinin serbestlik dereceleri arasında nasıl paylaştırıldığını (eşbölüşüm) görecek, adyabatik süreç bağıntısını ispatlayacak, yükseklikle atmosferin nasıl seyreldiğini (Boltzmann dağılımı) ve moleküllerin hız dağılımını (Maxwell–Boltzmann) inceleyeceğiz.</div>
+<p>Önceki ünitelerde gazı basınç, hacim ve sıcaklık gibi makroskobik niceliklerle tanımladık. Şimdi bu niceliklerin <b>mikroskobik</b> anlamını, yani moleküllerin hareketiyle ilişkisini kuracağız. Yöntem: tek bir molekülün hareketine Newton yasalarını uygula, sonra çok sayıda molekülün ortalamasını al.</p>
+
+<h4>İdeal gazın moleküler modeli</h4>
+<p>Modelin varsayımları:</p>
+<ol>
+<li>Moleküller arasındaki ortalama uzaklık, moleküllerin boyutlarından çok büyüktür. (Moleküllerin kendi hacmi, kabın hacmi yanında ihmal edilir.)</li>
+<li>Moleküller Newton'un hareket yasalarına uyar.</li>
+<li>Gaz moleküllerinin hareketi rastgeledir; her yöne eşit olasılıkla hareket ederler.</li>
+<li>Moleküller birbirleriyle ve kabın duvarlarıyla esnek çarpışma yapar (kinetik enerji korunur).</li>
+<li>Moleküller arasındaki kuvvetler, çarpışma anı dışında ihmal edilebilir.</li>
+<li>Gaz molekülleri özdeştir.</li>
+</ol>
+
+<h4>Basıncın moleküler türetilmesi</h4>
+<p>Kenar uzunluğu d olan küp şeklinde bir kapta N molekül olsun. Önce tek bir molekülü inceleyelim: kütlesi m, hızının x bileşeni v<sub>x</sub>.</p>
+<p><b>1. Bir çarpışmada momentum değişimi:</b> Molekül sağ duvara esnek çarpıp geri döner. Hızının x bileşeni +v<sub>x</sub>'ten −v<sub>x</sub>'e değişir (y ve z bileşenleri değişmez):</p>
+<span class="f">p<sub>x,ilk</sub> = m·v<sub>x</sub>      p<sub>x,son</sub> = −m·v<sub>x</sub>
+Δp<sub>x</sub> = p<sub>x,son</sub> − p<sub>x,ilk</sub> = −m·v<sub>x</sub> − (m·v<sub>x</sub>) = −2m·v<sub>x</sub></span>
+<p><b>2. Ardışık çarpışmalar arasındaki süre:</b> Molekül aynı duvara tekrar çarpmak için karşı duvara gidip gelmeli, yani x yönünde 2d yol almalı:</p>
+<span class="f">Δt = 2d / v<sub>x</sub></span>
+<p><b>3. Molekül üzerindeki ortalama kuvvet (itme–momentum teoremi):</b></p>
+<span class="f">F·Δt = Δp<sub>x</sub>   →   F = Δp<sub>x</sub>/Δt = (−2m·v<sub>x</sub>)/(2d/v<sub>x</sub>) = −m·v<sub>x</sub>²/d</span>
+<p>Newton'un üçüncü yasasına göre molekülün duvara uyguladığı kuvvet eşit büyüklükte ve ters yöndedir:</p>
+<span class="f">F<sub>duvar</sub> = + m·v<sub>x</sub>² / d</span>
+<p><b>4. N molekülün toplam kuvveti:</b></p>
+<span class="f">ΣF = (m/d)·(v<sub>x1</sub>² + v<sub>x2</sub>² + … + v<sub>xN</sub>²)</span>
+<p>v<sub>x</sub>²'nin ortalamasını tanımlayalım: v̄<sub>x</sub>² = (v<sub>x1</sub>² + v<sub>x2</sub>² + … + v<sub>xN</sub>²)/N. Böylece:</p>
+<span class="f">ΣF = (N·m/d) · v̄<sub>x</sub>²</span>
+<p><b>5. Üç boyuta geçiş:</b> Pisagor teoremine göre her molekül için v² = v<sub>x</sub>² + v<sub>y</sub>² + v<sub>z</sub>², ortalamalar için de v̄² = v̄<sub>x</sub>² + v̄<sub>y</sub>² + v̄<sub>z</sub>². Hareket rastgele olduğundan hiçbir yön ayrıcalıklı değildir: v̄<sub>x</sub>² = v̄<sub>y</sub>² = v̄<sub>z</sub>². Dolayısıyla:</p>
+<span class="f">v̄² = 3·v̄<sub>x</sub>²   →   v̄<sub>x</sub>² = v̄²/3
+
+ΣF = (N/3) · (m/d) · v̄²</span>
+<p><b>6. Basınç:</b> Duvarın alanı A = d², kabın hacmi V = d³:</p>
+<span class="f">P = F/A = (1/3)(N/d³)·m·v̄² = (N/3V)·m·v̄² = (2/3)(N/V)·(½·m·v̄²)
+
+P = (2/3) · (N/V) · (½ m v̄²)</span>
+<p>Bu denklem makroskobik bir niceliği (P) mikroskobik bir nicelikle (v̄²) ilişkilendirir. <b>Basınç, birim hacimdeki molekül sayısı (N/V) ve moleküllerin ortalama öteleme kinetik enerjisiyle orantılıdır.</b> Gazı sıkıştırınca N/V artar, ısıtınca moleküller hızlanır; iki durumda da basınç artar.</p>
+
+<h4>Sıcaklığın moleküler yorumu</h4>
+<p>İdeal gaz yasasını PV = Nk<sub>BT</sub> ya da P = Nk<sub>BT</sub>/V biçiminde yazıp yukarıdaki sonuçla eşitleyelim:</p>
+<span class="f">(2/3)(N/V)(½ m v̄²) = N·k<sub>B</sub>·T/V
+(2/3)(½ m v̄²) = k<sub>B</sub>·T
+
+T = (2/(3k<sub>B</sub>)) · (½ m v̄²)
+
+½ m v̄² = (3/2) k<sub>B</sub> T</span>
+<p><b>Sıcaklık, moleküllerin ortalama öteleme kinetik enerjisinin doğrudan bir ölçüsüdür.</b> Mutlak sıfırda (T = 0) bu enerji sıfır olurdu. Bir gazı ısıtmak, moleküllerini ortalamada hızlandırmak demektir.</p>
+<p>Her yön için ayrı ayrı yazarsak (v̄<sub>x</sub>² = v̄<sub>y</sub>² = v̄<sub>z</sub>² = v̄²/3):</p>
+<span class="f">½ m v̄<sub>x</sub>² = ½ m v̄<sub>y</sub>² = ½ m v̄<sub>z</sub>² = ½ k<sub>B</sub> T</span>
+<p>Yani her öteleme serbestlik derecesi (x, y, z yönlerindeki hareket) molekül başına eşit miktarda, <b>½k<sub>BT</sub></b> enerji taşır. N molekülün toplam öteleme kinetik enerjisi:</p>
+<span class="f">E<sub>öteleme</sub> = N·(½ m v̄²) = (3/2)·N·k<sub>B</sub>·T = (3/2)·n·R·T</span>
+
+<h4>Kök-ortalama-kare (rms) hız</h4>
+<p>Moleküllerin "tipik" hızı için v̄²'nin karekökü kullanılır:</p>
+<span class="f">v<sub>rms</sub> = √(v̄²) = √(3k<sub>BT</sub>/m) = √(3RT/M)</span>
+<p>Burada m bir molekülün kütlesi (kg), M molar kütledir (kg/mol). İkinci biçim N·(½mv̄²) = (3/2)nRT'den ve Nm = nM'den çıkar. <b>Aynı sıcaklıkta hafif moleküller daha hızlıdır:</b> v<sub>rms</sub> molar kütlenin kareköküyle ters orantılıdır. Oda sıcaklığında azot molekülleri ~500 m/s, hidrojen molekülleri ~1900 m/s hızla hareket eder.</p>
+
+<h4>İdeal gazın molar özgül ısısı</h4>
+<p>Bir gazı ΔT kadar ısıtmak için gereken enerji, ısıtmanın nasıl yapıldığına bağlıdır. P–V diyagramında T ve T + ΔT izotermleri arasında, aynı i noktasından başlayan iki yol düşünelim: <b>i → f</b> (sabit hacim, dikey) ve <b>i → f′</b> (sabit basınç, yatay). İki yolda da sıcaklık değişimi aynı olduğundan <b>ΔE<sub>int</sub> aynıdır</b>, ama W ve Q farklıdır. İki basit durum için molar özgül ısı tanımlarız:</p>
+<span class="f">Sabit hacimde : Q = n·C<sub>V</sub>·ΔT
+Sabit basınçta: Q = n·C<sub>P</sub>·ΔT</span>
+<p>(Kütle yerine mol kullanılır: Q = m·c·ΔT = n·M·c·ΔT ve molar özgül ısı M·c olarak tanımlanır.)</p>
+<p><b>C<sub>V</sub>'nin türetilmesi:</b> Sabit hacimde dV = 0 → W = ∫P dV = 0. Birinci yasadan:</p>
+<span class="f">ΔE<sub>int</sub> = Q − W = Q − 0 = n·C<sub>V</sub>·ΔT
+
+Çok küçük değişimler için: dE<sub>int</sub> = n·C<sub>V</sub>·dT   →   C<sub>V</sub> = (1/n)·dE<sub>int</sub>/dT</span>
+<p>Tek atomlu gazda (He, Ne, Ar) iç enerjinin tamamı öteleme kinetik enerjisidir: E<sub>int</sub> = (3/2)nRT. Türevini alırsak:</p>
+<span class="f">C<sub>V</sub> = (1/n)·d/dT[(3/2)nRT] = (3/2)R = 12,5 J/(mol·K)</span>
+<p><b>Önemli sonuç:</b> ΔE<sub>int</sub> = n·C<sub>V</sub>·ΔT bağıntısı yalnızca sabit hacimde değil, ideal gazın geçirdiği <b>her</b> süreçte geçerlidir, çünkü E<sub>int</sub> yalnızca sıcaklığa bağlıdır.</p>
+<p><b>C<sub>P</sub>'nin türetilmesi:</b> Sabit basınçta W = PΔV ve ideal gaz yasasından PΔV = nRΔT:</p>
+<span class="f">ΔE<sub>int</sub> = Q − W = n·C<sub>P</sub>·ΔT − P·ΔV
+n·C<sub>V</sub>·ΔT = n·C<sub>P</sub>·ΔT − n·R·ΔT
+
+C<sub>P</sub> − C<sub>V</sub> = R      →      C<sub>P</sub> = C<sub>V</sub> + R</span>
+<p>Bu bağıntı her ideal gaz için geçerlidir. Sabit basınçta ısıtılan gaz genleşip dışarıya iş yaptığından, aynı sıcaklık artışı için mol başına R kadar fazla enerji ister. Tek atomlu gaz için:</p>
+<span class="f">C<sub>P</sub> = (3/2)R + R = (5/2)R = 20,8 J/(mol·K)</span>
+<p><b>Özgül ısılar oranı</b> (boyutsuz bir sayı):</p>
+<span class="f">γ = C<sub>P</sub> / C<sub>V</sub> = (5R/2)/(3R/2) = 5/3 ≈ 1,67     (tek atomlu gaz)</span>
+
+<h4>Enerjinin eşbölüşümü</h4>
+<p>Şimdiye kadar iç enerjiye yalnızca öteleme kinetik enerjisinin katkı yaptığını varsaydık. Bu, tek atomlu gazlar için doğrudur. Ama iki atomlu bir molekül (N₂, O₂) öteleme dışında dönebilir ve titreşebilir de.</p>
+<div class="tip"><b>Eşbölüşüm teoremi:</b> Dengedeki bir sistemde, enerjiye katkı yapan her serbestlik derecesi, molekül başına ortalama <b>½k<sub>BT</sub></b> enerji taşır.</div>
+<p><b>Dönme:</b> İki atomlu molekülü, aralarında 2d uzaklık olan iki M kütlesinin bir çubukla bağlandığı bir dambıl gibi düşünelim. Molekül x, y, z eksenleri etrafında dönebilir ve dönme enerjisi E = ½Iω²'dir. Molekülün kendi ekseni (iki atomu birleştiren doğru) etrafındaki eylemsizlik momenti çok küçük olduğundan bu dönmenin enerjisi ihmal edilir. Geriye, molekül eksenine dik iki eksen etrafındaki dönme kalır; her birinde eylemsizlik momenti I = 2Md²'dir. Bu, iki dönme serbestlik derecesi demektir.</p>
+<p><b>Titreşim:</b> Atomlar aralarındaki bağ boyunca yay gibi titreşebilir. Titreşimin hem kinetik (½mv²) hem potansiyel (½kx²) enerjisi vardır; bu iki serbestlik derecesi demektir.</p>
+<p>Sonuçlar (N molekül için E<sub>int</sub>):</p>
+<ul>
+<li><b>Tek atomlu:</b> 3 öteleme → E<sub>int</sub> = (3/2)Nk<sub>BT</sub> → C<sub>V</sub> = (3/2)R, γ = 1,67</li>
+<li><b>İki atomlu (öteleme + dönme):</b> 3 + 2 = 5 serbestlik derecesi → E<sub>int</sub> = (5/2)Nk<sub>BT</sub> = (5/2)nRT → C<sub>V</sub> = (5/2)R ≈ 20,8 J/(mol·K), C<sub>P</sub> = (7/2)R, γ = 7/5 = 1,40</li>
+<li><b>İki atomlu (öteleme + dönme + titreşim):</b> 3 + 2 + 2 = 7 → C<sub>V</sub> = (7/2)R, γ = 9/7 ≈ 1,29</li>
+</ul>
+<p>Deneylerde hidrojenin C<sub>V</sub> değeri düşük sıcaklıkta (3/2)R, oda sıcaklığında (5/2)R, çok yüksek sıcaklıkta (7/2)R çıkar; yani basamaklı değişir. Klasik fizik bunu açıklayamaz. Açıklama kuantum fiziğindedir: dönme ve titreşim enerjileri kesiklidir ve sıcaklık yeterince yüksek olmadıkça bu hareketler "uyanmaz". Oda sıcaklığında çoğu iki atomlu gazın titreşimi henüz uyarılmamıştır.</p>
+
+<h4>İdeal gazda adyabatik süreç</h4>
+<p>Adyabatik süreçte (Q = 0) sistemle çevresi arasında ısı alışverişi olmaz. Gerçekte iki durumda yaklaşık olarak gerçekleşir:</p>
+<ol>
+<li>Gaz çok hızlı sıkıştırılır ya da genleşirse, ısı akmaya vakit bulamaz (Q ≈ 0). Örnek: motor silindirindeki sıkıştırma.</li>
+<li>Çevresinden ısıca yalıtılmış bir gazın çok yavaş genleşmesi.</li>
+</ol>
+<p><b>PV^γ = sabit bağıntısının ispatı.</b> Gazın iç enerjisindeki küçük bir değişimi iki farklı yoldan yazalım. İç enerji yalnızca sıcaklığa bağlı olduğu için, aynı dT için ikisi eşittir:</p>
+<span class="f">Durum 1 (V sabit):  dE₁ = dQ₁ − dW₁ = n·C<sub>V</sub>·dT − 0
+Durum 2 (Q = 0):    dE₂ = dQ₂ − dW₂ = 0 − P·dV
+
+dE₁ = dE₂   →   n·C<sub>V</sub>·dT = −P·dV ............ (1)</span>
+<p>İdeal gaz denkleminin diferansiyelini alalım:</p>
+<span class="f">d(PV) = d(nRT)   →   P·dV + V·dP = n·R·dT ..... (2)</span>
+<p>(1)'den dT = −P·dV/(n·C<sub>V</sub>) çekip (2)'ye koyalım ve R = C<sub>P</sub> − C<sub>V</sub> kullanalım:</p>
+<span class="f">P·dV + V·dP = −(P/(n·C<sub>V</sub>))·dV·n·R = −((C<sub>P</sub> − C<sub>V</sub>)/C<sub>V</sub>)·P·dV
+P·dV + V·dP = (1 − γ)·P·dV</span>
+<p>Her iki tarafı PV'ye bölelim:</p>
+<span class="f">dV/V + dP/P = (1 − γ)·dV/V
+dP/P + γ·dV/V = 0</span>
+<p>Başlangıç (P₁, V₁) ile son durum (P₂, V₂) arasında integral alalım:</p>
+<span class="f">∫ dP/P + γ ∫ dV/V = 0
+ln(P₂/P₁) + γ·ln(V₂/V₁) = 0
+ln[(P₂/P₁)·(V₂/V₁)^γ] = 0   →   (P₂/P₁)·(V₂/V₁)^γ = 1
+
+Pᵢ·Vᵢ^γ = P<sub>s</sub>·V<sub>s</sub>^γ      (PV^γ = sabit)</span>
+<p>P = nRT/V yazarsak sıcaklık–hacim bağıntısı da çıkar:</p>
+<span class="f">Tᵢ·Vᵢ^(γ−1) = T<sub>s</sub>·V<sub>s</sub>^(γ−1)</span>
+<p><b>Adyabatik eğri izotermden daha diktir.</b> İzotermde PV = sabit, adyabatikte PV^γ = sabit ve γ &gt; 1. P–V diyagramında adyabatik eğri, kestiği izotermden daha dik iner ve genleşirken daha düşük sıcaklıklı izotermlere geçer.</p>
+<p><b>Adyabatik süreçte sıcaklık nasıl değişir?</b> ΔE<sub>int</sub> = Q − W ve Q = 0 → ΔE<sub>int</sub> = −W.</p>
+<ul>
+<li>Genleşmede V<sub>s</sub> &gt; Vᵢ → W &gt; 0 → ΔE<sub>int</sub> &lt; 0 → gaz soğur (T<sub>s</sub> &lt; Tᵢ).</li>
+<li>Sıkıştırmada V<sub>s</sub> &lt; Vᵢ → W &lt; 0 → ΔE<sub>int</sub> &gt; 0 → gaz ısınır (T<sub>s</sub> &gt; Tᵢ).</li>
+</ul>
+<p><b>Adyabatik işin iki ifadesi.</b> PV^γ = C (sabit) olduğundan P = C·V^(−γ):</p>
+<span class="f">W = ∫ P dV = C ∫ V^(−γ) dV = C·[V^(1−γ)/(1−γ)] = (C/(1−γ))·(V<sub>s</sub>^(1−γ) − Vᵢ^(1−γ))</span>
+<p>C = Pᵢ·Vᵢ^γ = P<sub>s</sub>·V<sub>s</sub>^γ yazılırsa C·V<sub>s</sub>^(1−γ) = P<sub>s</sub>·V<sub>s</sub> ve C·Vᵢ^(1−γ) = Pᵢ·Vᵢ olur:</p>
+<span class="f">W = (P<sub>s</sub>·V<sub>s</sub> − Pᵢ·Vᵢ)/(1 − γ)
+
+W = (Pᵢ·Vᵢ − P<sub>s</sub>·V<sub>s</sub>)/(γ − 1) ............ (1)</span>
+<p>Aynı sonuca birinci yasadan da ulaşılır: dE<sub>int</sub> = −dW = n·C<sub>V</sub>·dT olduğundan</p>
+<span class="f">W = −∫ n·C<sub>V</sub> dT = n·C<sub>V</sub>·(Tᵢ − T<sub>s</sub>) ............ (2)</span>
+<p>(1)'de PV = nRT ve γ − 1 = (C<sub>P</sub> − C<sub>V</sub>)/C<sub>V</sub> = R/C<sub>V</sub> yazılırsa (2) elde edilir; iki ifade aynıdır.</p>
+
+<h4>Boltzmann dağılımı: üstel atmosfer</h4>
+<p>Atmosferde yukarı çıktıkça hava seyrelir. Bunu nicel olarak bulalım. İdeal gaz denkleminden P = (N/V)k<sub>BT</sub>. <b>Sayı yoğunluğunu</b> (birim hacimdeki molekül sayısı) n<sub>V</sub> = N/V olarak tanımlayalım:</p>
+<span class="f">P = n<sub>V</sub> · k<sub>B</sub> · T</span>
+<p>y yüksekliğinde, alanı A ve kalınlığı dy olan ince bir hava tabakası dengede olsun. Tabakaya alttan P·A, üstten (P + dP)·A kuvveti ve aşağı doğru içindeki N molekülün ağırlığı N·m·g etki eder:</p>
+<span class="f">ΣF<sub>y</sub> = 0   →   P·A − N·m·g − (P + dP)·A = 0   →   dP·A = −N·m·g
+
+N = n<sub>V</sub>·V ve V = A·dy  →  dP = −m·g·n<sub>V</sub>·dy ............ (1)</span>
+<p>Sıcaklığın yükseklikle değişmediğini varsayalım. Bu durumda P = n<sub>V</sub>·k<sub>B</sub>·T'den:</p>
+<span class="f">dP = k<sub>B</sub>·T·dn<sub>V</sub> ............ (2)</span>
+<p>(1) ve (2)'yi eşitleyip değişkenleri ayıralım:</p>
+<span class="f">k<sub>B</sub>·T·dn<sub>V</sub> = −m·g·n<sub>V</sub>·dy
+∫ dn<sub>V</sub>/n<sub>V</sub> = −∫ (m·g/(k<sub>B</sub>·T)) dy
+ln(n<sub>V</sub>) = −(m·g/(k<sub>B</sub>·T))·y + C</span>
+<p>y = 0'da (deniz seviyesi) n<sub>V</sub> = n₀ alırsak e^C = n₀:</p>
+<span class="f">n<sub>V</sub>(y) = n₀ · e^(−m·g·y/(k<sub>B</sub>·T))
+
+P(y) = P₀ · e^(−m·g·y/(k<sub>B</sub>·T))      (P₀ = n₀·k<sub>B</sub>·T)</span>
+<p>Deniz seviyesinde n₀ ≈ 2,69×10²⁵ molekül/m³'tür. Sayı yoğunluğu ve basınç yükseklikle <b>üstel olarak</b> azalır.</p>
+<p><b>Molekülün ortalama yüksekliği.</b> y ile y + dy arasındaki molekül sayısı dN = n₀·A·dy·e^(−mgy/k<sub>BT</sub>)'dir. Bir molekülü bu aralıkta bulma olasılığı dN/N'dir. Sürekli bir dağılımda beklenen (ortalama) değer, değişkenin olasılık yoğunluğuyla çarpılıp tüm aralıkta integrali alınarak bulunur:</p>
+<span class="f">ȳ = ∫ y·dN / N = ∫₀^∞ y·e^(−mgy/k<sub>BT</sub>) dy / ∫₀^∞ e^(−mgy/k<sub>BT</sub>) dy = I₁ / I₂</span>
+<p>I₁ kısmi integrasyonla (u = y, dv = e^(−mgy/k<sub>BT</sub>)dy) bulunur ve I₂ doğrudan alınır:</p>
+<span class="f">I₁ = (k<sub>BT</sub>/(mg))²        I₂ = k<sub>BT</sub>/(mg)
+
+ȳ = I₁/I₂ = k<sub>B</sub>·T/(m·g)</span>
+<p>Sıcaklık arttıkça moleküllerin ortalama yüksekliği artar. Ortalama potansiyel enerji ise Ū = m·g·ȳ = k<sub>B</sub>·T olur.</p>
+<p><b>Genel Boltzmann dağılımı.</b> m·g·y, molekülün potansiyel enerjisi E'dir. Sonuç her tür enerji için genelleştirilebilir:</p>
+<span class="f">n<sub>V</sub>(E) = n₀ · e^(−E/(k<sub>B</sub>·T))</span>
+<p>Bu, istatistik mekaniğin en önemli bağıntılarından biridir: <b>bir molekülü E enerjili bir durumda bulma olasılığı e^(−E/k<sub>BT</sub>) ile orantılıdır.</b> e^(−E/k<sub>BT</sub>) çarpanına <b>Boltzmann çarpanı</b> denir. Yüksek enerjili durumlar üstel olarak daha seyrek doludur; sıcaklık arttıkça yüksek enerjili durumların payı artar. İki enerji seviyesindeki molekül sayılarının oranı:</p>
+<span class="f">n(E₂)/n(E₁) = e^(−(E₂ − E₁)/(k<sub>B</sub>·T)) = e^(−ΔE/(k<sub>B</sub>·T))</span>
+
+<h4>Moleküler hızların dağılımı (Maxwell–Boltzmann)</h4>
+<p>Bir kaptaki gaz moleküllerinin hepsi aynı hızla hareket etmez; sürekli çarpışmalar hızları bir dağılıma sokar. Bu dağılımı 1860'ta Maxwell tanımlamıştır. <b>Hız dağılım fonksiyonu</b> N<sub>v</sub>, birim hız aralığındaki molekül sayısıdır:</p>
+<span class="f">N<sub>v</sub> = dN/dv     →     dN = N<sub>v</sub> · dv</span>
+<p>dN, hızı v ile v + dv arasında olan molekül sayısıdır; grafikte eğrinin altında dv genişliğindeki ince şeridin alanıdır. Bir molekülün hızının bu aralıkta olma olasılığı dN/N = N<sub>v</sub>·dv/N'dir.</p>
+<p>Kinetik enerji E = ½mv² için Boltzmann çarpanı e^(−mv²/2k<sub>BT</sub>)'dir. Üç boyutta, hızı v civarında olan moleküllerin sayısı v² ile de orantılıdır (hız uzayında yarıçapı v olan küresel kabuğun yüzeyi 4πv²'dir). Sonuç:</p>
+<span class="f">N<sub>v</sub> = 4πN · (m/(2πk<sub>BT</sub>))^(3/2) · v² · e^(−mv²/(2k<sub>BT</sub>))</span>
+<p><b>Normalizasyon kontrolü:</b> Tüm hızlar üzerinden toplam molekül sayısı N olmalıdır. ∫₀^∞ x²·e^(−ax²) dx = (1/4)·√(π/a³) formülü a = m/(2k<sub>BT</sub>) ile kullanılırsa:</p>
+<span class="f">∫₀^∞ N<sub>v</sub> dv = 4πN·(m/(2πk<sub>BT</sub>))^(3/2) · (1/4)·√(π/(m/(2k<sub>BT</sub>))³) = N   ✓</span>
+<p><b>Karakteristik hızların türetilmesi.</b> C = 4πN·(m/(2πk<sub>BT</sub>))^(3/2) diyelim: N<sub>v</sub> = C·v²·e^(−mv²/(2k<sub>BT</sub>)).</p>
+<p><b>(a) En olası hız v<sub>mp</sub>:</b> Eğrinin tepe noktasıdır; orada türev sıfırdır:</p>
+<span class="f">dN<sub>v</sub>/dv = C·[2v·e^(−mv²/2k<sub>BT</sub>) + v²·(−2mv/(2k<sub>BT</sub>))·e^(−mv²/2k<sub>BT</sub>)]
+        = C·e^(−mv²/2k<sub>BT</sub>) · v · (2 − mv²/(k<sub>BT</sub>)) = 0</span>
+<p>Çözümler: v = 0 ve v = ∞ (eğrinin uçları, N<sub>v</sub> = 0) ile 2 − mv²/(k<sub>BT</sub>) = 0:</p>
+<span class="f">v<sub>mp</sub> = √(2k<sub>BT</sub>/m) ≈ 1,41·√(k<sub>BT</sub>/m)</span>
+<p><b>(b) rms hız:</b> v̄² = (1/N)∫ v²·N<sub>v</sub> dv. ∫₀^∞ x⁴·e^(−ax²) dx = (3/(8a²))·√(π/a) formülüyle:</p>
+<span class="f">v̄² = (C/N)·(3/(8a²))·√(π/a)  =  3k<sub>BT</sub>/m     →     v<sub>rms</sub> = √(3k<sub>BT</sub>/m) ≈ 1,73·√(k<sub>BT</sub>/m)</span>
+<p><b>(c) Ortalama hız:</b> v̄ = (1/N)∫ v·N<sub>v</sub> dv. ∫₀^∞ x³·e^(−ax²) dx = 1/(2a²) formülüyle:</p>
+<span class="f">v̄ = (C/N)·1/(2a²)  =  √(8k<sub>BT</sub>/(πm)) ≈ 1,60·√(k<sub>BT</sub>/m)</span>
+<span class="f">v<sub>mp</sub>  &lt;  v̄  &lt;  v<sub>rms</sub></span>
+<p>Eğri simetrik değildir; sağa doğru uzun bir kuyruğu vardır. Bu yüzden ortalama hız en olası hızdan büyük, rms hız da ortalamadan büyüktür (rms, büyük hızlara karesi nedeniyle daha çok ağırlık verir).</p>
+<p><b>Sıcaklığın etkisi:</b> T arttıkça eğrinin tepesi sağa kayar, eğri yayvanlaşır ve alçalır; altındaki alan (toplam molekül sayısı) aynı kalır. Dağılımın uzun kuyruğu önemlidir: bir sıvının yüzeyindeki en hızlı moleküller kaçar (<b>buharlaşma</b>) ve geriye kalanların ortalama enerjisi düşer, yani sıvı soğur. Terlemenin serinletmesi böyledir.</p>
+</div>
+
+<h3>Sanal deneyler</h3>
+<div class="lab sim" data-run="f21a">
+<h4>Kutudaki gaz: dağılım kendiliğinden oluşuyor</h4>
+<p class="note">Moleküller birbirleriyle ve duvarlarla esnek çarpışıyor. "Hepsi aynı hızla başlasın" düğmesine bas ve alttaki hız histogramını izle. Birkaç saniye içinde çarpışmalar hızları dağıtır ve histogram kuramsal Maxwell–Boltzmann eğrisine (iki boyutlu hâli) oturur. Sıcaklığı artırınca moleküller hızlanır, basınç da artar. Değerler simülasyon birimlerindedir.</p>
+<div class="row"><label>Molekül sayısı: <span><b id="N21ao">120</b></span><input id="N21a" type="range" min="30" max="200" step="10" value="120"></label><label>Sıcaklık: <span><b id="T21ao">1.0</b> (göreli)</span><input id="T21a" type="range" min="0.3" max="3" step="0.1" value="1"></label><button class="go" id="b21a">Hepsi aynı hızla başlasın</button><button class="go alt" id="s21a">Duraklat</button></div>
+<canvas class="cv" id="c21a"></canvas>
+<canvas class="cv" id="h21a"></canvas>
+<div class="read" id="o21a"></div>
+</div>
+
+<div class="lab sim" data-run="f21b">
+<h4>Maxwell–Boltzmann hız dağılımı</h4>
+<p class="note">Gazı ve iki sıcaklığı seç. Eğriler aynı sayıda molekül için çizildi; altlarındaki alan eşittir.</p>
+<div class="row"><label>Gaz<select id="g21b"><option value="0.002">H₂ (2 g/mol)</option><option value="0.004">He (4 g/mol)</option><option value="0.028" selected>N₂ (28 g/mol)</option><option value="0.032">O₂ (32 g/mol)</option><option value="0.044">CO₂ (44 g/mol)</option></select></label><label>T₁: <span><b id="a21bo">300</b> K</span><input id="a21b" type="range" min="50" max="2000" step="10" value="300"></label><label>T₂: <span><b id="b21bo">1000</b> K</span><input id="b21b" type="range" min="50" max="2000" step="10" value="1000"></label></div>
+<svg class="plot" id="p21b"></svg>
+<div class="scroll"><table id="o21b" style="max-width:640px;margin-top:10px"></table></div>
+</div>
+
+<div class="lab sim" data-run="f21c">
+<h4>Üstel atmosfer (Boltzmann dağılımı)</h4>
+<p class="note">Sıcaklığın yükseklikle değişmediği bir atmosferde, sayı yoğunluğunun deniz seviyesindekine oranı n/n₀ = e^(−mgy/k<sub>BT</sub>). Gazı ve sıcaklığı değiştir; kesikli çizgi ortalama yüksekliği (k<sub>BT</sub>/mg) gösteriyor.</p>
+<div class="row"><label>Gaz<select id="g21c"><option value="0.029" selected>Hava (29 g/mol)</option><option value="0.032">O₂ (32 g/mol)</option><option value="0.028">N₂ (28 g/mol)</option><option value="0.044">CO₂ (44 g/mol)</option><option value="0.004">He (4 g/mol)</option></select></label><label>Sıcaklık: <span><b id="t21co">293</b> K</span><input id="t21c" type="range" min="150" max="600" step="1" value="293"></label><label>Yükseklik: <span><b id="y21co">11</b> km</span><input id="y21c" type="range" min="0" max="50" step="0.5" value="11"></label></div>
+<svg class="plot" id="p21c"></svg>
+<div class="read" id="o21c"></div>
+</div>
+
+<h3>Çözümlü örnekler</h3>
+<h4>Kolay</h4>
+<div class="ex"><p><b>Azot moleküllerinin hızı.</b> 300 K'deki azot (N₂, M = 28,0 g/mol) moleküllerinin kök-ortalama-kare hızı nedir?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">v<sub>rms</sub> = √(3RT/M) = √(3 × 8,314 × 300 / 0,0280) = √(2,672×10⁵) ≈ 517 m/s</span>
+<p><b>Sonuç:</b> Yaklaşık 517 m/s. Molar kütle kg/mol cinsinden yazılmalıdır.</p></div></details></div>
+
+<div class="ex"><p><b>Bir molekülün enerjisi.</b> 27 °C'deki bir gaz molekülünün ortalama öteleme kinetik enerjisi nedir? Gazın cinsi sonucu değiştirir mi?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">K<sub>ort</sub> = (3/2)·k<sub>B</sub>·T = 1,5 × 1,38×10⁻²³ × 300 ≈ 6,21×10⁻²¹ J</span>
+<p><b>Sonuç:</b> 6,21×10⁻²¹ J. Ortalama öteleme kinetik enerjisi <b>yalnızca sıcaklığa</b> bağlıdır; hidrojen ve oksijen molekülleri aynı sıcaklıkta aynı ortalama kinetik enerjiye sahiptir, ama hızları farklıdır.</p></div></details></div>
+
+<div class="ex"><p><b>Dokuz parçacık.</b> Dokuz parçacığın hızları {5, 8, 12, 12, 12, 14, 14, 17, 20} m/s. (a) Ortalama hızı, (b) rms hızı, (c) en olası hızı bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">(a) v̄ = (5+8+12+12+12+14+14+17+20)/9 = 114/9 ≈ 12,7 m/s
+(b) v̄² = (25+64+144+144+144+196+196+289+400)/9 = 1602/9 = 178 m²/s²
+    v<sub>rms</sub> = √178 ≈ 13,3 m/s
+(c) v<sub>mp</sub> = 12 m/s  (en sık görülen hız, üç kez tekrar ediyor)</span>
+<p><b>Sonuç:</b> v<sub>mp</sub> &lt; v̄ &lt; v<sub>rms</sub> sıralaması burada da görülüyor.</p></div></details></div>
+
+<h4>Orta</h4>
+<div class="ex"><p><b>Helyumu iki yolla ısıtmak.</b> Bir silindirde 300 K'de 3,00 mol helyum var. (a) Gaz sabit hacimde 500 K'ye ısıtılırsa ne kadar ısı gerekir? (b) Aynı ısınma sabit basınçta yapılırsa? (c) (b)'deki izobarik süreçte gazın yaptığı iş nedir?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>Helyum tek atomludur: C<sub>V</sub> = (3/2)R ≈ 12,5 J/(mol·K), C<sub>P</sub> = (5/2)R ≈ 20,8 J/(mol·K).</p>
+<span class="f">(a) W = 0  →  Q = ΔE<sub>int</sub> = n·C<sub>V</sub>·ΔT = (3)(12,5)(200) ≈ 7,5×10³ J
+(b) Q = n·C<sub>P</sub>·ΔT = (3)(20,8)(200) ≈ 1,25×10⁴ J
+(c) ΔE<sub>int</sub> = Q − W  →  W = Q − ΔE<sub>int</sub> = 12500 − 7500 = 5,0×10³ J</span>
+<p><b>Sonuç:</b> İki durumda da iç enerji aynı miktarda (7,5 kJ) artar, çünkü ideal gazın iç enerjisi yalnızca sıcaklığa bağlıdır. Sabit basınçta verilen fazladan 5,0 kJ, genleşen gazın yaptığı işe gider. Kontrol: W = nRΔT = (3)(8,314)(200) ≈ 4,99 kJ ✓.</p></div></details></div>
+
+<div class="ex"><p><b>Yirmi parçacık.</b> Yirmi parçacığın hızları tablodaki gibidir: 2 tanesi v, 3 tanesi 2v, 5 tanesi 3v, 4 tanesi 4v, 3 tanesi 5v, 2 tanesi 6v, 1 tanesi 7v. (a) Ortalama hızı, (b) rms hızı, (c) en olası hızı, (d) parçacıkların V hacimli kabın duvarlarına uyguladığı basıncı, (e) parçacık başına ortalama kinetik enerjiyi bulun (her parçacığın kütlesi m).</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">(a) v̄ = [2(1) + 3(2) + 5(3) + 4(4) + 3(5) + 2(6) + 1(7)]·v / 20 = 73v/20 = 3,65v
+(b) v̄² = [2(1) + 3(4) + 5(9) + 4(16) + 3(25) + 2(36) + 1(49)]·v² / 20 = 319v²/20 = 15,95v²
+    v<sub>rms</sub> = √15,95 · v ≈ 3,99v
+(c) En çok parçacık (5 tane) 3v hızında: v<sub>mp</sub> = 3v</span>
+<p>(d) N·(½mv̄²) = (3/2)Nk<sub>BT</sub> ve PV = Nk<sub>BT</sub> birleştirilirse ½Nmv̄² = (3/2)PV:</p>
+<span class="f">P = N·m·v̄²/(3V) = (20)(m)(15,95v²)/(3V) ≈ 106·m·v²/V
+(e) K̄ = ½·m·v̄² = ½·m·(15,95v²) ≈ 7,98·m·v²</span></div></details></div>
+
+<div class="ex"><p><b>Dizel motorda sıkıştırma.</b> 20 °C ve 1,00 atm'deki hava (γ = 1,40) bir dizel motorunun silindirinde adyabatik olarak ilk hacminin 1/10'una sıkıştırılıyor. Son basıncı ve sıcaklığı bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">P₂ = P₁·(V₁/V₂)^γ = 1,00 atm × 10^1,40 ≈ 25,1 atm
+T₂ = T₁·(V₁/V₂)^(γ−1) = 293 K × 10^0,40 = 293 × 2,51 ≈ 736 K</span>
+<p><b>Sonuç:</b> Basınç yaklaşık 25 atm, sıcaklık yaklaşık 736 K (463 °C). Bu, dizel yakıtının kendiliğinden tutuşma sıcaklığının üzerindedir. Aynı sıkıştırma izotermal olsaydı basınç yalnızca 10 atm olurdu.</p></div></details></div>
+
+<div class="ex"><p><b>11 km yükseklikte hava.</b> 11 km yükseklikteki havanın sayı yoğunluğu, deniz seviyesindekinin kaçta kaçıdır? (Sıcaklığı sabit T = 293 K alın; bir hava molekülünün ortalama kütlesi m = 4,86×10⁻²⁶ kg, g = 9,81 m/s².)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">n<sub>V</sub>/n₀ = exp(−m·g·y/(k<sub>B</sub>·T))
+       = exp[−(4,86×10⁻²⁶)(9,81)(11000) / ((1,38×10⁻²³)(293))]
+       = exp(−5,24×10⁻²¹ / 4,04×10⁻²¹) = e^(−1,30) ≈ 0,273</span>
+<p><b>Sonuç:</b> Deniz seviyesindekinin yaklaşık %27'si. (Gerçekte atmosferin sıcaklığı yükseldikçe düşer; bu basit model yine de doğru mertebeyi verir. Yolcu uçaklarının kabinlerinin basınçlandırılmasının nedeni budur.)</p></div></details></div>
+
+<div class="ex"><p><b>İki enerji seviyesi.</b> Bir parçacık, aralarında 1,5 eV enerji farkı olan E₁ ve E₂ seviyelerinde bulunabiliyor. Sıcaklık 2500 K ise n(E₂)/n(E₁) oranı nedir? (k<sub>B</sub> = 1,38×10⁻²³ J/K, 1 eV = 1,6×10⁻¹⁹ J)</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">n(E₂)/n(E₁) = n₀·e^(−E₂/k<sub>BT</sub>) / (n₀·e^(−E₁/k<sub>BT</sub>)) = e^(−(E₂−E₁)/k<sub>BT</sub>) = e^(−ΔE/k<sub>BT</sub>)
+ΔE/(k<sub>BT</sub>) = (1,5 × 1,6×10⁻¹⁹) / ((1,38×10⁻²³)(2500)) = 2,4×10⁻¹⁹ / 3,45×10⁻²⁰ ≈ 6,96
+n(E₂)/n(E₁) = e^(−6,96) ≈ 9,5×10⁻⁴</span>
+<p><b>Sonuç:</b> Yaklaşık 1000 parçacıktan yalnızca 1'i üst seviyededir. Boltzmann çarpanı, yüksek enerjili durumların üstel olarak seyrek olduğunu gösterir.</p></div></details></div>
+
+<h4>Zor</h4>
+<div class="ex"><p><b>Basıncın hacimle orantılı olduğu süreç.</b> C<sub>V</sub> = 5R/2 olan 1 mol ideal gaz, Pᵢ basıncında Vᵢ hacmini kaplıyor. Gaz, basıncın hacimle doğru orantılı olduğu bir süreç geçiriyor. Sürecin sonunda v<sub>rms</sub>'nin ilk değerinin iki katı olduğu bulunuyor. Isıyla aktarılan enerjiyi Pᵢ ve Vᵢ cinsinden bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p><b>Son sıcaklık:</b> v<sub>rms</sub> = √(3RT/M) olduğundan v<sub>rms</sub> iki katına çıkıyorsa T dört katına çıkar:</p>
+<span class="f">√(3RT<sub>s</sub>/M) = 2·√(3RTᵢ/M)   →   T<sub>s</sub> = 4Tᵢ</span>
+<p><b>Son hacim:</b> P/V = sabit → P<sub>s</sub> = Pᵢ·V<sub>s</sub>/Vᵢ. İdeal gaz yasasından:</p>
+<span class="f">PᵢVᵢ/(P<sub>s</sub>V<sub>s</sub>) = Tᵢ/T<sub>s</sub> = 1/4
+PᵢVᵢ / ((PᵢV<sub>s</sub>/Vᵢ)·V<sub>s</sub>) = Vᵢ²/V<sub>s</sub>² = 1/4   →   V<sub>s</sub> = 2Vᵢ</span>
+<p><b>İç enerji değişimi</b> (PᵢVᵢ = nRTᵢ):</p>
+<span class="f">ΔE<sub>int</sub> = n·C<sub>V</sub>·ΔT = n·(5R/2)·(4Tᵢ − Tᵢ) = (15/2)·nRTᵢ = (15/2)·PᵢVᵢ</span>
+<p><b>Gazın yaptığı iş</b> (P = (Pᵢ/Vᵢ)·V):</p>
+<span class="f">W = ∫ P dV = ∫ (Pᵢ/Vᵢ)·V dV  (Vᵢ'den 2Vᵢ'ye) = (Pᵢ/Vᵢ)·[(2Vᵢ)² − Vᵢ²]/2 = (3/2)·PᵢVᵢ</span>
+<p><b>Isı:</b></p>
+<span class="f">Q = ΔE<sub>int</sub> + W = (15/2)PᵢVᵢ + (3/2)PᵢVᵢ = 9·PᵢVᵢ</span></div></details></div>
+
+<div class="ex"><p><b>Dört süreç, aynı başlangıç.</b> İç enerjisi E<sub>int</sub> = 3,5·nRT olan bir ideal gazın 2,00 molü her seferinde Pᵢ = 100 kPa ve Tᵢ = 300 K durumundan başlıyor. Her süreç için P<sub>s</sub>, V<sub>s</sub>, T<sub>s</sub>, ΔE<sub>int</sub>, W ve Q'yu bulun: (a) sabit basınçta 400 K'ye ısıtma, (b) sabit hacimde 400 K'ye ısıtma, (c) sabit sıcaklıkta 120 kPa'ya sıkıştırma, (d) adyabatik olarak 120 kPa'ya sıkıştırma.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">C<sub>V</sub> = (1/n)·dE<sub>int</sub>/dT = 3,5R      C<sub>P</sub> = C<sub>V</sub> + R = 4,5R      γ = 4,5/3,5 ≈ 1,286
+Vᵢ = nRTᵢ/Pᵢ = (2)(8,314)(300)/(100×10³) ≈ 49,9 L</span>
+<p><b>(a) İzobarik, 400 K'ye:</b></p>
+<span class="f">P<sub>s</sub> = 100 kPa     V<sub>s</sub> = Vᵢ·T<sub>s</sub>/Tᵢ = 49,9 × 400/300 ≈ 66,5 L
+ΔE<sub>int</sub> = n·C<sub>V</sub>·ΔT = (2)(3,5 × 8,314)(100) ≈ 5,82 kJ
+W = P(V<sub>s</sub> − Vᵢ) = (100×10³)(66,5 − 49,9)×10⁻³ ≈ 1,66 kJ
+Q = ΔE<sub>int</sub> + W ≈ 7,48 kJ</span>
+<p><b>(b) İzokorik, 400 K'ye:</b></p>
+<span class="f">V<sub>s</sub> = 49,9 L     P<sub>s</sub> = Pᵢ·T<sub>s</sub>/Tᵢ = 100 × 400/300 ≈ 133 kPa
+W = 0     ΔE<sub>int</sub> ≈ 5,82 kJ (a'dakiyle aynı ΔT)     Q = ΔE<sub>int</sub> ≈ 5,82 kJ</span>
+<p><b>(c) İzotermal, 120 kPa'ya:</b></p>
+<span class="f">T<sub>s</sub> = 300 K     V<sub>s</sub> = PᵢVᵢ/P<sub>s</sub> = (100)(49,9)/120 ≈ 41,6 L
+W = nRT·ln(V<sub>s</sub>/Vᵢ) = (2)(8,314)(300)·ln(41,6/49,9) ≈ −909 J
+ΔE<sub>int</sub> = 0     Q = W ≈ −909 J</span>
+<p><b>(d) Adyabatik, 120 kPa'ya:</b></p>
+<span class="f">V<sub>s</sub> = Vᵢ·(Pᵢ/P<sub>s</sub>)^(1/γ) = 49,9 × (100/120)^(1/1,286) ≈ 43,3 L
+T<sub>s</sub> = P<sub>s</sub>V<sub>s</sub>/(nR) = (120×10³)(43,3×10⁻³)/((2)(8,314)) ≈ 312 K
+ΔE<sub>int</sub> = n·C<sub>V</sub>·ΔT = (2)(3,5 × 8,314)(312 − 300) ≈ 722 J
+Q = 0     W = −ΔE<sub>int</sub> ≈ −722 J</span>
+<p><b>Yorum:</b> Aynı basınca sıkıştırmada adyabatik süreç izotermalden daha az iş ister (722 J &lt; 909 J), ama gaz ısınır; izotermalde ise gaz üzerine yapılan iş ısı olarak dışarı verilir.</p></div></details></div>
+
+<div class="ex"><p><b>Adyabatik işin iki ifadesi.</b> Adyabatik bir süreçte gazın yaptığı işin W = (PᵢVᵢ − P<sub>s</sub>V<sub>s</sub>)/(γ − 1) olduğunu gösterin. Birinci yasadan başlayarak W = n·C<sub>V</sub>·(Tᵢ − T<sub>s</sub>) olduğunu da gösterin ve iki ifadenin aynı olduğunu doğrulayın.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p><b>1. ifade:</b> PV^γ = C olduğundan P = C·V^(−γ):</p>
+<span class="f">W = ∫ C·V^(−γ) dV = C·[V^(1−γ)/(1−γ)] = (C/(1−γ))·(V<sub>s</sub>^(1−γ) − Vᵢ^(1−γ))
+C = PᵢVᵢ^γ = P<sub>s</sub>V<sub>s</sub>^γ  →  W = (P<sub>s</sub>V<sub>s</sub> − PᵢVᵢ)/(1 − γ) = (PᵢVᵢ − P<sub>s</sub>V<sub>s</sub>)/(γ − 1)   ... (1)</span>
+<p><b>2. ifade:</b> dE<sub>int</sub> = dQ − dW ve adyabatikte dQ = 0:</p>
+<span class="f">dE<sub>int</sub> = −dW = n·C<sub>V</sub>·dT   →   W = −∫ n·C<sub>V</sub> dT = n·C<sub>V</sub>·(Tᵢ − T<sub>s</sub>)   ... (2)</span>
+<p><b>Eşdeğerlik:</b> (1)'de PᵢVᵢ = nRTᵢ, P<sub>s</sub>V<sub>s</sub> = nRT<sub>s</sub> ve γ − 1 = C<sub>P</sub>/C<sub>V</sub> − 1 = (C<sub>P</sub> − C<sub>V</sub>)/C<sub>V</sub> = R/C<sub>V</sub> yazılırsa:</p>
+<span class="f">W = nR(Tᵢ − T<sub>s</sub>) / (R/C<sub>V</sub>) = n·C<sub>V</sub>·(Tᵢ − T<sub>s</sub>)   ✓</span></div></details></div>
+
+<div class="ex"><p><b>Hidrojen neden atmosferde kalmıyor?</b> Atmosferin üst katmanlarında sıcaklık yaklaşık 1000 K'dir. Bu sıcaklıkta H₂ ve O₂ moleküllerinin v<sub>rms</sub> değerlerini bulun ve Dünya'dan kaçış hızıyla (11,2 km/s) karşılaştırın. Ortalama hız kaçış hızından küçükken hidrojen neden zamanla kaçar?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">H₂: v<sub>rms</sub> = √(3 × 8,314 × 1000 / 0,002) ≈ 3,53 km/s   (kaçış hızının ≈ 0,32'si)
+O₂: v<sub>rms</sub> = √(3 × 8,314 × 1000 / 0,032) ≈ 0,88 km/s   (kaçış hızının ≈ 0,08'i)</span>
+<p>İki gazın da tipik hızı kaçış hızının altındadır. Ancak Maxwell–Boltzmann dağılımının üstel kuyruğu sıfıra inmez: her an çok küçük bir kesir kaçış hızını aşar. Bu kesir e^(−mv²/2k<sub>BT</sub>) ile üstel olarak azaldığı için kaçış hızının ~3 katı yavaş olan H₂ için ölçülebilir, ~13 katı yavaş olan O₂ için ise milyarlarca yıl boyunca ihmal edilebilir düzeydedir. Kaçan hızlı moleküllerin yerini çarpışmalar sürekli doldurur ve jeolojik zamanlarda hidrojen neredeyse tamamen kaybolur.</p></div></details></div>
+
+<div class="ex"><p><b>Gaz karışımı.</b> Sabit hacimli bir kapta 1,00 mol helyum ve 1,00 mol azot (oda sıcaklığında) birlikte bulunuyor. (a) Karışımın sıcaklığını 50,0 K artırmak için ne kadar ısı gerekir? (b) Karışımın γ değeri nedir?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">C<sub>V</sub>(toplam) = 1,00·(3/2)R + 1,00·(5/2)R = 4R
+(a) Q = C<sub>V</sub>(toplam)·ΔT = 4 × 8,314 × 50,0 ≈ 1,66×10³ J
+C<sub>P</sub>(toplam) = C<sub>V</sub>(toplam) + n<sub>toplam</sub>·R = 4R + 2R = 6R
+(b) γ = 6R/4R = 1,50</span>
+<p><b>Sonuç:</b> 1,66 kJ; γ = 1,50. Bu, saf helyum (1,67) ile saf azot (1,40) arasındadır ama basit ortalamaları (1,53) değildir, çünkü ısı sığaları toplanır, γ'lar toplanmaz.</p></div></details></div>
+<nav class="pn"><a href="#fizik3-20">← Termodinamiğin birinci yasası</a><a href="#fizik3-22">Isı makineleri, entropi ve ikinci yasa →</a></nav>
+</section>
+
+<section class="view topic" id="fizik3-22" data-g="f">
+<div class="th"><div><p class="grp">Fizik III</p><h2>Isı makineleri, entropi ve termodinamiğin ikinci yasası</h2></div></div>
+
+<h3>Konu anlatımı</h3>
+<div class="prose">
+<div class="key"><b>Bu ünitede:</b> ısıyı işe çeviren makinelerin neden %100 verimli olamayacağını, buzdolabı ve ısı pompalarının nasıl çalıştığını, tersinir ve tersinmez süreçleri, mümkün olan en verimli makineyi (Carnot), benzinli ve dizel motorları, doğadaki süreçlerin yönünü belirleyen <b>entropiyi</b> ve ikinci yasayı öğreneceğiz.</div>
+
+<h4>Birinci yasa neyi söylemez?</h4>
+<p>Birinci yasa enerjinin korunduğunu söyler, ama bir sürecin <b>hangi yönde</b> gerçekleşeceğini söylemez. Sıcak bir çay soğuk odada soğur; oda kendiliğinden çaya enerji verip onu kaynatmaz. Oysa ikinci süreç de enerjiyi korur. Yere düşen bir topun kinetik enerjisi iç enerjiye dönüşür ve top durur; yerdeki top kendiliğinden soğuyup sıçramaz. Yere düşen bir yumurta kırılır, kırık yumurta kendiliğinden toplanmaz. Bu tek yönlülüğü açıklayan yasa <b>ikinci yasadır</b>.</p>
+
+<h4>Isı makineleri</h4>
+<p><b>Isı makinesi</b>, ısıyı alıp bir kısmını işe çeviren ve bunu bir çevrim içinde tekrar tekrar yapan düzenektir. Buhar türbini, araba motoru, termik santral birer ısı makinesidir. Her ısı makinesinde bir <b>çalışma maddesi</b> (su buharı, yanma gazları) şu adımları izler:</p>
+<ol>
+<li>Yüksek sıcaklıktaki bir kaynaktan (T<sub>h</sub>, sıcak kaynak) |Q<sub>h</sub>| ısısını alır.</li>
+<li>Bunun bir kısmıyla W<sub>makine</sub> işini yapar (pistonu iter, türbini döndürür).</li>
+<li>Kalan |Q<sub>c</sub>| ısısını düşük sıcaklıktaki bir kaynağa (T<sub>c</sub>, soğuk kaynak; çoğu zaman çevre havası ya da bir nehir) atar.</li>
+<li>Başlangıç durumuna döner.</li>
+</ol>
+<p>Çevrim sonunda çalışma maddesi başladığı duruma döndüğü için ΔE<sub>int</sub> = 0'dır. Birinci yasadan (Q = W, Q net ısı):</p>
+<span class="f">W<sub>makine</sub> = |Q<sub>h</sub>| − |Q<sub>c</sub>|</span>
+<p>Makinenin <b>ısıl verimi</b>, harcanan (alınan) ısının ne kadarının işe dönüştüğüdür:</p>
+<span class="f">e = W<sub>makine</sub> / |Q<sub>h</sub>| = (|Q<sub>h</sub>| − |Q<sub>c</sub>|)/|Q<sub>h</sub>| = 1 − |Q<sub>c</sub>|/|Q<sub>h</sub>|</span>
+<p>Verim yalnızca |Q<sub>c</sub>| = 0 olsaydı %100 olurdu. Arabaların verimi yaklaşık %20–35, termik santrallerin %35–45 civarındadır; yani yakılan yakıtın enerjisinin yarısından fazlası ısı olarak çevreye atılır.</p>
+<div class="tip"><b>İkinci yasa (Kelvin–Planck ifadesi):</b> Bir çevrimde çalışıp tek bir kaynaktan aldığı ısının <b>tamamını</b> işe çeviren bir makine yapmak imkânsızdır. Her ısı makinesi, aldığı ısının bir kısmını mutlaka daha soğuk bir kaynağa atmak zorundadır.</div>
+<p>Dikkat: Tek bir süreçte ısının tamamı işe dönüşebilir (ideal gazın izotermal genleşmesinde Q = W). İmkânsız olan, bunu <b>çevrimsel olarak</b>, yani makine başa dönerek sürekli yapmaktır. Gazı başa döndürmek için onu sıkıştırmamız gerekir, bu da iş ister ve ısı atılır.</p>
+
+<h4>Isı pompaları ve buzdolapları</h4>
+<p>Isı kendiliğinden sıcaktan soğuğa akar. Onu soğuktan sıcağa taşımak için iş harcamak gerekir. Buzdolabı ve ısı pompası, ısı makinesinin <b>ters</b> çalışan hâlidir: W işi harcayarak soğuk bir bölgeden |Q<sub>c</sub>| ısısını çeker ve sıcak bir bölgeye |Q<sub>h</sub>| = |Q<sub>c</sub>| + W ısısını atar.</p>
+<p>Bu düzeneklerin başarısı verim yerine <b>performans katsayısıyla (COP)</b> ölçülür: elde etmek istediğimiz enerjinin, ödediğimiz işe oranı.</p>
+<span class="f">Buzdolabı (soğutma):       COP = |Q<sub>c</sub>| / W
+Isı pompası (ısıtma):      COP = |Q<sub>h</sub>| / W = (|Q<sub>c</sub>| + W)/W</span>
+<p>COP 1'den büyük olabilir. Bu enerjinin korunumuna aykırı değildir, çünkü cihaz enerji üretmez, var olan enerjiyi soğuk yerden sıcak yere <b>taşır</b>. COP = 4 olan bir klima, 1 kWh elektrikle odadan 4 kWh ısı çeker.</p>
+<div class="tip"><b>İkinci yasa (Clausius ifadesi):</b> Isı, dışarıdan iş yapılmadan, kendiliğinden soğuk bir cisimden sıcak bir cisme akamaz. Yani COP'si sonsuz olan (hiç iş harcamayan) bir buzdolabı yapılamaz.</div>
+<p>Kelvin–Planck ve Clausius ifadeleri birbirine denktir: Birini çiğneyen bir makine varsa, onu sıradan bir makineyle birleştirerek diğerini çiğneyen bir düzenek kurulabilir.</p>
+
+<h4>Tersinir ve tersinmez süreçler</h4>
+<p><b>Tersinir süreç</b>, sistemi ve çevresini tam olarak ilk hâline döndürecek şekilde tersine işletilebilen süreçtir. Tersinir olması için süreç:</p>
+<ul>
+<li>çok yavaş, her an dengeye çok yakın durumlardan geçerek (yarı-statik) yapılmalı,</li>
+<li>sürtünme ve benzeri enerji kayıpları olmamalı,</li>
+<li>ısı alışverişi yalnızca sonsuz küçük sıcaklık farkları üzerinden olmalıdır.</li>
+</ul>
+<p>Gerçek süreçlerin hepsi <b>tersinmezdir</b>; tersinir süreç bir idealleştirmedir (sürtünmesiz düzlem gibi). Tersinmez süreç örnekleri: sürtünme, sonlu sıcaklık farkı üzerinden ısı iletimi, gazın boşluğa serbest genleşmesi, iki gazın kendiliğinden karışması. Bunların hepsi doğada tek yönde gerçekleşir. P–V diyagramında yalnızca dengedeki durumlar gösterilebildiği için, serbest genleşme gibi tersinmez süreçler bir eğriyle çizilemez.</p>
+
+<h4>Carnot makinesi</h4>
+<p>1824'te Sadi Carnot, iki sıcaklık arasında çalışan makinelerin ulaşabileceği <b>en yüksek verimi</b> buldu. Bu ideal makine, tamamen tersinir bir çevrimle çalışır. İdeal gazla çalışan <b>Carnot çevrimi</b> dört adımdan oluşur:</p>
+<ol>
+<li><b>A → B, izotermal genleşme (T<sub>h</sub>):</b> Gaz sıcak kaynakla temas hâlindedir. Sabit sıcaklıkta genleşir, |Q<sub>h</sub>| ısısını alır ve bunun tamamını işe çevirir (ΔE<sub>int</sub> = 0).</li>
+<li><b>B → C, adyabatik genleşme:</b> Gaz yalıtılır (Q = 0). Genleşmeye devam eder, iş yaparken iç enerjisi azalır ve T<sub>c</sub>'ye soğur.</li>
+<li><b>C → D, izotermal sıkıştırma (T<sub>c</sub>):</b> Gaz soğuk kaynakla temas hâlindedir. Üzerine iş yapılarak sıkıştırılır ve |Q<sub>c</sub>| ısısını soğuk kaynağa atar.</li>
+<li><b>D → A, adyabatik sıkıştırma:</b> Gaz yeniden yalıtılır. Üzerine yapılan iş iç enerjiyi artırır, gaz T<sub>h</sub>'ye ısınır ve başa döner.</li>
+</ol>
+<p>Çevrimin net işi, P–V diyagramında dört eğrinin çevrelediği alandır. İzotermal adımlardaki ısıları ve adyabatik adımları birbirine bağlayan TV^(γ−1) = sabit bağıntısını kullanırsak (V<sub>B</sub>/V<sub>A</sub> = V<sub>C</sub>/V<sub>D</sub> çıkar):</p>
+<span class="f">|Q<sub>h</sub>| = nRT<sub>h</sub>·ln(V<sub>B</sub>/V<sub>A</sub>)      |Q<sub>c</sub>| = nRT<sub>c</sub>·ln(V<sub>C</sub>/V<sub>D</sub>)
+
+|Q<sub>c</sub>| / |Q<sub>h</sub>| = T<sub>c</sub> / T<sub>h</sub>
+
+e<sub>Carnot</sub> = 1 − T<sub>c</sub> / T<sub>h</sub>          (T'ler Kelvin)</span>
+<p><b>Carnot teoremi:</b> Aynı iki kaynak arasında çalışan hiçbir gerçek makine Carnot makinesinden daha verimli olamaz. Tüm tersinir makinelerin verimi aynıdır.</p>
+<ul>
+<li>Verim yalnızca kaynakların sıcaklıklarına bağlıdır, çalışma maddesine bağlı değildir.</li>
+<li>Verimi artırmak için T<sub>h</sub> büyütülmeli ya da T<sub>c</sub> küçültülmelidir. Termik santrallerin buharı olabildiğince kızdırmasının nedeni budur.</li>
+<li>T<sub>c</sub> = 0 K olmadıkça verim %100 olamaz; mutlak sıfıra ise ulaşılamaz (üçüncü yasa).</li>
+</ul>
+<p>Carnot çevrimi ters çalıştırılırsa en verimli buzdolabı ve ısı pompası elde edilir:</p>
+<span class="f">COP<sub>Carnot</sub> (soğutma) = T<sub>c</sub> / (T<sub>h</sub> − T<sub>c</sub>)
+COP<sub>Carnot</sub> (ısıtma)  = T<sub>h</sub> / (T<sub>h</sub> − T<sub>c</sub>)</span>
+<p>Sıcaklıklar birbirine ne kadar yakınsa COP o kadar büyüktür. Isı pompaları bu yüzden çok soğuk havalarda daha verimsiz çalışır.</p>
+
+<h4>Benzinli ve dizel motorlar</h4>
+<p>Benzinli motorun dört zamanı (emme, sıkıştırma, güç, egzoz) idealleştirildiğinde <b>Otto çevrimi</b> elde edilir:</p>
+<ol>
+<li>Adyabatik sıkıştırma: hava–yakıt karışımı V₁'den V₂'ye sıkıştırılır ve ısınır.</li>
+<li>Sabit hacimde ateşleme: buji ateşler, yanma çok hızlıdır; gaz |Q<sub>h</sub>| ısısını alır, basınç ve sıcaklık sıçrar.</li>
+<li>Adyabatik genleşme (güç zamanı): gaz pistonu iterek iş yapar.</li>
+<li>Sabit hacimde egzoz: sıcak gaz dışarı atılır (|Q<sub>c</sub>| verilir).</li>
+</ol>
+<p>Verim yalnızca <b>sıkıştırma oranına</b> r = V₁/V₂ ve γ'ya bağlıdır:</p>
+<span class="f">e<sub>Otto</sub> = 1 − 1 / r^(γ−1)</span>
+<p>r = 8 ve γ = 1,4 için kuramsal verim yaklaşık %56'dır. Gerçek motorlarda sürtünme, eksik yanma ve silindir duvarlarından ısı kaybı yüzünden %20–35 civarındadır. Sıkıştırma oranı çok artırılırsa karışım bujiden önce kendiliğinden tutuşur ("vuruntu"). <b>Dizel motorlar</b> yalnızca havayı sıkıştırır ve yakıtı sıkıştırmanın sonunda püskürtür; sıkışma ısısı yakıtı tutuşturur. Bu sayede 15–20 gibi daha yüksek sıkıştırma oranları kullanılabilir ve dizel motorlar genelde daha verimlidir.</p>
+
+<h4>Entropi</h4>
+<p>İkinci yasanın nicel dili <b>entropidir (S)</b>. Sistem, tersinir bir süreçte T sıcaklığında küçük bir dQ<sub>r</sub> ısısı alırsa entropi değişimi:</p>
+<span class="f">dS = dQ<sub>r</sub> / T          ΔS = ∫ dQ<sub>r</sub> / T</span>
+<ul>
+<li>Birimi J/K'dir. Isı alan sistemin entropisi artar, ısı veren sistemin azalır.</li>
+<li>Aynı miktar ısı, düşük sıcaklıktaki bir sisteme verildiğinde onun entropisini yüksek sıcaklıktaki bir sisteme göre daha çok artırır (T paydadadır).</li>
+<li>Entropi bir <b>durum fonksiyonudur</b>: ΔS yalnızca başlangıç ve bitiş durumlarına bağlıdır. Gerçek süreç tersinmez olsa bile, ΔS aynı uçları bağlayan herhangi bir <b>tersinir</b> yol üzerinden hesaplanabilir.</li>
+</ul>
+<p><b>Mikroskobik anlam (Boltzmann):</b> Bir makro durumu (örneğin "gaz kabın tamamına yayılmış") oluşturabilecek mikro durumların (moleküllerin tek tek nerede ve nasıl hareket ettiği) sayısı W ise:</p>
+<span class="f">S = k<sub>B</sub> · ln W</span>
+<p>Entropi, bir durumun <b>olasılığının</b> ya da düzensizliğinin ölçüsüdür. Bir kutudaki N molekülün her biri, kutunun sağ ya da sol yarısında eşit olasılıkla bulunabilir. Hepsinin aynı anda sol yarıda bulunma olasılığı (1/2)^N'dir. N = 4 için bu 1/16'dır, yani arada bir görülür. N = 100 için ~10⁻³⁰'dur, yani evrenin yaşı boyunca beklesek de görülmez. Gerçek bir gazda N ~ 10²³ olduğundan, gazın kendiliğinden kutunun bir yarısına toplanması fiilen imkânsızdır. Sistemler kendiliğinden <b>en olası</b>, yani en yüksek entropili durumlara doğru ilerler. Aşağıdaki serbest genleşme deneyinde bunu görebilirsin.</p>
+
+<h4>Termodinamik sistemlerde entropi değişimi</h4>
+<p><b>Hâl değişimi</b> (sabit sıcaklıkta): Q = mL ısısı sabit T'de verilir:</p>
+<span class="f">ΔS = Q/T = ±m·L / T</span>
+<p><b>Isıtma ya da soğutma</b> (c sabit): Sıcaklık sürekli değiştiği için integral alınır. dQ = m·c·dT:</p>
+<span class="f">ΔS = ∫ m·c·dT/T = m·c·ln(T<sub>s</sub> / Tᵢ)</span>
+<p><b>İdeal gaz:</b> dQ = dE<sub>int</sub> + dW = n·C<sub>V</sub>·dT + P·dV ve P = nRT/V:</p>
+<span class="f">dS = n·C<sub>V</sub>·dT/T + n·R·dV/V
+
+ΔS = n·C<sub>V</sub>·ln(T<sub>s</sub>/Tᵢ) + n·R·ln(V<sub>s</sub>/Vᵢ)</span>
+<p><b>Serbest genleşme:</b> Gazın boşluğa genleşmesinde Q = 0, W = 0 ve T değişmez. Q = 0 olduğu hâlde entropi değişimi sıfır <b>değildir</b>, çünkü süreç tersinmezdir. ΔS'yi aynı uçları bağlayan tersinir bir yol (izotermal genleşme) üzerinden hesaplarız:</p>
+<span class="f">ΔS = n·R·ln(V<sub>s</sub>/Vᵢ)  &gt; 0</span>
+<p><b>Sıcaklık farkı üzerinden ısı iletimi:</b> T<sub>h</sub> sıcaklığındaki bir cisimden T<sub>c</sub>'deki bir cisme Q ısısı geçerse, sıcak cismin entropisi Q/T<sub>h</sub> azalır, soğuk cisminki Q/T<sub>c</sub> artar. T<sub>c</sub> &lt; T<sub>h</sub> olduğundan artış azalıştan büyüktür:</p>
+<span class="f">ΔS<sub>toplam</sub> = Q/T<sub>c</sub> − Q/T<sub>h</sub>  &gt; 0</span>
+
+<h4>Entropi ve ikinci yasa</h4>
+<div class="tip"><b>İkinci yasanın entropi ifadesi:</b> Yalıtılmış bir sistemin toplam entropisi hiçbir süreçte azalmaz. Tersinir süreçlerde değişmez, tersinmez süreçlerde artar.</div>
+<span class="f">ΔS<sub>evren</sub> ≥ 0</span>
+<p>Bir sistemin kendi entropisi azalabilir: buzdolabındaki su donarken entropisi azalır. Ama bu durumda buzdolabının arkasındaki ızgaradan odaya atılan ısı, odanın entropisini daha fazla artırır; toplam yine artar. Canlılar da düzenli yapılarını, çevrelerinin entropisini artırarak korur.</p>
+<p>İkinci yasanın üç ifadesi (Kelvin–Planck, Clausius ve entropi) aynı gerçeği anlatır. Örneğin %100 verimli bir makine, tek bir kaynaktan Q alıp hiç ısı atmazdı; kaynağın entropisi Q/T azalır, başka hiçbir şeyin entropisi artmazdı ve ΔS<sub>evren</sub> &lt; 0 olurdu. Evrenin entropisinin sürekli artması, zamanın akış yönünü, yani "zamanın okunu" belirler.</p>
+</div>
+
+<h3>Sanal deneyler</h3>
+<div class="lab sim" data-run="f22a">
+<h4>Carnot çevrimi</h4>
+<p class="note">1 mol tek atomlu ideal gaz V₁ = 10 L hacminden başlıyor. Kaynak sıcaklıklarını ve izotermal genleşme oranını değiştir. Bir adıma basarak o adımı vurgula.</p>
+<div class="row"><label><span>T<sub>h</sub>: </span><span><b id="h22ao">600</b> K</span><input id="h22a" type="range" min="300" max="1000" step="10" value="600"></label><label><span>T<sub>c</sub>: </span><span><b id="c22ao">300</b> K</span><input id="c22a" type="range" min="150" max="600" step="10" value="300"></label><label>V₂/V₁: <span><b id="r22ao">2.0</b></span><input id="r22a" type="range" min="1.2" max="4" step="0.1" value="2"></label></div>
+<div class="row" id="k22a"><button class="go alt" data-leg="0">1 → 2</button><button class="go alt" data-leg="1">2 → 3</button><button class="go alt" data-leg="2">3 → 4</button><button class="go alt" data-leg="3">4 → 1</button></div>
+<svg class="plot" id="p22a"></svg>
+<p id="t22a" class="note"></p>
+<div class="read" id="o22a"></div>
+</div>
+
+<div class="lab sim" data-run="f22b">
+<h4>Isı makinesi mi, buzdolabı mı? Enerji akışı</h4>
+<p class="note">Bir makinenin verimini (ya da bir buzdolabının COP değerini) değiştir ve Carnot sınırıyla karşılaştır. Sınır aşılırsa makine ikinci yasayı çiğner.</p>
+<div class="row"><label>Tür<select id="k22b"><option value="m">Isı makinesi</option><option value="b">Buzdolabı</option></select></label><label><span>T<sub>h</sub>: </span><span><b id="h22bo">500</b> K</span><input id="h22b" type="range" min="250" max="1000" step="5" value="500"></label><label><span>T<sub>c</sub>: </span><span><b id="c22bo">300</b> K</span><input id="c22b" type="range" min="100" max="500" step="5" value="300"></label><label id="le22b">Verim: <span><b id="e22bo">25</b> %</span><input id="e22b" type="range" min="1" max="95" value="25"></label><label id="lp22b">COP: <span><b id="p22bo">4.0</b></span><input id="p22b" type="range" min="0.5" max="20" step="0.1" value="4"></label></div>
+<div class="flow" id="f22b"></div>
+<div class="read" id="o22b"></div>
+</div>
+
+<div class="lab sim" data-run="f22c">
+<h4>Serbest genleşme ve entropi</h4>
+<p class="note">Moleküller başta kutunun sol yarısında. "Bölmeyi kaldır"a bas ve molekülleri izle. Kendiliğinden yeniden sol yarıya toplanmalarını beklemek, molekül sayısı arttıkça neden umutsuzlaşıyor?</p>
+<div class="row"><label>Molekül sayısı: <span><b id="N22co">20</b></span><input id="N22c" type="range" min="2" max="200" step="1" value="20"></label><button class="go" id="b22c">Bölmeyi kaldır</button><button class="go alt" id="r22c">Baştan başlat</button></div>
+<canvas class="cv" id="c22c"></canvas>
+<div class="read" id="o22c"></div>
+</div>
+
+<h3>Çözümlü örnekler</h3>
+<h4>Kolay</h4>
+<div class="ex"><p><b>Makinenin verimi.</b> Bir ısı makinesi her çevrimde sıcak kaynaktan 2000 J ısı alıp 500 J iş yapıyor. Verimi ve soğuk kaynağa attığı ısıyı bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">e = W / |Q<sub>h</sub>| = 500 / 2000 = 0,25 = %25
+|Q<sub>c</sub>| = |Q<sub>h</sub>| − W = 2000 − 500 = 1500 J</span>
+<p><b>Sonuç:</b> Verim %25; her çevrimde 1500 J soğuk kaynağa atılıyor.</p></div></details></div>
+
+<div class="ex"><p><b>Carnot sınırı.</b> 500 K ile 300 K arasında çalışan bir makinenin ulaşabileceği en yüksek verim nedir? Üretici %45 verim iddia ediyorsa ne dersiniz?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">e<sub>Carnot</sub> = 1 − T<sub>c</sub>/T<sub>h</sub> = 1 − 300/500 = 0,40 = %40</span>
+<p><b>Sonuç:</b> En fazla %40. %45 iddiası Carnot teoremine, dolayısıyla ikinci yasaya aykırıdır; böyle bir makine yapılamaz.</p></div></details></div>
+
+<div class="ex"><p><b>Carnot makinesinde enerji ve entropi.</b> 800 K ve 300 K'deki kaynaklar arasında çalışan bir Carnot makinesi her çevrimde sıcak kaynaktan 1200 J ısı alıyor. Verimi, yapılan işi, atılan ısıyı ve her iki kaynağın entropi değişimini bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">e = 1 − 300/800 = 0,625
+W = e·|Q<sub>h</sub>| = 0,625 × 1200 = 750 J
+|Q<sub>c</sub>| = 1200 − 750 = 450 J
+ΔS<sub>sıcak</sub> = −1200/800 = −1,50 J/K
+ΔS<sub>soğuk</sub> = +450/300  = +1,50 J/K</span>
+<p><b>Sonuç:</b> Toplam entropi değişimi sıfırdır; Carnot makinesi tersinirdir. Gerçek bir makinede |Q<sub>c</sub>| daha büyük olur ve toplam entropi artar.</p></div></details></div>
+
+<h4>Orta</h4>
+<div class="ex"><p><b>Buzdolabı.</b> Bir buzdolabının iç sıcaklığı 4 °C, mutfak 25 °C. (a) Bu sıcaklıklar arasında Carnot buzdolabının COP değeri nedir? (b) Gerçek buzdolabının COP değeri 4,0 ve motoru 150 W güç harcıyorsa, iç bölmeden saniyede ne kadar ısı çekilir, mutfağa saniyede ne kadar ısı atılır?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">T<sub>c</sub> = 277,15 K    T<sub>h</sub> = 298,15 K
+(a) COP<sub>C</sub> = T<sub>c</sub> / (T<sub>h</sub> − T<sub>c</sub>) = 277,15 / 21 ≈ 13,2
+(b) Q<sub>c</sub>/s = COP · W/s = 4,0 × 150 W = 600 W
+    Q<sub>h</sub>/s = Q<sub>c</sub>/s + W/s = 600 + 150 = 750 W</span>
+<p><b>Sonuç:</b> Kuramsal sınır 13,2; gerçek buzdolabı içeriden 600 W çekip mutfağa 750 W atıyor. Kapağı açık bırakılan bir buzdolabı mutfağı soğutmaz, aksine ısıtır.</p></div></details></div>
+
+<div class="ex"><p><b>Isı pompası.</b> Dışarısı −5 °C, ev içi 20 °C. (a) Carnot ısı pompasının ısıtma COP değeri nedir? (b) Isıtma COP'si 3,5 olan gerçek bir ısı pompası 2,0 kW elektrik harcıyorsa eve ne kadar ısı verir? Aynı elektrikle çalışan bir elektrikli ısıtıcıyla karşılaştırın.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">T<sub>c</sub> = 268 K    T<sub>h</sub> = 293 K
+(a) COP<sub>C</sub> (ısıtma) = T<sub>h</sub>/(T<sub>h</sub> − T<sub>c</sub>) = 293/25 ≈ 11,7
+(b) Q<sub>h</sub>/s = COP · W/s = 3,5 × 2,0 kW = 7,0 kW</span>
+<p><b>Sonuç:</b> Isı pompası eve 7,0 kW ısı verir; bunun 5,0 kW'ı dışarıdaki soğuk havadan çekilir. Elektrikli ısıtıcı ise 2,0 kW elektrikle yalnızca 2,0 kW ısı üretir (COP = 1).</p></div></details></div>
+
+<div class="ex"><p><b>Buz eriyince entropi.</b> 0 °C'deki 0,500 kg buz tamamen eriyerek 0 °C'de su oluyor. Buzun entropisindeki değişim nedir?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">Q = m·L<sub>f</sub> = (0,500)(3,33×10⁵) = 1,665×10⁵ J
+ΔS = Q / T = 1,665×10⁵ / 273,15 ≈ 610 J/K</span>
+<p><b>Sonuç:</b> Entropi yaklaşık <b>+610 J/K</b> artar. Düzenli kristal yapı, daha düzensiz sıvıya dönüşüyor.</p></div></details></div>
+
+<div class="ex"><p><b>Serbest genleşmede entropi.</b> 2,00 mol ideal gaz, yalıtılmış bir kabın içinde bir bölmeyle ayrılmış V hacminde duruyor; bölmenin öbür tarafı (2V hacminde) boş. Bölme kaldırılınca gaz 3V hacmine yayılıyor. Q, W, ΔE<sub>int</sub> ve ΔS nedir?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>Kap yalıtılmış → Q = 0. Gaz boşluğa genleşiyor → W = 0. Birinci yasadan ΔE<sub>int</sub> = 0, yani sıcaklık değişmez. Entropiyi aynı uçları bağlayan tersinir izotermal yoldan hesaplarız:</p>
+<span class="f">ΔS = nR·ln(V<sub>s</sub>/Vᵢ) = (2,00)(8,314)·ln 3 ≈ 18,3 J/K</span>
+<p><b>Sonuç:</b> Q = W = ΔE<sub>int</sub> = 0 ama ΔS = +18,3 J/K. Entropinin artması sürecin tersinmez olduğunu gösterir.</p></div></details></div>
+
+<h4>Zor</h4>
+<div class="ex"><p><b>Sıcak ve soğuk suyu karıştırmak.</b> 80,0 °C'deki 1,00 kg su ile 20,0 °C'deki 1,00 kg su yalıtılmış bir kapta karıştırılıyor. (a) Son sıcaklık nedir? (b) Her iki kısmın ve toplam sistemin entropi değişimini bulun.</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<p>(a) Kütleler ve özgül ısılar eşit olduğundan son sıcaklık ortalamadır: T<sub>s</sub> = 50,0 °C = 323,15 K.</p>
+<p>(b) Sıcaklık sürekli değiştiği için ΔS = Q/T kullanılamaz; integral alınmalıdır:</p>
+<span class="f">ΔS = ∫ m·c·dT / T = m·c·ln(T<sub>s</sub> / Tᵢ)
+
+Sıcak su : (1,00)(4186)·ln(323,15 / 353,15) = 4186 × (−0,0888) ≈ −372 J/K
+Soğuk su : (1,00)(4186)·ln(323,15 / 293,15) = 4186 × (+0,0974) ≈ +408 J/K
+Toplam   : ΔS ≈ +36 J/K</span>
+<p><b>Sonuç:</b> Sıcak suyun entropisi azalır, soğuk suyunki daha çok artar; toplam yaklaşık <b>+36 J/K</b>. Pozitif çıkması sürecin tersinmez olduğunu gösterir.</p></div></details></div>
+
+<div class="ex"><p><b>Otto çevrimi ve Carnot karşılaştırması.</b> Sıkıştırma oranı r = 8,0 olan ideal bir Otto çevriminde çalışma maddesi hava (γ = 1,40). (a) Kuramsal verimi bulun. (b) Sıkıştırmanın başında gaz 300 K'deyse, sıkıştırmanın sonunda sıcaklık kaçtır? (c) Yanma sonrası en yüksek sıcaklık 1800 K ise, bu en yüksek ve en düşük sıcaklıklar arasında çalışan Carnot makinesinin verimi ne olurdu?</p>
+<details><summary>Çözümü göster</summary><div class="sol">
+<span class="f">(a) e<sub>Otto</sub> = 1 − 1/r^(γ−1) = 1 − 1/8^0,40 = 1 − 1/2,297 ≈ 0,565 = %56,5
+(b) T₂ = T₁ · r^(γ−1) = 300 × 2,297 ≈ 689 K
+(c) e<sub>Carnot</sub> = 1 − 300/1800 ≈ 0,833 = %83,3</span>
+<p><b>Sonuç:</b> Otto çevrimi %56,5 verimlidir; aynı uç sıcaklıklar arasındaki Carnot sınırı (%83) bunun çok üstündedir. Otto çevriminde ısı tek bir sıcaklıkta değil, 689 K'den 1800 K'ye kadar değişen sıcaklıklarda alınır; ısının ortalama olarak daha düşük sıcaklıkta alınması verimi düşürür.</p></div></details></div>
+<nav class="pn"><a href="#fizik3-21">← Gazların kinetik teorisi</a><a href="#fizik3">Ana sayfa →</a></nav>
+</section>
+
 
 </div>
 </div>
@@ -1521,6 +2689,195 @@ RUN[18]=()=>{const m=V('m18'),v1=V('a18'),v2=V('b18');if([m,v1,v2].some(isNaN))r
   for(let i=0;i<=5;i++){const v=v2*i/5;o+=`${P(fx(v,3),12)}${P(fx(k(m,v),3),12)}\n`}
   say('o18',o)};
 
+/* ================= FİZİK III: sanal deneyler ================= */
+const RG=8.314,KB=1.380649e-23;
+const BLUE='#0a5cff',RED='#e6261f',AMB='#ffb400',GRN='#00a05a';
+const INK=()=>getComputedStyle(document.body).color;
+const MUT=()=>{const e=document.querySelector('.note');return e?getComputedStyle(e).color:INK()};
+const rv=id=>{const e=$(id);const o=$(id+'o');if(o)o.textContent=e.value;return parseFloat(e.value)};
+const shown=id=>{const s=$(id).closest('.topic');return !!s&&s.offsetParent!==null};
+const tr=(x,d=2)=>{if(!isFinite(x))return '–';return x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const rd=(id,items)=>{$(id).innerHTML=items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')};
+function cv(id,h){const c=$(id),r=window.devicePixelRatio||1,w=c.clientWidth||600;
+  if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+  c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return {x,w,h}}
+const TICKS=[];
+(function loop(){for(const f of TICKS){try{f()}catch(e){}}requestAnimationFrame(loop)})();
+
+/* 19c: ölçek dönüşümü */
+const conv=src=>{const c=$('C19'),f=$('F19'),k=$('K19');let C;
+  if(src==='C')C=parseFloat(c.value);else if(src==='F')C=(parseFloat(f.value)-32)*5/9;else C=parseFloat(k.value)-273.15;
+  if(isNaN(C))return;if(src!=='C')c.value=+C.toFixed(2);if(src!=='F')f.value=+(C*9/5+32).toFixed(2);if(src!=='K')k.value=+(C+273.15).toFixed(2);
+  $('o19c').textContent=C<-273.15?'Bu sıcaklık mutlak sıfırın altında; fiziksel olarak mümkün değil.':`T = ${tr(C)} °C = ${tr(C*9/5+32)} °F = ${tr(C+273.15)} K`};
+$('C19').addEventListener('input',()=>conv('C'));$('F19').addEventListener('input',()=>conv('F'));$('K19').addEventListener('input',()=>conv('K'));
+RUN.f19c=()=>conv('C');
+
+/* 19a: ısıl genleşme */
+RUN.f19a=()=>{const a=parseFloat($('m19a').value),L0=V('L19a')||1,T=rv('T19a'),dT=T-20,dL=a*L0*dT;
+  const {x,w,h}=cv('c19a',150),ink=INK(),base=w*0.55,len=base*(1+a*dT*100),y=55;
+  x.font='13px Figtree,sans-serif';x.fillStyle=T>20?RED:BLUE;x.globalAlpha=.8;x.fillRect(20,y,Math.max(4,len),36);x.globalAlpha=1;
+  x.strokeStyle=ink;x.lineWidth=2;x.setLineDash([6,5]);x.strokeRect(20,y,base,36);x.setLineDash([]);
+  x.fillStyle=ink;x.fillText('20 °C boyu',20+base-70,y-10);
+  x.beginPath();x.moveTo(20+base,y-4);x.lineTo(20+base,y+44);x.stroke();
+  x.fillText(`${T} °C`,Math.min(w-60,20+len+8),y+24);
+  rd('o19a',[['Sıcaklık farkı ΔT',`${dT} °C`],['Boy değişimi ΔL',`${tr(dL*1000,3)} mm`],['Yeni boy L',`${tr(L0+dL,5)} m`],['Bağıl değişim ΔL/L₀',`%${tr(a*dT*100,4)}`]])};
+
+/* 19b: pistonlu silindir */
+const P19={pts:[]};
+const mk19=N=>{while(P19.pts.length<N)P19.pts.push({x:Math.random(),y:Math.random(),a:Math.random()*Math.PI*2});P19.pts.length=N};
+RUN.f19b=()=>{const n=rv('n19b'),T=rv('T19b'),Vl=rv('V19b');$('n19bo').textContent=n.toFixed(1);
+  mk19(Math.round(n*40));const P=n*RG*T/(Vl*1e-3)/1000;
+  const iso=[];for(let v=4;v<=50;v+=0.5)iso.push([v,n*RG*T/(v*1e-3)/1000]);
+  plot('p19b',[{pts:iso,color:BLUE,label:`T = ${T} K izotermi`},{pts:[[Vl,P]],color:RED,dots:true,dotsOnly:true,label:'gazın durumu'}],{x0:0,x1:50,y0:0,h:260});
+  rd('o19b',[['Basınç P',`${tr(P,1)} kPa`],['Basınç',`${tr(P/101.325,2)} atm`],['Molekül sayısı N',`${tr(n*6.022,2)}×10²³`],['PV/T',`${tr(P*1000*Vl*1e-3/T,3)} J/K`]])};
+TICKS.push(()=>{if(!shown('c19b'))return;const T=+$('T19b').value,Vl=+$('V19b').value;const {x,w,h}=cv('c19b',260),ink=INK();
+  const L=20,R=w-20,top=20,bot=h-14,H=bot-top,gh=H*Vl/50,gy=bot-gh,sp=0.006*Math.sqrt(T/300);
+  x.fillStyle=MUT();x.globalAlpha=.12;x.fillRect(L,gy,R-L,gh);x.globalAlpha=1;
+  x.strokeStyle=ink;x.lineWidth=3;x.beginPath();x.moveTo(L,top);x.lineTo(L,bot);x.lineTo(R,bot);x.lineTo(R,top);x.stroke();
+  x.fillStyle=ink;x.fillRect(L,gy-10,R-L,10);x.fillRect((L+R)/2-5,top-6,10,gy-10-top+6);
+  x.fillStyle=T>350?RED:BLUE;
+  for(const p of P19.pts){p.x+=Math.cos(p.a)*sp*(300/(R-L))*2;p.y+=Math.sin(p.a)*sp*(300/gh)*2*0.6;
+    if(p.x<0){p.x=-p.x;p.a=Math.PI-p.a}if(p.x>1){p.x=2-p.x;p.a=Math.PI-p.a}if(p.y<0){p.y=-p.y;p.a=-p.a}if(p.y>1){p.y=2-p.y;p.a=-p.a}
+    x.beginPath();x.arc(L+6+p.x*(R-L-12),gy+4+p.y*(gh-8),3.5,0,7);x.fill()}});
+
+/* 20a: kalorimetre */
+RUN.f20a=()=>{const c=parseFloat($('m20a').value),mm=V('mm20a'),Tm=V('tm20a'),mw=V('mw20a'),Tw=V('tw20a');
+  if([mm,Tm,mw,Tw].some(isNaN)||mm<=0||mw<=0)return rd('o20a',[['Hata','Pozitif kütleler ve sıcaklıklar girin']]);
+  const C1=mm*c,C2=mw*4186,Tf=(C1*Tm+C2*Tw)/(C1+C2),Q=C1*(Tm-Tf);
+  if(Tf>=100||Tw<=0)rd('o20a',[['Uyarı','Bu değerlerde su kaynar ya da donar; hâl değişimi bu deneyde hesaba katılmıyor.'],['Denge sıcaklığı (hâl değişimi yok sayılırsa)',`${tr(Tf)} °C`]]);
+  else rd('o20a',[['Denge sıcaklığı',`${tr(Tf)} °C`],['Aktarılan ısı',`${tr(Q/1000)} kJ`],['Metalin ısı sığası',`${tr(C1,0)} J/°C`],['Suyun ısı sığası',`${tr(C2,0)} J/°C`]]);
+  const k=(C1*C2/(C1+C2))/40,a=[],b=[];let t1=Tm,t2=Tw;const dt=0.5;
+  for(let t=0;t<=240;t+=dt){if(t%2===0){a.push([t,t1]);b.push([t,t2])}const q=k*(t1-t2)*dt;t1-=q/C1;t2+=q/C2}
+  plot('p20a',[{pts:a,color:RED,label:'metal'},{pts:b,color:BLUE,label:'su'},{pts:[[0,Tf],[240,Tf]],color:MUT(),dash:true,w:1.5,label:`denge: ${tr(Tf,1)} °C`}],{h:240})};
+
+/* 20b: ısıtma eğrisi */
+RUN.f20b=()=>{const m=Math.max(1e-3,V('m20b')||0.5),T0=Math.min(0,isNaN(V('t20b'))?-20:V('t20b')),Pw=Math.max(1,V('P20b')||1000);
+  const seg=[m*2090*(0-T0),m*3.33e5,m*4186*100,m*2.26e6,m*2010*20].map(q=>q/1000);
+  const xs=[0];seg.forEach(q=>xs.push(xs[xs.length-1]+q));const ys=[T0,0,0,100,100,120],tot=xs[5];
+  const Q=+$('q20b').value/1000*tot;$('q20bo').textContent=tr(Q,0);
+  let i=0;while(i<4&&Q>xs[i+1])i++;const f=(Q-xs[i])/(seg[i]||1),T=ys[i]+(ys[i+1]-ys[i])*f;
+  const ph=['Buz ısınıyor','Buz eriyor (0 °C)','Su ısınıyor','Su kaynıyor (100 °C)','Buhar ısınıyor'][i];
+  const det=i===1?`erimiş kesir: %${tr(f*100,0)}`:i===3?`buharlaşmış kesir: %${tr(f*100,0)}`:'';
+  plot('p20b',[{pts:xs.map((q,j)=>[q,ys[j]]),color:BLUE,label:'T (°C) – Q (kJ)'},{pts:[[Q,T]],color:RED,dots:true,dotsOnly:true,label:'şu anki durum'}],{h:260});
+  rd('o20b',[['Durum',ph+(det?` · ${det}`:'')],['Sıcaklık',`${tr(T,1)} °C`],['Verilen enerji',`${tr(Q,1)} kJ`],['Geçen süre',`${tr(Q*1000/Pw/60,1)} dk`]])};
+
+/* 20c: P–V süreçleri */
+RUN.f20c=()=>{const cv_=parseFloat($('g20c').value),s=$('s20c').value,Vf=rv('v20c'),Tf0=rv('t20c'),n=1,Ti=300,Vi=10,g=(cv_+1)/cv_;
+  $('lv20c').style.display=s==='v'?'none':'';$('lt20c').style.display=s==='v'?'':'none';
+  const Pk=(T,v)=>n*RG*T/(v*1e-3)/1000,Pi=Pk(Ti,Vi);let pts=[],W,Q,dU,Tf,Pf,Vend=Vf;
+  if(s==='p'){Tf=Ti*Vf/Vi;pts=[[Vi,Pi],[Vf,Pi]];W=-Pi*1000*(Vf-Vi)*1e-3}
+  else if(s==='v'){Tf=Tf0;Vend=Vi;pts=[[Vi,Pi],[Vi,Pk(Tf,Vi)]];W=0}
+  else if(s==='t'){Tf=Ti;for(let k=0;k<=60;k++){const v=Vi+(Vf-Vi)*k/60;pts.push([v,Pk(Ti,v)])}W=-n*RG*Ti*Math.log(Vf/Vi)}
+  else{Tf=Ti*Math.pow(Vi/Vf,g-1);for(let k=0;k<=60;k++){const v=Vi+(Vf-Vi)*k/60;pts.push([v,Pi*Math.pow(Vi/v,g)])}}
+  dU=n*cv_*RG*(Tf-Ti);if(s==='a'){W=dU;Q=0}else Q=dU-W;Pf=pts[pts.length-1][1];
+  const area=s==='v'?[]:[[...pts.map(p=>[p[0],p[1]]),[pts[pts.length-1][0],0],[pts[0][0],0]]];
+  const iso=[];for(let v=2;v<=40;v+=0.5)iso.push([v,Pk(Ti,v)]);
+  plot('p20c',[{pts:[],poly:area,color:BLUE},{pts:iso,color:MUT(),dash:true,w:1.5,label:'300 K izotermi'},{pts:pts,color:BLUE,w:3.5,label:'süreç'},{pts:[pts[0],pts[pts.length-1]],color:RED,dots:true,dotsOnly:true,label:'başlangıç ve son durum'}],{x0:0,x1:42,y0:0,h:280});
+  rd('o20c',[['Son durum',`V = ${tr(Vend,1)} L, T = ${tr(Tf,0)} K, P = ${tr(Pf,0)} kPa`],['W (gazın yaptığı iş)',`${tr(-W,0)} J`],['Q (gaza verilen ısı)',`${tr(Q,0)} J`],['ΔE<sub>int</sub> = Q − W',`${tr(dU,0)} J`]])};
+
+/* 21a: kutudaki gaz (2B, çarpışmalı) */
+const G21={p:[],run:true,imp:0,t0:performance.now(),hist:new Float64Array(30),frames:0,pmeas:0};
+const init21=same=>{const N=+$('N21a').value,T=+$('T21a').value,s=1.6*Math.sqrt(T),c=$('c21a'),w=c.clientWidth||600,h=280;G21.p=[];
+  for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,v=same?s:s*Math.sqrt(-Math.log(1-Math.random()));G21.p.push({x:6+Math.random()*(w-12),y:6+Math.random()*(h-12),vx:v*Math.cos(a),vy:v*Math.sin(a)})}
+  G21.hist.fill(0);G21.frames=0;G21.imp=0;G21.tw=0};
+RUN.f21a=()=>{const N=+$('N21a').value,T=rv('T21a');$('T21ao').textContent=T.toFixed(1);$('N21ao').textContent=N;
+  if(G21.p.length!==N)init21(false);else{const ke=G21.p.reduce((s,p)=>s+p.vx*p.vx+p.vy*p.vy,0)/N,f=Math.sqrt(2.56*T/ke);if(isFinite(f)&&ke>0)G21.p.forEach(p=>{p.vx*=f;p.vy*=f})}
+  G21.hist.fill(0);G21.frames=0;G21.imp=0;G21.tw=0};
+$('b21a').addEventListener('click',()=>init21(true));
+$('s21a').addEventListener('click',()=>{G21.run=!G21.run;$('s21a').textContent=G21.run?'Duraklat':'Devam et'});
+TICKS.push(()=>{if(!shown('c21a'))return;const {x,w,h}=cv('c21a',280),ink=INK(),r=4,P=G21.p,N=P.length;if(!N)return;
+  if(G21.run){for(let s=0;s<2;s++){for(const p of P){p.x+=p.vx/2;p.y+=p.vy/2;
+      if(p.x<r){p.x=2*r-p.x;p.vx=-p.vx;G21.imp+=2*Math.abs(p.vx)}if(p.x>w-r){p.x=2*(w-r)-p.x;p.vx=-p.vx;G21.imp+=2*Math.abs(p.vx)}
+      if(p.y<r){p.y=2*r-p.y;p.vy=-p.vy;G21.imp+=2*Math.abs(p.vy)}if(p.y>h-r){p.y=2*(h-r)-p.y;p.vy=-p.vy;G21.imp+=2*Math.abs(p.vy)}}
+    for(let i=0;i<N;i++){const a=P[i];for(let j=i+1;j<N;j++){const b=P[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+      if(d2<4*r*r&&d2>1e-6){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,vr=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
+        if(vr>0){a.vx-=vr*nx;a.vy-=vr*ny;b.vx+=vr*nx;b.vy+=vr*ny}const o=(2*r-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o}}}
+    G21.tw+=0.5}G21.frames++}
+  let s2=0,vmax=0;for(const p of P){const v2=p.vx*p.vx+p.vy*p.vy;s2+=v2}const vr=Math.sqrt(s2/N),top=3.2*vr,bins=G21.hist.length;
+  if(G21.run){for(let k=0;k<bins;k++)G21.hist[k]*=0.97;for(const p of P){const v=Math.hypot(p.vx,p.vy),k=Math.min(bins-1,Math.floor(v/top*bins));G21.hist[k]+=0.03}}
+  for(const p of P){const v=Math.hypot(p.vx,p.vy)/vr;x.fillStyle=v>1.3?RED:v<0.7?BLUE:AMB;x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill()}
+  x.strokeStyle=ink;x.lineWidth=2;x.strokeRect(1,1,w-2,h-2);
+  const H=cv('h21a',170),X=H.x,bw=(H.w-40)/bins,ys=[];let ymax=0;const sig2=s2/N/2,dv=top/bins;
+  for(let k=0;k<bins;k++){const v=(k+0.5)*dv,th=N*dv*(v/sig2)*Math.exp(-v*v/(2*sig2));ys.push(th);ymax=Math.max(ymax,th,G21.hist[k])}
+  X.fillStyle=BLUE;X.globalAlpha=.55;for(let k=0;k<bins;k++){const hh=G21.hist[k]/ymax*(H.h-34);X.fillRect(30+k*bw,H.h-20-hh,bw-1,hh)}X.globalAlpha=1;
+  X.strokeStyle=RED;X.lineWidth=2.5;X.beginPath();ys.forEach((y,k)=>{const px=30+(k+0.5)*bw,py=H.h-20-y/ymax*(H.h-34);k?X.lineTo(px,py):X.moveTo(px,py)});X.stroke();
+  X.fillStyle=ink;X.font='12px Figtree,sans-serif';X.fillText('hız →',H.w-50,H.h-4);X.fillText('molekül sayısı',30,12);X.fillStyle=RED;X.fillText('kuramsal Maxwell–Boltzmann (2B)',H.w-230,12);
+  X.strokeStyle=ink;X.lineWidth=1;X.beginPath();X.moveTo(28,H.h-20);X.lineTo(H.w-8,H.h-20);X.stroke();
+  if(G21.frames%20===0){const per=2*(w+h),Pm=G21.tw?G21.imp/(G21.tw*per):0,Pt=N*(s2/N)/2/(w*h);G21.pmeas=Pm;G21.pth=Pt;
+    rd('o21a',[['Ortalama kinetik enerji (∝ T)',tr(s2/N/2,2)],['v<sub>rms</sub>',tr(vr,2)],['Ölçülen basınç / kuramsal (NkT/A)',G21.tw>30?tr(Pm/Pt,2):'ölçülüyor…']])}});
+
+/* 21b: Maxwell–Boltzmann */
+RUN.f21b=()=>{const M=parseFloat($('g21b').value),T1=rv('a21b'),T2=rv('b21b');
+  const f=(v,T)=>4*Math.PI*Math.pow(M/(2*Math.PI*RG*T),1.5)*v*v*Math.exp(-M*v*v/(2*RG*T));
+  const vmax=4*Math.sqrt(2*RG*Math.max(T1,T2)/M),pts=T=>{const a=[];for(let k=0;k<=200;k++){const v=vmax*k/200;a.push([v,f(v,T)*1000])}return a};
+  const ch=T=>[Math.sqrt(2*RG*T/M),Math.sqrt(8*RG*T/(Math.PI*M)),Math.sqrt(3*RG*T/M)];const c1=ch(T1),c2=ch(T2);
+  plot('p21b',[{pts:pts(T1),color:BLUE,label:`T₁ = ${T1} K`},{pts:pts(T2),color:RED,label:`T₂ = ${T2} K`},{pts:[[c1[0],f(c1[0],T1)*1000],[c2[0],f(c2[0],T2)*1000]],color:INK(),dots:true,dotsOnly:true,label:'en olası hızlar'}],{x0:0,x1:vmax,y0:0,h:280});
+  $('o21b').innerHTML=`<thead><tr><th></th><th>v<sub>mp</sub> (m/s)</th><th>v<sub>ort</sub> (m/s)</th><th>v<sub>rms</sub> (m/s)</th></tr></thead><tbody><tr><td>T₁ = ${T1} K</td>${c1.map(v=>`<td>${tr(v,0)}</td>`).join('')}</tr><tr><td>T₂ = ${T2} K</td>${c2.map(v=>`<td>${tr(v,0)}</td>`).join('')}</tr></tbody>`};
+
+/* 21c: üstel atmosfer */
+RUN.f21c=()=>{const M=parseFloat($('g21c').value),T=rv('t21c'),y=rv('y21c'),g=9.81,H=RG*T/(M*g)/1000;
+  const pts=[];for(let k=0;k<=200;k++){const z=k/2;pts.push([z,Math.exp(-z/H)])}
+  const r=Math.exp(-y/H);
+  plot('p21c',[{pts,color:BLUE,label:'n/n₀'},{pts:[[H,0],[H,1]],color:MUT(),dash:true,w:1.5,label:`ortalama yükseklik ≈ ${tr(H,1)} km`},{pts:[[y,r]],color:RED,dots:true,dotsOnly:true,label:'seçilen yükseklik'}],{x0:0,x1:100,y0:0,y1:1.05,h:260});
+  rd('o21c',[['Seçilen yükseklikte n/n₀',`${tr(r,3)} (%${tr(r*100,1)})`],['Ortalama yükseklik k<sub>B</sub>T/mg',`${tr(H,2)} km`],['Bir molekülün kütlesi m = M/N<sub>A</sub>',`${(M/6.022e23).toExponential(2).replace('.',',')} kg`]])};
+
+/* 22a: Carnot */
+let leg22=0;
+const LEG=['1 → 2: T<sub>h</sub> sıcaklığında izotermal genleşme. Gaz sıcak kaynaktan Q<sub>h</sub> ısısını alır ve bunun tamamını işe çevirir (ΔE<sub>int</sub> = 0).','2 → 3: Adyabatik genleşme. Isı alışverişi yok; gaz iş yaparken iç enerjisi azalır ve T<sub>c</sub> sıcaklığına soğur.','3 → 4: T<sub>c</sub> sıcaklığında izotermal sıkıştırma. Gaz üzerine iş yapılır ve gaz Q<sub>c</sub> ısısını soğuk kaynağa atar.','4 → 1: Adyabatik sıkıştırma. Gaz üzerine yapılan iş iç enerjiyi artırır, gaz T<sub>h</sub> sıcaklığına ısınarak başlangıç durumuna döner.'];
+RUN.f22a=()=>{const Th=rv('h22a'),Tc=rv('c22a'),r=rv('r22a');$('r22ao').textContent=r.toFixed(1);
+  if(Tc>=Th){$('t22a').innerHTML='T<sub>c</sub>, T<sub>h</sub> sıcaklığından küçük olmalı.';$('p22a').innerHTML='';$('o22a').innerHTML='';return}
+  const g=5/3,V1=10,V2=V1*r,k=Math.pow(Th/Tc,1/(g-1)),V3=V2*k,V4=V1*k,Pk=(T,v)=>RG*T/(v*1e-3)/1000;
+  const iso=(T,a,b)=>{const p=[];for(let i=0;i<=50;i++){const v=a+(b-a)*i/50;p.push([v,Pk(T,v)])}return p};
+  const adi=(a,b,Pa)=>{const p=[];for(let i=0;i<=50;i++){const v=a+(b-a)*i/50;p.push([v,Pa*Math.pow(a/v,g)])}return p};
+  const L=[iso(Th,V1,V2),adi(V2,V3,Pk(Th,V2)),iso(Tc,V3,V4),adi(V4,V1,Pk(Tc,V4))],cols=[RED,AMB,BLUE,GRN];
+  const ser=[{pts:[],poly:[L.flat()],color:BLUE}];L.forEach((p,i)=>ser.push({pts:p,color:cols[i],w:i===leg22?6:2.5,label:['izotermal (T<tspan baseline-shift="sub" font-size="9">h</tspan>)','adyabatik','izotermal (T<tspan baseline-shift="sub" font-size="9">c</tspan>)','adyabatik'][i]}));
+  plot('p22a',ser,{x0:0,y0:0,h:300});
+  const Qh=RG*Th*Math.log(V2/V1),Qc=RG*Tc*Math.log(V3/V4),W=Qh-Qc;
+  $('t22a').innerHTML=LEG[leg22];
+  document.querySelectorAll('#k22a [data-leg]').forEach(b=>b.classList.toggle('alt',+b.dataset.leg!==leg22));
+  rd('o22a',[['Alınan ısı Q<sub>h</sub>',`${tr(Qh,0)} J`],['Atılan ısı Q<sub>c</sub>',`${tr(Qc,0)} J`],['Net iş W',`${tr(W,0)} J`],['Verim W/Q<sub>h</sub>',`%${tr(W/Qh*100,1)}`],['1 − T<sub>c</sub>/T<sub>h</sub>',`%${tr((1-Tc/Th)*100,1)}`]])};
+document.querySelectorAll('#k22a [data-leg]').forEach(b=>b.addEventListener('click',()=>{leg22=+b.dataset.leg;RUN.f22a()}));
+
+/* 22b: enerji akışı */
+RUN.f22b=()=>{const kind=$('k22b').value,Th=rv('h22b'),Tc=rv('c22b'),e=rv('e22b')/100,cop=rv('p22b');$('p22bo').textContent=cop.toFixed(1);
+  $('le22b').style.display=kind==='m'?'':'none';$('lp22b').style.display=kind==='m'?'none':'';
+  if(Tc>=Th){$('f22b').innerHTML='<p>T<sub>c</sub>, T<sub>h</sub> sıcaklığından küçük olmalı.</p>';$('o22b').innerHTML='';return}
+  let Qh,Qc,W,ok,msg,lim;
+  if(kind==='m'){Qh=1000;W=e*Qh;Qc=Qh-W;lim=1-Tc/Th;ok=e<=lim+1e-9;msg=ok?`Bu makine yapılabilir: verim (%${tr(e*100,0)}) Carnot sınırının (%${tr(lim*100,1)}) altında.`:`İkinci yasaya aykırı: verim (%${tr(e*100,0)}), bu sıcaklıklar arasındaki Carnot sınırını (%${tr(lim*100,1)}) aşıyor.`}
+  else{W=100;Qc=cop*W;Qh=Qc+W;lim=Tc/(Th-Tc);ok=cop<=lim+1e-9;msg=ok?`Bu buzdolabı yapılabilir: COP (${tr(cop,1)}) Carnot sınırının (${tr(lim,2)}) altında.`:`İkinci yasaya aykırı: COP (${tr(cop,1)}), Carnot sınırını (${tr(lim,2)}) aşıyor.`}
+  const mx=Math.max(Qh,Qc,W),bar=(l,v,c)=>`<div class="fb"><span>${l}</span><i style="width:${Math.max(1,v/mx*100)}%;background:${c}"></i><b>${tr(v,0)} J</b></div>`;
+  $('f22b').innerHTML=(kind==='m'?bar(`Sıcak kaynaktan alınan Q<sub>h</sub> (${Th} K)`,Qh,RED)+bar('Yapılan iş W',W,GRN)+bar(`Soğuk kaynağa atılan Q<sub>c</sub> (${Tc} K)`,Qc,BLUE)
+    :bar('Harcanan iş W',W,GRN)+bar(`Soğuk bölmeden çekilen Q<sub>c</sub> (${Tc} K)`,Qc,BLUE)+bar(`Sıcak ortama atılan Q<sub>h</sub> (${Th} K)`,Qh,RED))+`<p class="${ok?'ok':'bad'}">${msg}</p>`;
+  const dS=-Qh/Th*(kind==='m'?1:-1)+Qc/Tc*(kind==='m'?1:-1);
+  rd('o22b',[['Bir çevrimde evrenin entropi değişimi',`${tr(dS,3)} J/K`],['Anlamı',dS>=-1e-9?'ΔS ≥ 0, izin verilen süreç':'ΔS < 0, imkânsız süreç']])};
+
+/* 22c: serbest genleşme */
+const G22={p:[],open:false,t:0,minLeft:1};
+const init22=()=>{const N=+$('N22c').value;G22.p=[];G22.open=false;G22.t=0;G22.all=0;G22.sp=false;G22.was=true;
+  for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2;G22.p.push({x:Math.random()*0.48,y:Math.random(),vx:Math.cos(a),vy:Math.sin(a)})}
+  $('b22c').disabled=false;$('b22c').textContent='Bölmeyi kaldır'};
+RUN.f22c=()=>{$('N22co').textContent=$('N22c').value;if(G22.p.length!==+$('N22c').value)init22()};
+$('b22c').addEventListener('click',()=>{G22.open=true;G22.t=0;G22.all=0;G22.sp=false;G22.was=true;$('b22c').disabled=true;$('b22c').textContent='Bölme kaldırıldı'});
+$('r22c').addEventListener('click',init22);
+TICKS.push(()=>{if(!shown('c22c'))return;const {x,w,h}=cv('c22c',220),ink=INK(),P=G22.p,N=P.length;if(!N)return;const sp=0.004;let left=0;
+  for(const p of P){p.x+=p.vx*sp*(h/w);p.y+=p.vy*sp;const xr=G22.open?1:0.5;
+    if(p.x<0){p.x=-p.x;p.vx=-p.vx}if(p.x>xr){p.x=2*xr-p.x;p.vx=-p.vx}if(p.y<0){p.y=-p.y;p.vy=-p.vy}if(p.y>1){p.y=2-p.y;p.vy=-p.vy}
+    if(Math.random()<0.02){const a=Math.random()*Math.PI*2;p.vx=Math.cos(a);p.vy=Math.sin(a)}
+    if(p.x<0.5)left++;x.fillStyle=p.x<0.5?BLUE:RED;x.beginPath();x.arc(6+p.x*(w-12),6+p.y*(h-12),4,0,7);x.fill()}
+  x.strokeStyle=ink;x.lineWidth=2;x.strokeRect(1,1,w-2,h-2);x.lineWidth=4;x.setLineDash(G22.open?[4,8]:[]);x.globalAlpha=G22.open?.35:1;
+  x.beginPath();x.moveTo(w/2,0);x.lineTo(w/2,h);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+  if(G22.open){G22.t++;if(left<N)G22.sp=true;if(left===N&&G22.sp&&!G22.was)G22.all++;G22.was=left===N}
+  if(G22.t%10===0){const p=Math.pow(0.5,N),dS=N*KB*Math.log(2);
+    rd('o22c',[['Sol / sağ',`${left} / ${N-left}`],['Hepsinin solda olma olasılığı (1/2)^N',p>1e-4?tr(p,6):`${(p).toExponential(2).replace('.',',')}`],['Mikro durum oranı W<sub>son</sub>/W<sub>ilk</sub>',`2^${N}`],['Entropi artışı ΔS = N·k<sub>B</sub>·ln 2',`${(dS).toExponential(2).replace('.',',')} J/K`],['1 mol gaz için ΔS = R·ln 2',`${tr(RG*Math.log(2),2)} J/K`]].concat(G22.open?[['Hepsinin yeniden sol yarıya toplanma sayısı',`${G22.all}`]]:[]))}});
+
+/* Fizik III sayfaları */
+RUN['fizik3-19']=()=>{RUN.f19c();RUN.f19a();RUN.f19b()};
+RUN['fizik3-20']=()=>{RUN.f20a();RUN.f20b();RUN.f20c()};
+RUN['fizik3-21']=()=>{init21(false);RUN.f21a();RUN.f21b();RUN.f21c()};
+RUN['fizik3-22']=()=>{RUN.f22a();RUN.f22b();init22();RUN.f22c()};
+document.querySelectorAll('.sim[data-run]').forEach(s=>{const f=()=>RUN[s.dataset.run]&&RUN[s.dataset.run]();s.addEventListener('input',e=>{if(e.target.id!=='C19'&&e.target.id!=='F19'&&e.target.id!=='K19')f()});s.addEventListener('change',e=>{if(e.target.tagName==='SELECT')f()})});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const h=location.hash.slice(1);if(h.startsWith('fizik3-')&&RUN[h]){if(h==='fizik3-21'){RUN.f21b();RUN.f21c()}else if(h==='fizik3-22'){RUN.f22a();RUN.f22b()}else RUN[h]()}},200)});
+
 /* buton bağlama */
 for(let n=1;n<=19;n++){const b=$('go'+n);if(b)b.addEventListener('click',RUN[n])}
 $('go1b').addEventListener('click',RUN['1b']);
@@ -1528,13 +2885,17 @@ document.querySelectorAll('.lab input').forEach(inp=>inp.addEventListener('keydo
 
 /* yönlendirme */
 const done={};
-function route(){const h=location.hash.slice(1),m=/^konu-(\d+)$/.exec(h),n=m?+m[1]:0;
-  $('home').hidden=!!n;$('topics').hidden=!n;
+function route(){const h=location.hash.slice(1),sec=h?document.getElementById(h):null,ok=!!sec&&sec.classList.contains('topic'),crs=h.startsWith('fizik3')?'f':'p';
+  document.documentElement.dataset.course=crs;document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===crs?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('home').hidden=ok;$('topics').hidden=!ok;
   document.querySelectorAll('.topic').forEach(s=>s.hidden=s.id!==h);
   document.querySelectorAll('#side a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(n){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),60);if(!done[n]){done[n]=1;RUN[n]();if(n===1)RUN['1b']()}
-    const cur=document.querySelector('#side a[aria-current]'),sd=$('side');if(cur&&sd.scrollWidth>sd.clientWidth)sd.scrollLeft=cur.offsetLeft-sd.offsetLeft-sd.clientWidth/2+cur.offsetWidth/2;document.title=`${T.find(t=>t[0]===n)[1]} · Fizikte Programlama`}
-  else document.title='Fizikte Programlama · Fortran 90/95'}
+  if(ok){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),60);
+    const m=/^konu-(\d+)$/.exec(h),k=m?+m[1]:h;
+    if(!done[h]){done[h]=1;try{RUN[k]&&RUN[k]();if(k===1)RUN['1b']()}catch(e){console.error(e)}}
+    const cur=document.querySelector('#side a[aria-current]'),sd=$('side');if(cur&&sd.scrollWidth>sd.clientWidth)sd.scrollLeft=cur.offsetLeft-sd.offsetLeft-sd.clientWidth/2+cur.offsetWidth/2;
+    document.title=`${sec.querySelector('h2').textContent} · ${h.startsWith('fizik3')?'Fizik III':'Fizikte Programlama'}`}
+  else{window.scrollTo(0,0);document.title=crs==='f'?'Fizik III':'Fizikte Programlama · Fortran 90/95'}}
 addEventListener('hashchange',route);route();
 }
 </script>
