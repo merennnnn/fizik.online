@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fizikte Programlama · Fortran 90/95</title>
+<title>Fizik Notları ve Uygulamaları</title>
 <meta name="claude:search" content="Fizikte programlama dersi için Fortran 90/95 ders sitesi: ikili sayılar, döngüler, matrisler, kök bulma, sayısal türev ve integral, Taylor serisi, Euler yöntemi gibi 19 konunun ve Fizik III dersinin termodinamik ünitelerinin anlatımı, örnek kodları ve tarayıcıda çalışan etkileşimli örnekleri. Konular ana sayfada kartlar halinde listelenir. Ders notu, konu anlatımı ve kod örnekleri sitesi.">
 <meta name="description" content="Fizikte Programlama: Fortran 90/95 ile programlama konuları ve Fizik III termodinamik üniteleri; konu anlatımları, örnek kodlar, sanal deneyler ve çözümlü örnekler.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fizik.online/">
-<meta property="og:title" content="Fizikte Programlama">
-<meta property="og:description" content="Fortran 90/95 ile programlama ve Fizik III: Termodinamik. Konu anlatımları, sanal deneyler ve çözümlü örnekler.">
+<meta property="og:title" content="Fizik Notları ve Uygulamaları">
+<meta property="og:description" content="Konu anlatımı, sanal deneyler ve çözümlü örnekler">
 <meta property="og:image" content="https://fizik.online/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -2910,7 +2910,7 @@ function route(){const h=location.hash.slice(1),sec=h?document.getElementById(h)
     if(!done[h]){done[h]=1;try{RUN[k]&&RUN[k]();if(k===1)RUN['1b']()}catch(e){console.error(e)}}
     const cur=document.querySelector('#side a[aria-current]'),sd=$('side');if(cur&&sd.scrollWidth>sd.clientWidth)sd.scrollLeft=cur.offsetLeft-sd.offsetLeft-sd.clientWidth/2+cur.offsetWidth/2;
     document.title=`${sec.querySelector('h2').textContent} · ${h.startsWith('fizik3')?'Fizik III':'Fizikte Programlama'}`}
-  else{window.scrollTo(0,0);document.title=crs==='f'?'Fizik III':'Fizikte Programlama · Fortran 90/95'}}
+  else{window.scrollTo(0,0);document.title=crs==='f'?'Fizik III · fizik.online':'Fizik Notları ve Uygulamaları'}}
 addEventListener('hashchange',route);route();
 }
 </script>
